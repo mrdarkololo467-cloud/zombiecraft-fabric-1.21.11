@@ -13,6 +13,15 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	runs {
+		// headless test server used by CI to catch loading errors
+		gametest {
+			server()
+			vmArg "-Dfabric-api.gametest"
+			runDir "build/gametest"
+		}
+	}
+
 	mods {
 		"zombiecraftj" {
 			sourceSet sourceSets.main

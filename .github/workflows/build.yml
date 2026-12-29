@@ -25,3 +25,9 @@ jobs:
         with:
           name: mod
           path: build/libs/*.jar
+      - name: smoke test on a headless server
+        shell: bash
+        run: |
+          timeout 420 gradle runGametest > run.log 2>&1 || echo "exit $?" >> run.log
+          msg=$( (grep -E -A3 "ERROR|Exception|Caused by|Couldn't|Failed to|Parsing error|exit [0-9]|FAIL" run.log | head -150; echo ----; tail -15 run.log) | cut -c1-400 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::notice::$msg"
