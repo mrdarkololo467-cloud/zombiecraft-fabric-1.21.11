@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBD",
+  "BNB",
+  "BBD"
+ ],
+ "key": {
+  "B": "minecraft:iron_block",
+  "D": "minecraft:diamond_block",
+  "N": "minecraft:netherite_ingot"
+ },
+ "result": {
+  "id": "zombiecraftj:minigun",
+  "count": 1
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "D",
+  "G",
+  "B"
+ ],
+ "key": {
+  "D": "minecraft:diamond",
+  "G": "minecraft:gunpowder",
+  "B": "minecraft:copper_block"
+ },
+ "result": {
+  "id": "zombiecraftj:ammo_sniper",
+  "count": 30
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "II ",
+  "IL ",
+  " s "
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "L": "#minecraft:logs",
+  "s": "minecraft:stick"
+ },
+ "result": {
+  "id": "zombiecraftj:lumber_axe",
+  "count": 1
+ }
+}

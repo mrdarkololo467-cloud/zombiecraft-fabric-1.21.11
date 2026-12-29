@@ -1,12 +1,19 @@
 package dev.zombiecraft.client;
 
-import dev.zombiecraft.ZombieCraft;
+import dev.zombiecraft.Kind;
+import dev.zombiecraft.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 public class ZombieCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(ZombieCraft.RUNNER, RunnerRenderer::new);
+        for (Kind kind : Kind.values()) {
+            EntityModelLayerRegistry.registerModelLayer(HorrorModel.layer(kind), () -> HorrorModel.create(kind));
+            EntityRenderers.register(ModEntities.TYPES.get(kind), context -> new HorrorRenderer(context, kind));
+        }
+        EntityRenderers.register(ModEntities.GRENADE, ThrownItemRenderer::new);
     }
 }

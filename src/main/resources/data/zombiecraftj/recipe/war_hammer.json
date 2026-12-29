@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BBB",
+  "BsB",
+  " s "
+ ],
+ "key": {
+  "B": "minecraft:iron_block",
+  "s": "minecraft:stick"
+ },
+ "result": {
+  "id": "zombiecraftj:war_hammer",
+  "count": 1
+ }
+}

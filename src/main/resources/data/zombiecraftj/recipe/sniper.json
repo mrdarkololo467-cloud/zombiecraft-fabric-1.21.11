@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SBB",
+  "DRI",
+  "  P"
+ ],
+ "key": {
+  "S": "minecraft:spyglass",
+  "B": "minecraft:iron_block",
+  "D": "minecraft:diamond",
+  "R": "minecraft:redstone_block",
+  "I": "minecraft:iron_ingot",
+  "P": "#minecraft:logs"
+ },
+ "result": {
+  "id": "zombiecraftj:sniper",
+  "count": 1
+ }
+}

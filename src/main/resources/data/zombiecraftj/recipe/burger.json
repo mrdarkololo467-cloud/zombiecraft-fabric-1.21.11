@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  "PMP",
+  " B "
+ ],
+ "key": {
+  "B": "minecraft:bread",
+  "M": "minecraft:cooked_beef",
+  "P": "minecraft:beetroot"
+ },
+ "result": {
+  "id": "zombiecraftj:burger",
+  "count": 1
+ }
+}

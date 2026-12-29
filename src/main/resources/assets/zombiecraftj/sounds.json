@@ -1,7 +1,120 @@
 {
+ "scream": {
+  "sounds": [
+   "zombiecraftj:scream0",
+   "zombiecraftj:scream1",
+   "zombiecraftj:scream2",
+   "zombiecraftj:scream3"
+  ]
+ },
+ "roar": {
+  "sounds": [
+   "zombiecraftj:roar0"
+  ]
+ },
+ "far": {
+  "sounds": [
+   "zombiecraftj:far0",
+   "zombiecraftj:far1"
+  ]
+ },
+ "heart": {
+  "sounds": [
+   "zombiecraftj:heart0"
+  ]
+ },
+ "boom": {
+  "sounds": [
+   "zombiecraftj:boom0"
+  ]
+ },
  "pistol": {
   "sounds": [
    "zombiecraftj:pistol"
+  ]
+ },
+ "revolver": {
+  "sounds": [
+   "zombiecraftj:revolver"
+  ]
+ },
+ "smg": {
+  "sounds": [
+   "zombiecraftj:smg"
+  ]
+ },
+ "rifle": {
+  "sounds": [
+   "zombiecraftj:rifle0",
+   "zombiecraftj:rifle1"
+  ]
+ },
+ "heavy": {
+  "sounds": [
+   "zombiecraftj:heavy"
+  ]
+ },
+ "shotgun": {
+  "sounds": [
+   "zombiecraftj:shotgun"
+  ]
+ },
+ "sniper": {
+  "sounds": [
+   "zombiecraftj:sniper"
+  ]
+ },
+ "rpg": {
+  "sounds": [
+   "zombiecraftj:rpg0"
+  ]
+ },
+ "pin": {
+  "sounds": [
+   "zombiecraftj:pin0"
+  ]
+ },
+ "empty": {
+  "sounds": [
+   "zombiecraftj:empty0"
+  ]
+ },
+ "bigboom": {
+  "sounds": [
+   "zombiecraftj:bigboom0"
+  ]
+ },
+ "crow": {
+  "sounds": [
+   "zombiecraftj:crow0",
+   "zombiecraftj:crow1"
+  ]
+ },
+ "spit": {
+  "sounds": [
+   "zombiecraftj:hit0",
+   "zombiecraftj:hit1",
+   "zombiecraftj:hit2"
+  ]
+ },
+ "fuse": {
+  "sounds": [
+   "zombiecraftj:hurt0"
+  ]
+ },
+ "reload": {
+  "sounds": [
+   "zombiecraftj:reload"
+  ]
+ },
+ "beep": {
+  "sounds": [
+   "zombiecraftj:beep"
+  ]
+ },
+ "silenced": {
+  "sounds": [
+   "zombiecraftj:silenced"
   ]
  }
 }

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RRR",
+  "CGC"
+ ],
+ "key": {
+  "R": "minecraft:red_dye",
+  "C": "minecraft:copper_ingot",
+  "G": "minecraft:gunpowder"
+ },
+ "result": {
+  "id": "zombiecraftj:ammo_shotgun",
+  "count": 30
+ }
+}

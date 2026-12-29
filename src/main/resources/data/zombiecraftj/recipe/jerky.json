@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KPK"
+ ],
+ "key": {
+  "K": "minecraft:charcoal",
+  "P": "minecraft:cooked_porkchop"
+ },
+ "result": {
+  "id": "zombiecraftj:jerky",
+  "count": 3
+ }
+}

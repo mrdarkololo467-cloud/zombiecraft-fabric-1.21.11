@@ -1,6 +1,6 @@
 {
  "type": "minecraft:crafting_shaped",
- "category": "equipment",
+ "category": "misc",
  "pattern": [
   "II ",
   " RI",
@@ -12,6 +12,7 @@
   "P": "minecraft:oak_planks"
  },
  "result": {
-  "id": "zombiecraftj:pistol"
+  "id": "zombiecraftj:pistol",
+  "count": 1
  }
 }

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " T ",
+  "TIT",
+  " T "
+ ],
+ "key": {
+  "T": "minecraft:tnt",
+  "I": "minecraft:iron_block"
+ },
+ "result": {
+  "id": "zombiecraftj:grenade",
+  "count": 1
+ }
+}

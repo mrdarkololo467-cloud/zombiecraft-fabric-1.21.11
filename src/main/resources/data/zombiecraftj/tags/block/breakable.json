@@ -1,0 +1,10 @@
+{
+ "values": [
+  "#minecraft:wooden_doors",
+  "#minecraft:planks",
+  "#minecraft:wooden_fences",
+  "#minecraft:wooden_trapdoors",
+  "minecraft:glass",
+  "minecraft:glass_pane"
+ ]
+}

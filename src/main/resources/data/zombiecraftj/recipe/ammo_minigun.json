@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IG",
+  "GC"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "G": "minecraft:gunpowder",
+  "C": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "zombiecraftj:ammo_minigun",
+  "count": 30
+ }
+}

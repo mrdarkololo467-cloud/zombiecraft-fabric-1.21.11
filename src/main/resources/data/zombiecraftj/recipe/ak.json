@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "GRB",
+  " PP"
+ ],
+ "key": {
+  "B": "minecraft:iron_block",
+  "G": "minecraft:gold_ingot",
+  "R": "minecraft:redstone_block",
+  "P": "#minecraft:logs"
+ },
+ "result": {
+  "id": "zombiecraftj:ak",
+  "count": 1
+ }
+}

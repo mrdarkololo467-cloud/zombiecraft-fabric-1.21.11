@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WPW",
+  "PAP",
+  "WPW"
+ ],
+ "key": {
+  "W": "minecraft:white_wool",
+  "P": "minecraft:paper",
+  "A": "minecraft:apple"
+ },
+ "result": {
+  "id": "zombiecraftj:medkit",
+  "count": 1
+ }
+}

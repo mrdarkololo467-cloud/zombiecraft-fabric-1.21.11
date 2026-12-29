@@ -1,0 +1,110 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 18,
+  "separation": 7,
+  "salt": 918273645
+ },
+ "structures": [
+  {
+   "structure": "zombiecraftj:bunker",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:bus",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:camp",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:checkpoint",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:church",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:crypt",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:diner",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:farm",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:fire_station",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:gas_station",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:graveyard",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:helicopter",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:hospital",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:house",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:lab",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:library",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:market",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:military",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:police",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:prison",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:radio",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:school",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:tower",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:warehouse",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:water_tower",
+   "weight": 1
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "criteria": {
+  "t": {
+   "trigger": "minecraft:tick"
+  }
+ },
+ "rewards": {
+  "recipes": [
+   "zombiecraftj:ak",
+   "zombiecraftj:ammo_ak",
+   "zombiecraftj:ammo_minigun",
+   "zombiecraftj:ammo_pistol",
+   "zombiecraftj:ammo_revolver",
+   "zombiecraftj:ammo_rpg",
+   "zombiecraftj:ammo_shotgun",
+   "zombiecraftj:ammo_smg",
+   "zombiecraftj:ammo_sniper",
+   "zombiecraftj:antidote",
+   "zombiecraftj:battle_axe",
+   "zombiecraftj:burger",
+   "zombiecraftj:cleaver",
+   "zombiecraftj:crowbar",
+   "zombiecraftj:dagger",
+   "zombiecraftj:demon_blade",
+   "zombiecraftj:energy_bar",
+   "zombiecraftj:excavator",
+   "zombiecraftj:fire_axe",
+   "zombiecraftj:flashlight",
+   "zombiecraftj:golden_soup",
+   "zombiecraftj:grenade",
+   "zombiecraftj:jerky",
+   "zombiecraftj:katana",
+   "zombiecraftj:lumber_axe",
+   "zombiecraftj:machete",
+   "zombiecraftj:medkit",
+   "zombiecraftj:minigun",
+   "zombiecraftj:molotov",
+   "zombiecraftj:pistol",
+   "zombiecraftj:revolver",
+   "zombiecraftj:rpg",
+   "zombiecraftj:scythe",
+   "zombiecraftj:shotgun",
+   "zombiecraftj:silenced_pistol",
+   "zombiecraftj:slayer_blade",
+   "zombiecraftj:smg",
+   "zombiecraftj:sniper",
+   "zombiecraftj:spiked_bat",
+   "zombiecraftj:survival_multitool",
+   "zombiecraftj:survivor_stew",
+   "zombiecraftj:trench_shovel",
+   "zombiecraftj:war_hammer"
+  ]
+ }
+}

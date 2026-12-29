@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BB ",
+  "IRI",
+  " PP"
+ ],
+ "key": {
+  "B": "minecraft:iron_block",
+  "I": "minecraft:iron_ingot",
+  "R": "minecraft:redstone_block",
+  "P": "#minecraft:planks"
+ },
+ "result": {
+  "id": "zombiecraftj:shotgun",
+  "count": 1
+ }
+}

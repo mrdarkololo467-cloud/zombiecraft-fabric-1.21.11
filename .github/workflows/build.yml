@@ -14,7 +14,13 @@ jobs:
         with:
           gradle-version: '9.9.4'
       - name: build
-        run: gradle build --stacktrace
+        shell: bash
+        run: gradle build --stacktrace 2>&1 | tee build.log
+      - name: show errors as annotations
+        if: failure()
+        run: |
+          msg=$( (grep -A4 -E "error:|What went wrong" build.log || tail -60 build.log) | head -200 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error::$msg"
       - uses: actions/upload-artifact@v7
         with:
           name: mod

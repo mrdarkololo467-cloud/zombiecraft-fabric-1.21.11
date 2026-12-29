@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CPR",
+  " B "
+ ],
+ "key": {
+  "C": "minecraft:carrot",
+  "P": "minecraft:baked_potato",
+  "R": "minecraft:cooked_chicken",
+  "B": "minecraft:bowl"
+ },
+ "result": {
+  "id": "zombiecraftj:survivor_stew",
+  "count": 1
+ }
+}

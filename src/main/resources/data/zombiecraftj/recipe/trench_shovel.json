@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " I ",
+  "IsI",
+  " s "
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "s": "minecraft:stick"
+ },
+ "result": {
+  "id": "zombiecraftj:trench_shovel",
+  "count": 1
+ }
+}

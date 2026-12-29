@@ -1,0 +1,30 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 40,
+  "separation": 16,
+  "salt": 246813579
+ },
+ "structures": [
+  {
+   "structure": "zombiecraftj:general_lair",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:slaughterer_lair",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:doctor_lair",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:mother_lair",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:king_lair",
+   "weight": 1
+  }
+ ]
+}

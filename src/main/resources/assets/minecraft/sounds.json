@@ -1,0 +1,162 @@
+{
+ "entity.zombie.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie.ambient",
+  "sounds": [
+   "zombiecraftj:amb0",
+   "zombiecraftj:amb1",
+   "zombiecraftj:amb2",
+   "zombiecraftj:amb3",
+   "zombiecraftj:amb4"
+  ]
+ },
+ "entity.zombie.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie.hurt",
+  "sounds": [
+   "zombiecraftj:hurt0",
+   "zombiecraftj:hurt1",
+   "zombiecraftj:hurt2"
+  ]
+ },
+ "entity.zombie.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie.death",
+  "sounds": [
+   "zombiecraftj:death0",
+   "zombiecraftj:death1"
+  ]
+ },
+ "entity.zombie.step": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie.death",
+  "sounds": [
+   "zombiecraftj:step0",
+   "zombiecraftj:step1",
+   "zombiecraftj:step2"
+  ]
+ },
+ "entity.husk.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.husk.ambient",
+  "sounds": [
+   "zombiecraftj:amb0",
+   "zombiecraftj:amb1",
+   "zombiecraftj:amb2",
+   "zombiecraftj:amb3",
+   "zombiecraftj:amb4"
+  ]
+ },
+ "entity.husk.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.husk.hurt",
+  "sounds": [
+   "zombiecraftj:hurt0",
+   "zombiecraftj:hurt1",
+   "zombiecraftj:hurt2"
+  ]
+ },
+ "entity.husk.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.husk.death",
+  "sounds": [
+   "zombiecraftj:death0",
+   "zombiecraftj:death1"
+  ]
+ },
+ "entity.husk.step": {
+  "replace": true,
+  "subtitle": "subtitles.entity.husk.death",
+  "sounds": [
+   "zombiecraftj:step0",
+   "zombiecraftj:step1",
+   "zombiecraftj:step2"
+  ]
+ },
+ "entity.zombie_villager.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie_villager.ambient",
+  "sounds": [
+   "zombiecraftj:amb0",
+   "zombiecraftj:amb1",
+   "zombiecraftj:amb2",
+   "zombiecraftj:amb3",
+   "zombiecraftj:amb4"
+  ]
+ },
+ "entity.zombie_villager.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie_villager.hurt",
+  "sounds": [
+   "zombiecraftj:hurt0",
+   "zombiecraftj:hurt1",
+   "zombiecraftj:hurt2"
+  ]
+ },
+ "entity.zombie_villager.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie_villager.death",
+  "sounds": [
+   "zombiecraftj:death0",
+   "zombiecraftj:death1"
+  ]
+ },
+ "entity.zombie_villager.step": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie_villager.death",
+  "sounds": [
+   "zombiecraftj:step0",
+   "zombiecraftj:step1",
+   "zombiecraftj:step2"
+  ]
+ },
+ "entity.player.attack.strong": {
+  "replace": true,
+  "subtitle": "subtitles.entity.player.attack.strong",
+  "sounds": [
+   "zombiecraftj:hit0",
+   "zombiecraftj:hit1",
+   "zombiecraftj:hit2"
+  ]
+ },
+ "entity.player.attack.knockback": {
+  "replace": true,
+  "subtitle": "subtitles.entity.player.attack.knockback",
+  "sounds": [
+   "zombiecraftj:hit0",
+   "zombiecraftj:hit1",
+   "zombiecraftj:hit2"
+  ]
+ },
+ "entity.player.attack.weak": {
+  "replace": true,
+  "subtitle": "subtitles.entity.player.attack.weak",
+  "sounds": [
+   "zombiecraftj:swing0",
+   "zombiecraftj:swing1"
+  ]
+ },
+ "entity.player.attack.sweep": {
+  "replace": true,
+  "subtitle": "subtitles.entity.player.attack.sweep",
+  "sounds": [
+   "zombiecraftj:swing0",
+   "zombiecraftj:swing1"
+  ]
+ },
+ "entity.player.attack.nodamage": {
+  "replace": true,
+  "subtitle": "subtitles.entity.player.attack.nodamage",
+  "sounds": [
+   "zombiecraftj:swing0",
+   "zombiecraftj:swing1"
+  ]
+ },
+ "entity.player.attack.crit": {
+  "replace": true,
+  "subtitle": "subtitles.entity.player.attack.crit",
+  "sounds": [
+   "zombiecraftj:crit0"
+  ]
+ }
+}

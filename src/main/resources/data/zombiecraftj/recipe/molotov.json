@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S",
+  "C",
+  "B"
+ ],
+ "key": {
+  "S": "minecraft:string",
+  "C": "minecraft:coal",
+  "B": "minecraft:glass_bottle"
+ },
+ "result": {
+  "id": "zombiecraftj:molotov",
+  "count": 2
+ }
+}

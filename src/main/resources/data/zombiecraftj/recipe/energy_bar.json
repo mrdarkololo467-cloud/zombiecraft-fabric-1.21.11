@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "WHW"
+ ],
+ "key": {
+  "S": "minecraft:sugar",
+  "W": "minecraft:wheat",
+  "H": "minecraft:honey_bottle"
+ },
+ "result": {
+  "id": "zombiecraftj:energy_bar",
+  "count": 3
+ }
+}

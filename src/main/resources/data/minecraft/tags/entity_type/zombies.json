@@ -1,5 +1,25 @@
 {
  "values": [
-  "zombiecraftj:runner"
+  "zombiecraftj:runner",
+  "zombiecraftj:crawler",
+  "zombiecraftj:spitter",
+  "zombiecraftj:hunter",
+  "zombiecraftj:mimic",
+  "zombiecraftj:bomber",
+  "zombiecraftj:burning",
+  "zombiecraftj:bloater",
+  "zombiecraftj:brute",
+  "zombiecraftj:puller",
+  "zombiecraftj:frost",
+  "zombiecraftj:armored",
+  "zombiecraftj:screamer",
+  "zombiecraftj:nurse",
+  "zombiecraftj:ghost",
+  "zombiecraftj:butcher",
+  "zombiecraftj:general",
+  "zombiecraftj:slaughterer",
+  "zombiecraftj:doctor",
+  "zombiecraftj:mother",
+  "zombiecraftj:king"
  ]
 }
