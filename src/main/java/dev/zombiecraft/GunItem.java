@@ -29,6 +29,12 @@ public class GunItem extends Item {
         this.spec = spec;
     }
 
+    // ammo changes must not replay the equip animation on every shot
+    @Override
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return !oldStack.is(newStack.getItem());
+    }
+
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
         return ItemUseAnimation.NONE;

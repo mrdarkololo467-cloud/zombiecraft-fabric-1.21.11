@@ -11,6 +11,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ModEntities {
     public static final Map<Kind, EntityType<ModZombie>> TYPES = new EnumMap<>(Kind.class);
@@ -32,6 +36,8 @@ public final class ModEntities {
             TYPES.put(k, type);
             FabricDefaultAttributeRegistry.register(type, ModZombie.attributes(k));
         }
+        SpawnPlacements.register(TYPES.get(Kind.RUNNER), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         GRENADE = register("grenade", EntityType.Builder.<Grenade>of(Grenade::new, MobCategory.MISC)
                 .sized(0.35f, 0.35f).clientTrackingRange(8).updateInterval(2));
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, TYPES.get(Kind.RUNNER), 40, 1, 3);
