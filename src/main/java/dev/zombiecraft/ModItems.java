@@ -68,6 +68,8 @@ public final class ModItems {
         add("silenced_pistol", p -> new GunItem(new GunItem.Spec(8, 6, 1, 0.005f, 50, 1.5f, "silenced", "ammo_pistol", 4), p), props().durability(13));
 
         gun("m4", 30, 10, 2, 1, 0.012f, 110, 1.1f, "rifle", 48);
+        add("auto_turret", TurretItem::new, props().stacksTo(4));
+        add("ammo_turret", Item::new, props());
         add("backpack", BackpackItem::new, props().stacksTo(1));
 
         add("grenade", ThrowItem::new, props().stacksTo(8));

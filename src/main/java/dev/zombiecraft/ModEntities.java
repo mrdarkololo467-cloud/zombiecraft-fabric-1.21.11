@@ -19,6 +19,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class ModEntities {
     public static final Map<Kind, EntityType<ModZombie>> TYPES = new EnumMap<>(Kind.class);
     public static EntityType<Grenade> GRENADE;
+    public static EntityType<TurretEntity> TURRET;
 
     public static Kind kindOf(EntityType<?> type) {
         return Kind.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath().toUpperCase(java.util.Locale.ROOT));
@@ -38,6 +39,9 @@ public final class ModEntities {
         }
         SpawnPlacements.register(TYPES.get(Kind.RUNNER), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+        TURRET = register("turret", EntityType.Builder.<TurretEntity>of(TurretEntity::new, MobCategory.MISC)
+                .sized(1.0f, 2.0f).eyeHeight(1.6f).clientTrackingRange(10));
+        FabricDefaultAttributeRegistry.register(TURRET, TurretEntity.attributes());
         GRENADE = register("grenade", EntityType.Builder.<Grenade>of(Grenade::new, MobCategory.MISC)
                 .sized(0.35f, 0.35f).clientTrackingRange(8).updateInterval(2));
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, TYPES.get(Kind.RUNNER), 40, 1, 3);

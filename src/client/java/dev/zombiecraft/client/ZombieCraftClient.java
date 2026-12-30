@@ -3,6 +3,8 @@ package dev.zombiecraft.client;
 import dev.zombiecraft.Kind;
 import dev.zombiecraft.ModEntities;
 import dev.zombiecraft.ReloadPayload;
+import dev.zombiecraft.TurretMenu;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
@@ -17,6 +19,9 @@ public class ZombieCraftClient implements ClientModInitializer {
             EntityRenderers.register(ModEntities.TYPES.get(kind), context -> new HorrorRenderer(context, kind));
         }
         EntityRenderers.register(ModEntities.GRENADE, ThrownItemRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(TurretModel.LAYER, TurretModel::create);
+        EntityRenderers.register(ModEntities.TURRET, TurretRenderer::new);
+        MenuScreens.register(TurretMenu.TYPE, TurretScreen::new);
         GunControls.init();
         ScopeOverlay.init();
         ClientPlayNetworking.registerGlobalReceiver(ReloadPayload.TYPE,
