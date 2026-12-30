@@ -15,7 +15,7 @@ loom {
 
 	runs {
 		// headless test server used by CI to catch loading errors
-		gametest {
+		smoke {
 			server()
 			vmArg "-Dfabric-api.gametest"
 			runDir "build/gametest"
@@ -27,6 +27,15 @@ loom {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "zombiecraftj-test"
+		enableGameTests = false
+		enableClientGameTests = true
 	}
 }
 
