@@ -38,7 +38,7 @@ public final class GunAnim {
     }
 
     public static void shot(float recoil) {
-        shotAt = ticks;
+        shotAt = ticks + 1;
         strength = Math.min(1.6f, 0.45f + recoil * 0.16f);
     }
 
@@ -102,6 +102,7 @@ public final class GunAnim {
         float a = smooth(lerp(partial, aimBefore, aim));
         float side = player.getMainArm() == HumanoidArm.RIGHT ? 1f : -1f;
         float since = time - shotAt;
+        if (since < 0 && since > -1.5f) since = 0f;
         float kick = since >= 0 ? strength * (float) Math.exp(-since / 1.7f) : 0f;
 
         float p = -1f;
@@ -112,9 +113,9 @@ public final class GunAnim {
         float x = lerp(a, 0.56f - 0.5f / 16f, 0.56f - 8.96f / 16f);
         float y = lerp(a, -0.52f + view.hipY() / 16f, -0.52f + view.aimY() / 16f) - equip * 0.6f;
         float z = lerp(a, -0.72f - 1f / 16f, -0.72f + view.aimZ() / 16f);
-        y += (float) Math.sin(time * 0.09f) * 0.005f * (1f - a) + kick * 0.018f * (1f - a) - tilt * 0.07f;
-        x += (float) Math.sin(since * 3.1f) * kick * 0.012f - tilt * 0.08f;
-        z += kick * 0.13f + jerk * 0.07f;
+        y += (float) Math.sin(time * 0.09f) * 0.005f * (1f - a) + kick * 0.018f * (1f - a) + tilt * 0.13f;
+        x += (float) Math.sin(since * 3.1f) * kick * 0.012f - tilt * 0.17f;
+        z += kick * 0.13f + jerk * 0.07f - tilt * 0.06f;
 
         pose.pushPose();
         pose.translate(side * x, y, z);
@@ -122,8 +123,8 @@ public final class GunAnim {
         // rotate around the grip so the muzzle climbs
         float pivot = (view.gripZ() - 8f) / 16f * view.scale();
         pose.translate(0f, -0.1f, pivot);
-        pose.mulPose(Axis.XP.rotationDegrees(kick * 8f * (1f - 0.65f * a) + tilt * 16f - jerk * 5f));
-        pose.mulPose(Axis.ZP.rotationDegrees(side * (tilt * 32f + (float) Math.sin(since * 2.3f) * kick * 2.5f)));
+        pose.mulPose(Axis.XP.rotationDegrees(kick * 8f * (1f - 0.65f * a) + tilt * 22f - jerk * 5f));
+        pose.mulPose(Axis.ZP.rotationDegrees(side * (-tilt * 42f + (float) Math.sin(since * 2.3f) * kick * 2.5f)));
         pose.translate(0f, 0.1f, -pivot);
 
         pose.pushPose();
@@ -133,13 +134,13 @@ public final class GunAnim {
 
         magazine(gun, view, p, pose, light, painter);
 
-        if (since >= 0 && since < 1.4f && !gun.equals("silenced_pistol")) {
+        if (since >= 0 && since < 1.8f && !gun.equals("silenced_pistol")) {
             float s = view.scale() / 16f;
             float size = gun.equals("shotgun") || gun.equals("rpg") || gun.equals("sniper") ? 0.75f : 0.52f;
             pose.pushPose();
             pose.translate(0f, (view.muzzleY() - 8f) * s, (view.muzzleZ() - 9f) * s);
             pose.mulPose(Axis.ZP.rotationDegrees((shotAt * 137) % 360));
-            float flicker = size * (1f - since * 0.25f) * (1f - 0.45f * a);
+            float flicker = size * (1f - since * 0.2f) * (1f - 0.45f * a);
             pose.scale(flicker, flicker, flicker);
             painter.paint(part("muzzle_flash"), 0xF000F0);
             pose.popPose();
@@ -173,7 +174,7 @@ public final class GunAnim {
             }
         }
         pose.pushPose();
-        pose.translate(0f, -down * 0.75f, -forward * 0.35f);
+        pose.translate(0f, -down * 0.55f, -forward * 0.35f);
         pose.scale(view.scale(), view.scale(), view.scale());
         if (showMag) painter.paint(part("fp_" + gun + "_mag"), light);
         if (showLeft) painter.paint(part("fp_" + gun + "_left"), light);
