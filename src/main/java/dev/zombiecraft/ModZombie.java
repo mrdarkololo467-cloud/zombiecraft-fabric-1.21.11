@@ -3,6 +3,8 @@ package dev.zombiecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -89,6 +91,7 @@ public class ModZombie extends Zombie {
         }
         if (target == null) return;
         double d = distanceTo(target);
+        Abilities.always(level, this, target, d);
 
         if (k == Kind.BOMBER && d < 3.5) {
             fuse = 80;
@@ -185,8 +188,17 @@ public class ModZombie extends Zombie {
                 cooldown = 200;
             }
             default -> {
+                int wait = Abilities.use(level, this, target, d, sees);
+                if (wait > 0) cooldown = wait;
             }
         }
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        // the shielder soaks up most of every hit unless it burns
+        if (kind() == Kind.SHIELDER && !source.is(DamageTypeTags.IS_FIRE)) amount *= 0.45f;
+        return super.hurtServer(level, source, amount);
     }
 
     private void trail(ServerLevel level, LivingEntity target, boolean slime) {

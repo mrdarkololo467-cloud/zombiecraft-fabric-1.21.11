@@ -18,6 +18,7 @@ public class ZombieCraft implements ModInitializer {
         ModEntities.init();
         ModItems.init();
         TurretMenu.init();
+        Abilities.init();
         Director.init();
         PayloadTypeRegistry.playC2S().register(FirePayload.TYPE, FirePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(ReloadPayload.TYPE, ReloadPayload.CODEC);

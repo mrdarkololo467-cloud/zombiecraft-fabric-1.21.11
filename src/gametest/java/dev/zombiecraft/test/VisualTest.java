@@ -1,5 +1,6 @@
 package dev.zombiecraft.test;
 
+import net.minecraft.client.CameraType;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
@@ -87,6 +88,38 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("summon zombiecraftj:king -6.0 100 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
             context.waitTicks(30);
             context.takeScreenshot("zombies_3");
+            String[] fresh = {"toxic","splitter","leaper","thrower","leech","stalker","webber","regenerator","spark","shadow","glutton","quaker","shielder","lurker","weakener","jammer","spiked","berserker","charger","dizzy","withered","magnet","swarmer","floater","igniter","reviver","warlord","iceman","juggernaut","plague"};
+            for (int page = 0; page < 3; page++) {
+                server.runCommand("kill @e[type=!player]");
+                context.waitTicks(30);
+                for (int i = 0; i < 10; i++) {
+                    server.runCommand("summon zombiecraftj:" + fresh[page * 10 + i] + " " + (6.75 - i * 1.5) + " 100 " + (8 + i % 2 * 2)
+                            + " {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+                }
+                context.waitTicks(30);
+                context.takeScreenshot("new_" + page);
+            }
+            server.runCommand("kill @e[type=!player]");
+            server.runCommand("tp @a 0 100 0 0 10");
+            server.runCommand("item replace entity @a weapon.mainhand with zombiecraftj:ak");
+            context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(30);
+            context.takeScreenshot("third_front");
+            server.runCommand("tp @a 0 100 0 90 10");
+            context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+            context.waitTicks(30);
+            context.takeScreenshot("third_back");
+            context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+            server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");
+            server.runCommand("tp @a 0 100 0 0 12");
+            server.runCommand("summon zombiecraftj:turret 0 100 4 {Rotation:[200f,0f]}");
+            context.waitTicks(30);
+            context.takeScreenshot("turret");
+            server.runCommand("kill @e[type=!player]");
+            String[] items = {"canned_beans", "energy_drink", "pizza_slice", "burger", "medkit", "receiver", "motor", "auto_turret", "warlord_spawn_egg"};
+            for (int i = 0; i < 9; i++) server.runCommand("item replace entity @a hotbar." + i + " with zombiecraftj:" + items[i]);
+            context.waitTicks(20);
+            context.takeScreenshot("items_hotbar");
         }
         // a normal world, to look at the ground, the trees and the wrecks
         try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
