@@ -1,6 +1,47 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "zombiecraftj:item/revolver"
- }
+  "type": "minecraft:condition",
+  "property": "minecraft:using_item",
+  "on_true": {
+   "type": "minecraft:select",
+   "property": "minecraft:display_context",
+   "cases": [
+    {
+     "when": [
+      "firstperson_righthand",
+      "firstperson_lefthand"
+     ],
+     "model": {
+      "type": "minecraft:model",
+      "model": "zombiecraftj:item/revolver_aim"
+     }
+    }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "zombiecraftj:item/revolver"
+   }
+  },
+  "on_false": {
+   "type": "minecraft:select",
+   "property": "minecraft:display_context",
+   "cases": [
+    {
+     "when": [
+      "firstperson_righthand",
+      "firstperson_lefthand"
+     ],
+     "model": {
+      "type": "minecraft:model",
+      "model": "zombiecraftj:item/revolver_hands"
+     }
+    }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "zombiecraftj:item/revolver"
+   }
+  }
+ },
+ "hand_animation_on_swap": true
 }

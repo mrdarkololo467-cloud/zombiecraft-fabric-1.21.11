@@ -1,6 +1,8 @@
 package dev.zombiecraft;
 
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -22,11 +24,31 @@ public class GunItem extends Item {
     public record Spec(float damage, int delay, int pellets, float spread, int range, float recoil, String sound, String ammo, int noise) {
     }
 
+    private static final int RELOAD_TICKS = 35;
     private final Spec spec;
 
     public GunItem(Spec spec, Properties properties) {
         super(properties);
         this.spec = spec;
+    }
+
+    public Spec spec() {
+        return spec;
+    }
+
+    /** Semi automatic guns need a new click for every shot. */
+    public boolean automatic() {
+        return spec.delay() <= 4;
+    }
+
+    public float zoom() {
+        if (spec.sound().equals("sniper")) return 0.35f;
+        if (spec.ammo().equals("ammo_ak")) return 0.6f;
+        return 0.75f;
+    }
+
+    public static boolean isEmpty(ItemStack gun) {
+        return gun.getDamageValue() >= gun.getMaxDamage() - 1;
     }
 
     // ammo changes must not replay the equip animation on every shot
@@ -45,23 +67,39 @@ public class GunItem extends Item {
         return 72000;
     }
 
+    /** Right click only aims. */
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        ItemStack gun = player.getItemInHand(hand);
-        if (gun.getDamageValue() >= gun.getMaxDamage() - 1 || (player.isShiftKeyDown() && gun.getDamageValue() > 0)) {
-            if (level instanceof ServerLevel) reload(level, player, gun);
-            return InteractionResult.CONSUME;
-        }
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
     }
 
+    /** Called on the server when the attack button is pressed. */
+    public static void trigger(ServerPlayer player) {
+        ItemStack gun = player.getMainHandItem();
+        if (!(gun.getItem() instanceof GunItem item) || player.isSpectator() || player.getCooldowns().isOnCooldown(gun)) return;
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (isEmpty(gun)) {
+            item.reload(level, player, gun);
+            return;
+        }
+        item.fire(level, player);
+        if (!player.isCreative()) gun.setDamageValue(gun.getDamageValue() + 1);
+        if (isEmpty(gun)) item.reload(level, player, gun);
+        else player.getCooldowns().addCooldown(gun, item.spec.delay());
+    }
+
     // the last durability point is never used, so a magazine of N rounds has durability N + 1
-    private void reload(Level level, Player player, ItemStack gun) {
+    private void reload(ServerLevel level, Player player, ItemStack gun) {
         int need = gun.getDamageValue();
         Item ammo = ModItems.get(spec.ammo());
-        int got = player.isCreative() ? need : player.getInventory().clearOrCountMatchingItems(
-                s -> s.is(ammo), need, player.inventoryMenu.getCraftSlots());
+        int got = 0;
+        if (player.isCreative()) {
+            got = need;
+        } else {
+            got = player.getInventory().clearOrCountMatchingItems(s -> s.is(ammo), need, player.inventoryMenu.getCraftSlots());
+            if (got < need) got += BackpackItem.takeFromPacks(player, ammo, need - got);
+        }
         if (got <= 0) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.get("empty"), SoundSource.PLAYERS, 1f, 1f);
             player.getCooldowns().addCooldown(gun, 10);
@@ -69,24 +107,21 @@ public class GunItem extends Item {
         }
         gun.setDamageValue(need - got);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.get("reload"), SoundSource.PLAYERS, 1.5f, 1f);
-        player.getCooldowns().addCooldown(gun, 30);
+        player.getCooldowns().addCooldown(gun, RELOAD_TICKS);
     }
 
     @Override
     public void onUseTick(Level level, LivingEntity user, ItemStack gun, int remaining) {
-        if (!(user instanceof Player player)) return;
-        if ((getUseDuration(gun, user) - remaining) % spec.delay() != 0) return;
-        if (player.getCooldowns().isOnCooldown(gun)) return;
-        if (gun.getDamageValue() >= gun.getMaxDamage() - 1) {
-            player.stopUsingItem();
-            return;
-        }
-        if (level instanceof ServerLevel server) {
-            fire(server, player);
-            if (!player.isCreative()) gun.setDamageValue(gun.getDamageValue() + 1);
-            if (spec.delay() > 4) player.getCooldowns().addCooldown(gun, spec.delay());
-        } else {
-            player.setXRot(player.getXRot() - spec.recoil());
+        // laser dot while aiming a rifle
+        if (level instanceof ServerLevel server && user instanceof Player player && remaining % 2 == 0
+                && (spec.ammo().equals("ammo_ak") || spec.ammo().equals("ammo_smg"))) {
+            Vec3 from = player.getEyePosition();
+            HitResult hit = server.clip(new ClipContext(from, from.add(player.getViewVector(1f).scale(48)),
+                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+            if (hit.getType() != HitResult.Type.MISS) {
+                Vec3 p = hit.getLocation();
+                server.sendParticles(new DustParticleOptions(0xFF1010, 0.5f), p.x, p.y, p.z, 1, 0, 0, 0, 0);
+            }
         }
     }
 
@@ -99,7 +134,8 @@ public class GunItem extends Item {
         level.sendParticles(ParticleTypes.SMALL_FLAME, muzzle.x, muzzle.y, muzzle.z, 6, 0.03, 0.03, 0.03, 0.02);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, muzzle.x, muzzle.y, muzzle.z, 5, 0.05, 0.05, 0.05, 0.3);
         level.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 3, 0.02, 0.05, 0.02, 0.01);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.get(spec.sound()), SoundSource.PLAYERS, 3f, 1f);
+        String sound = Caves.inCave(level, player.blockPosition()) ? spec.sound() + "_echo" : spec.sound();
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.get(sound), SoundSource.PLAYERS, 3f, 1f);
         Director.noise(level, player.getX(), player.getY(), player.getZ(), spec.noise());
 
         if (spec.ammo().equals("ammo_rpg")) {
@@ -109,13 +145,17 @@ public class GunItem extends Item {
             return;
         }
         for (int i = 0; i < spec.pellets(); i++) {
-            Vec3 dir = look.add(random(level), random(level), random(level)).normalize();
+            Vec3 dir = look.add(aimed(random(level), player), aimed(random(level), player), aimed(random(level), player)).normalize();
             shoot(level, player, eye, dir, muzzle);
         }
     }
 
     private double random(ServerLevel level) {
         return level.getRandom().nextGaussian() * spec.spread();
+    }
+
+    private static double aimed(double value, Player player) {
+        return player.isUsingItem() ? value * 0.35 : value;
     }
 
     private void shoot(ServerLevel level, Player player, Vec3 from, Vec3 dir, Vec3 muzzle) {

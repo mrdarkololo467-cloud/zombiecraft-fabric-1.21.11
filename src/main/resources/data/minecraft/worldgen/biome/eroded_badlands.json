@@ -8,8 +8,8 @@
    }
   },
   "minecraft:gameplay/snow_golem_melts": true,
-  "minecraft:visual/sky_color": "#3d4248",
-  "minecraft:visual/fog_color": "#585c5e"
+  "minecraft:visual/sky_color": "#5b5048",
+  "minecraft:visual/fog_color": "#776a5b"
  },
  "carvers": [
   "minecraft:cave",
@@ -19,10 +19,10 @@
  "creature_spawn_probability": 0.03,
  "downfall": 0.0,
  "effects": {
-  "foliage_color": "#4f563a",
-  "grass_color": "#5c6344",
-  "water_color": "#2c3a36",
-  "dry_foliage_color": "#5a4a36"
+  "foliage_color": "#6a5c3a",
+  "grass_color": "#7a7048",
+  "water_color": "#3a3f34",
+  "dry_foliage_color": "#5e4a32"
  },
  "features": [
   [],

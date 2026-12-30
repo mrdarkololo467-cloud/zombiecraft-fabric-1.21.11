@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -199,10 +200,8 @@ public final class Director {
             if (time % 10 == 0) {
                 for (Zombie z : level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(32))) think(level, z);
             }
-            if (time % 20 == 0 && player.getHealth() <= 6) sound(level, player, "heart", 1f, 1f);
-            if (time % 200 == 0 && level.getRandom().nextFloat() < 0.35f) {
-                sound(level, player, level.getRandom().nextBoolean() ? "far" : "crow", 0.8f, 0.9f);
-            }
+            if (time % 1200 == 600 && level.getRandom().nextFloat() < 0.6f) sound(level, player, "crow", 0.7f, 1f);
+            if (time % 200 == 0) wave(level, player);
             if (time % 40 == 0) {
                 level.sendParticles(ParticleTypes.ASH, player.getX(), player.getY() + 2, player.getZ(), 120, 12, 5, 12, 0);
             }
@@ -234,6 +233,45 @@ public final class Director {
             lastDrop = day;
             supplyDrop(level, level.players().get(level.getRandom().nextInt(level.players().size())));
         }
+    }
+
+    /** Zombies appear around players by day (30%) and night (60%), more with every level. */
+    private static void wave(ServerLevel level, ServerPlayer player) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL || player.isCreative()) return;
+        long clock = level.getDayTime() % 24000;
+        boolean night = clock >= 13000 && clock < 23000;
+        int tier = tier(level);
+        if (level.getRandom().nextFloat() >= (night ? 0.6f : 0.3f) + 0.02f * tier) return;
+        if (level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(64)).size() >= 36) return;
+
+        double angle = level.getRandom().nextDouble() * Math.PI * 2;
+        double distance = 22 + level.getRandom().nextInt(16);
+        int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
+        int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
+        int count = 2 + level.getRandom().nextInt(3) + (night ? 1 : 0);
+        for (int i = 0; i < count; i++) {
+            BlockPos pos = stand(level, player, x + level.getRandom().nextInt(5) - 2, z + level.getRandom().nextInt(5) - 2);
+            if (pos != null) spawn(level, pick(level, tier), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        }
+    }
+
+    private static BlockPos stand(ServerLevel level, ServerPlayer player, int x, int z) {
+        if (!level.hasChunkAt(new BlockPos(x, player.getBlockY(), z))) return null;
+        if (!Caves.inCave(level, player.blockPosition())) {
+            return free(level, new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z));
+        }
+        for (int dy = 6; dy >= -6; dy--) {
+            BlockPos pos = free(level, new BlockPos(x, player.getBlockY() + dy, z));
+            if (pos != null) return pos;
+        }
+        return null;
+    }
+
+    private static BlockPos free(ServerLevel level, BlockPos pos) {
+        boolean open = level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
+                && level.getFluidState(pos).isEmpty();
+        return open && level.getBlockState(pos.below()).isSolidRender() ? pos : null;
     }
 
     private static void supplyDrop(ServerLevel level, ServerPlayer player) {

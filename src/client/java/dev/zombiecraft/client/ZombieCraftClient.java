@@ -15,5 +15,6 @@ public class ZombieCraftClient implements ClientModInitializer {
             EntityRenderers.register(ModEntities.TYPES.get(kind), context -> new HorrorRenderer(context, kind));
         }
         EntityRenderers.register(ModEntities.GRENADE, ThrownItemRenderer::new);
+        GunControls.init();
     }
 }

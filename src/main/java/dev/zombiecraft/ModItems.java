@@ -45,9 +45,10 @@ public final class ModItems {
     }
 
     private static void gun(String name, int mag, float damage, int delay, int pellets, float spread, int range, float recoil, String sound, int noise) {
-        GunItem.Spec spec = new GunItem.Spec(damage, delay, pellets, spread, range, recoil, sound, "ammo_" + name, noise);
+        String ammo = name.equals("m4") ? "ammo_ak" : "ammo_" + name;
+        GunItem.Spec spec = new GunItem.Spec(damage, delay, pellets, spread, range, recoil, sound, ammo, noise);
         add(name, p -> new GunItem(spec, p), props().durability(mag + 1));
-        add("ammo_" + name, Item::new, props().stacksTo(name.equals("rpg") ? 16 : 64));
+        if (!name.equals("m4")) add("ammo_" + name, Item::new, props().stacksTo(name.equals("rpg") ? 16 : 64));
     }
 
     private static void food(String name, int nutrition, float saturation) {
@@ -65,6 +66,9 @@ public final class ModItems {
         gun("minigun", 120, 9, 1, 1, 0.045f, 80, 0.35f, "heavy", 64);
         gun("rpg", 1, 0, 40, 0, 0f, 0, 7.0f, "rpg", 64);
         add("silenced_pistol", p -> new GunItem(new GunItem.Spec(8, 6, 1, 0.005f, 50, 1.5f, "silenced", "ammo_pistol", 4), p), props().durability(13));
+
+        gun("m4", 30, 10, 2, 1, 0.012f, 110, 1.1f, "rifle", 48);
+        add("backpack", BackpackItem::new, props().stacksTo(1));
 
         add("grenade", ThrowItem::new, props().stacksTo(8));
         add("molotov", ThrowItem::new, props().stacksTo(8));

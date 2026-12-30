@@ -1,6 +1,47 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "zombiecraftj:item/sniper"
- }
+  "type": "minecraft:condition",
+  "property": "minecraft:using_item",
+  "on_true": {
+   "type": "minecraft:select",
+   "property": "minecraft:display_context",
+   "cases": [
+    {
+     "when": [
+      "firstperson_righthand",
+      "firstperson_lefthand"
+     ],
+     "model": {
+      "type": "minecraft:model",
+      "model": "zombiecraftj:item/sniper_aim"
+     }
+    }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "zombiecraftj:item/sniper"
+   }
+  },
+  "on_false": {
+   "type": "minecraft:select",
+   "property": "minecraft:display_context",
+   "cases": [
+    {
+     "when": [
+      "firstperson_righthand",
+      "firstperson_lefthand"
+     ],
+     "model": {
+      "type": "minecraft:model",
+      "model": "zombiecraftj:item/sniper_hands"
+     }
+    }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "zombiecraftj:item/sniper"
+   }
+  }
+ },
+ "hand_animation_on_swap": true
 }

@@ -31,9 +31,10 @@
   "replace": true,
   "subtitle": "subtitles.entity.zombie.death",
   "sounds": [
-   "zombiecraftj:step0",
-   "zombiecraftj:step1",
-   "zombiecraftj:step2"
+   "zombiecraftj:step_hard0",
+   "zombiecraftj:step_hard1",
+   "zombiecraftj:step_hard2",
+   "zombiecraftj:step_hard3"
   ]
  },
  "entity.husk.ambient": {
@@ -68,9 +69,10 @@
   "replace": true,
   "subtitle": "subtitles.entity.husk.death",
   "sounds": [
-   "zombiecraftj:step0",
-   "zombiecraftj:step1",
-   "zombiecraftj:step2"
+   "zombiecraftj:step_hard0",
+   "zombiecraftj:step_hard1",
+   "zombiecraftj:step_hard2",
+   "zombiecraftj:step_hard3"
   ]
  },
  "entity.zombie_villager.ambient": {
@@ -105,9 +107,10 @@
   "replace": true,
   "subtitle": "subtitles.entity.zombie_villager.death",
   "sounds": [
-   "zombiecraftj:step0",
-   "zombiecraftj:step1",
-   "zombiecraftj:step2"
+   "zombiecraftj:step_hard0",
+   "zombiecraftj:step_hard1",
+   "zombiecraftj:step_hard2",
+   "zombiecraftj:step_hard3"
   ]
  },
  "entity.player.attack.strong": {
@@ -157,6 +160,994 @@
   "subtitle": "subtitles.entity.player.attack.crit",
   "sounds": [
    "zombiecraftj:crit0"
+  ]
+ },
+ "block.stone.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.deepslate.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.deepslate_bricks.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.deepslate_tiles.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.polished_deepslate.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.nether_bricks.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.netherrack.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.basalt.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.tuff.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.calcite.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.metal.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.copper.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.iron.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.polished_tuff.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.tuff_bricks.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.dripstone_block.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.wood.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "block.nether_wood.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "block.cherry_wood.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "block.bamboo_wood.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "block.ladder.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "block.scaffolding.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_hard0",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard1",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard2",
+    "volume": 0.6,
+    "pitch": 0.8
+   },
+   {
+    "name": "zombiecraftj:step_hard3",
+    "volume": 0.6,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "block.grass.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.wet_grass.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.rooted_dirt.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.moss.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.mud.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.azalea_leaves.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.cherry_leaves.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.vine.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 1.0
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 1.0
+   }
+  ]
+ },
+ "block.gravel.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.8,
+    "pitch": 0.75
+   }
+  ]
+ },
+ "block.sand.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.8,
+    "pitch": 0.75
+   }
+  ]
+ },
+ "block.soul_sand.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.8,
+    "pitch": 0.75
+   }
+  ]
+ },
+ "block.soul_soil.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.8,
+    "pitch": 0.75
+   }
+  ]
+ },
+ "block.suspicious_sand.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.8,
+    "pitch": 0.75
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.8,
+    "pitch": 0.75
+   }
+  ]
+ },
+ "block.snow.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 0.6
+   }
+  ]
+ },
+ "block.powder_snow.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 0.6
+   }
+  ]
+ },
+ "block.wool.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "zombiecraftj:step_soft0",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft1",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft2",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   {
+    "name": "zombiecraftj:step_soft3",
+    "volume": 0.6,
+    "pitch": 0.6
+   }
   ]
  }
 }

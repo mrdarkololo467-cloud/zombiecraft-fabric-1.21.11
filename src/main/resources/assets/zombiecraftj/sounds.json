@@ -12,17 +12,6 @@
    "zombiecraftj:roar0"
   ]
  },
- "far": {
-  "sounds": [
-   "zombiecraftj:far0",
-   "zombiecraftj:far1"
-  ]
- },
- "heart": {
-  "sounds": [
-   "zombiecraftj:heart0"
-  ]
- },
  "boom": {
   "sounds": [
    "zombiecraftj:boom0"
@@ -86,8 +75,7 @@
  },
  "crow": {
   "sounds": [
-   "zombiecraftj:crow0",
-   "zombiecraftj:crow1"
+   "zombiecraftj:crow0"
   ]
  },
  "spit": {
@@ -115,6 +103,56 @@
  "silenced": {
   "sounds": [
    "zombiecraftj:silenced"
+  ]
+ },
+ "step_echo": {
+  "sounds": [
+   "zombiecraftj:step_echo"
+  ]
+ },
+ "pistol_echo": {
+  "sounds": [
+   "zombiecraftj:pistol_echo"
+  ]
+ },
+ "revolver_echo": {
+  "sounds": [
+   "zombiecraftj:revolver_echo"
+  ]
+ },
+ "smg_echo": {
+  "sounds": [
+   "zombiecraftj:smg_echo"
+  ]
+ },
+ "shotgun_echo": {
+  "sounds": [
+   "zombiecraftj:shotgun_echo"
+  ]
+ },
+ "rifle_echo": {
+  "sounds": [
+   "zombiecraftj:rifle_echo"
+  ]
+ },
+ "heavy_echo": {
+  "sounds": [
+   "zombiecraftj:heavy_echo"
+  ]
+ },
+ "sniper_echo": {
+  "sounds": [
+   "zombiecraftj:sniper_echo"
+  ]
+ },
+ "silenced_echo": {
+  "sounds": [
+   "zombiecraftj:silenced_echo"
+  ]
+ },
+ "rpg_echo": {
+  "sounds": [
+   "zombiecraftj:rpg_echo"
   ]
  }
 }

@@ -1,6 +1,8 @@
 package dev.zombiecraft;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.resources.Identifier;
 
 public class ZombieCraft implements ModInitializer {
@@ -16,5 +18,7 @@ public class ZombieCraft implements ModInitializer {
         ModEntities.init();
         ModItems.init();
         Director.init();
+        PayloadTypeRegistry.playC2S().register(FirePayload.TYPE, FirePayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(FirePayload.TYPE, (payload, context) -> GunItem.trigger(context.player()));
     }
 }

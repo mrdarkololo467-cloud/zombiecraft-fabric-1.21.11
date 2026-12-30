@@ -97,5 +97,7 @@
  "entity.zombiecraftj.mother": "The Mother",
  "item.zombiecraftj.mother_spawn_egg": "The Mother Spawn Egg",
  "entity.zombiecraftj.king": "Zombie King",
- "item.zombiecraftj.king_spawn_egg": "Zombie King Spawn Egg"
+ "item.zombiecraftj.king_spawn_egg": "Zombie King Spawn Egg",
+ "item.zombiecraftj.m4": "M4 Rifle",
+ "item.zombiecraftj.backpack": "Backpack"
 }

@@ -7,8 +7,8 @@
     "sound": "minecraft:music.overworld.flower_forest"
    }
   },
-  "minecraft:visual/sky_color": "#3d4248",
-  "minecraft:visual/fog_color": "#585c5e"
+  "minecraft:visual/sky_color": "#5b5048",
+  "minecraft:visual/fog_color": "#776a5b"
  },
  "carvers": [
   "minecraft:cave",
@@ -17,10 +17,10 @@
  ],
  "downfall": 0.8,
  "effects": {
-  "water_color": "#2c3a36",
-  "grass_color": "#5c6344",
-  "foliage_color": "#4f563a",
-  "dry_foliage_color": "#5a4a36"
+  "water_color": "#3a3f34",
+  "grass_color": "#7a7048",
+  "foliage_color": "#6a5c3a",
+  "dry_foliage_color": "#5e4a32"
  },
  "features": [
   [],

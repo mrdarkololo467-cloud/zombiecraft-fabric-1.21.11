@@ -1,8 +1,8 @@
 {
  "placement": {
   "type": "minecraft:random_spread",
-  "spacing": 18,
-  "separation": 7,
+  "spacing": 16,
+  "separation": 6,
   "salt": 918273645
  },
  "structures": [
@@ -105,6 +105,30 @@
   {
    "structure": "zombiecraftj:water_tower",
    "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:police_street",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:container_yard",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:watchtower",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:survivor_camp",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:collapsed_block",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:bus_wreck",
+   "weight": 2
   }
  ]
 }
