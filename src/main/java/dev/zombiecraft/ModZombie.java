@@ -36,7 +36,7 @@ public class ModZombie extends Zombie {
     public static AttributeSupplier.Builder attributes(Kind k) {
         return Zombie.createAttributes()
                 .add(Attributes.MOVEMENT_SPEED, k.speed)
-                .add(Attributes.MAX_HEALTH, k.health)
+                .add(Attributes.MAX_HEALTH, k.health * (k.boss ? 1.5 : 1.7))
                 .add(Attributes.ATTACK_DAMAGE, k.damage)
                 .add(Attributes.ARMOR, k.armor)
                 .add(Attributes.SCALE, k.scale)

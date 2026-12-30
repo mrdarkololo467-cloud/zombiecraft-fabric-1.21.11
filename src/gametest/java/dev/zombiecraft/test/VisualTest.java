@@ -88,5 +88,24 @@ public class VisualTest implements FabricClientGameTest {
             context.waitTicks(30);
             context.takeScreenshot("zombies_3");
         }
+        // a normal world, to look at the ground, the trees and the wrecks
+        try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
+            TestServerContext server = world.getServer();
+            world.getClientWorld().waitForChunksRender();
+            server.runCommand("gamemode spectator @a");
+            server.runCommand("time set 6000");
+            server.runCommand("execute as @a at @s run tp @s ~ 110 ~ 0 25");
+            context.waitTicks(100);
+            world.getClientWorld().waitForChunksRender();
+            context.takeScreenshot("world_1");
+            server.runCommand("execute as @a at @s run tp @s ~60 95 ~60 135 20");
+            context.waitTicks(100);
+            world.getClientWorld().waitForChunksRender();
+            context.takeScreenshot("world_2");
+            server.runCommand("execute as @a at @s run place template zombiecraftj:police_911 ~-9 ~-12 ~6");
+            server.runCommand("execute as @a at @s run tp @s ~ ~-8 ~-2 0 12");
+            context.waitTicks(40);
+            context.takeScreenshot("world_911");
+        }
     }
 }

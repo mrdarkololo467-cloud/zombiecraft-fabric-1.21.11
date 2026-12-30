@@ -1,0 +1,57 @@
+{
+ "type": "minecraft:block_column",
+ "config": {
+  "allowed_placement": {
+   "type": "minecraft:matching_blocks",
+   "blocks": "minecraft:air"
+  },
+  "direction": "up",
+  "prioritize_tip": false,
+  "layers": [
+   {
+    "height": 1,
+    "provider": {
+     "type": "minecraft:weighted_state_provider",
+     "entries": [
+      {
+       "weight": 4,
+       "data": {
+        "Name": "minecraft:cobblestone_slab"
+       }
+      },
+      {
+       "weight": 2,
+       "data": {
+        "Name": "minecraft:andesite"
+       }
+      },
+      {
+       "weight": 1,
+       "data": {
+        "Name": "minecraft:cobweb"
+       }
+      },
+      {
+       "weight": 1,
+       "data": {
+        "Name": "minecraft:iron_bars"
+       }
+      },
+      {
+       "weight": 1,
+       "data": {
+        "Name": "minecraft:bone_block"
+       }
+      },
+      {
+       "weight": 2,
+       "data": {
+        "Name": "minecraft:cracked_stone_bricks"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

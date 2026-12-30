@@ -5,7 +5,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.commands.Commands;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -81,6 +85,15 @@ public final class Director {
         });
 
         ServerTickEvents.END_SERVER_TICK.register(Director::tick);
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Welcome.send(handler.getPlayer()));
+        CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) -> dispatcher.register(
+                Commands.literal("zombiecraft").then(Commands.literal("max").then(
+                        Commands.argument("count", IntegerArgumentType.integer(0, 200)).executes(context -> {
+                            maxZombies = IntegerArgumentType.getInteger(context, "count");
+                            context.getSource().sendSuccess(() -> Component.literal("§aحد الزومبي: " + maxZombies), true);
+                            return 1;
+                        })))));
     }
 
     private static boolean modify(Zombie z, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, double amount) {
@@ -112,7 +125,7 @@ public final class Director {
         int tier = tier(level);
         double bonus = tier * (tier + 19) / 400.0;
         // the health modifier also marks a zombie as already handled
-        if (!modify(z, Attributes.MAX_HEALTH, bonus)) return;
+        if (!modify(z, Attributes.MAX_HEALTH, bonus + (z.getType() == EntityType.ZOMBIE ? 0.7 : 0))) return;
         boolean boss = z instanceof ModZombie m && m.kind().boss;
         if (boss) {
             z.setPersistenceRequired();
@@ -121,9 +134,10 @@ public final class Director {
         }
         strengthen(z, tier);
         if (z.getType() != EntityType.ZOMBIE || level.dimension() != Level.OVERWORLD) return;
-        if (level.getEntitiesOfClass(Zombie.class, z.getBoundingBox().inflate(48)).size() > 45) return;
+        if (level.getEntitiesOfClass(Zombie.class, z.getBoundingBox().inflate(48)).size() > maxZombies) return;
 
         float extra = 0.66f + 0.08f * tier;
+        if (z.getRandom().nextBoolean()) return;
         while (extra > 0) {
             if (z.getRandom().nextFloat() < extra) spawn(level, pick(level, tier), z.getX(), z.getY(), z.getZ());
             extra -= 1f;
@@ -143,14 +157,15 @@ public final class Director {
         return EntityType.ZOMBIE;
     }
 
-    private static void spawn(ServerLevel level, EntityType<? extends Zombie> type, double x, double y, double z) {
+    private static Zombie spawn(ServerLevel level, EntityType<? extends Zombie> type, double x, double y, double z) {
         Zombie extra = type.create(level, EntitySpawnReason.MOB_SUMMONED);
-        if (extra == null) return;
+        if (extra == null) return null;
         extra.setPos(x, y, z);
         // marked before it loads, so extra zombies never multiply again
-        modify(extra, Attributes.MAX_HEALTH, tier(level) * (tier(level) + 19) / 400.0);
+        modify(extra, Attributes.MAX_HEALTH, tier(level) * (tier(level) + 19) / 400.0 + (type == EntityType.ZOMBIE ? 0.7 : 0));
         strengthen(extra, tier(level));
         level.addFreshEntity(extra);
+        return extra;
     }
 
     private static void think(ServerLevel level, Zombie z) {
@@ -201,7 +216,7 @@ public final class Director {
                 for (Zombie z : level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(32))) think(level, z);
             }
             if (time % 1200 == 600 && level.getRandom().nextFloat() < 0.6f) sound(level, player, "crow", 0.7f, 1f);
-            if (time % 200 == 0) wave(level, player);
+            if (time % 120 == 0) wave(level, player);
             if (time % 40 == 0) {
                 level.sendParticles(ParticleTypes.ASH, player.getX(), player.getY() + 2, player.getZ(), 120, 12, 5, 12, 0);
             }
@@ -235,24 +250,44 @@ public final class Director {
         }
     }
 
-    /** Zombies appear around players by day (30%) and night (60%), more with every level. */
+    /** Most zombies allowed around one player; /zombiecraft max changes it. */
+    public static int maxZombies = 60;
+    private static final Map<UUID, Integer> pressure = new HashMap<>();
+
+    /** A simple director: steady waves day and night, and a big horde when the pressure builds up. */
     private static void wave(ServerLevel level, ServerPlayer player) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL || player.isCreative()) return;
+        if (level.getDifficulty() == Difficulty.PEACEFUL) return;
         long clock = level.getDayTime() % 24000;
         boolean night = clock >= 13000 && clock < 23000;
         int tier = tier(level);
-        if (level.getRandom().nextFloat() >= (night ? 0.6f : 0.3f) + 0.02f * tier) return;
-        if (level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(64)).size() >= 36) return;
+        int alive = level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(64)).size();
+        int heat = pressure.merge(player.getUUID(), 4 + tier / 3 + (night ? 2 : 0), Integer::sum);
+        if (alive >= maxZombies) return;
 
-        double angle = level.getRandom().nextDouble() * Math.PI * 2;
-        double distance = 22 + level.getRandom().nextInt(16);
-        int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
-        int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
-        int count = 2 + level.getRandom().nextInt(3) + (night ? 1 : 0);
-        for (int i = 0; i < count; i++) {
-            BlockPos pos = stand(level, player, x + level.getRandom().nextInt(5) - 2, z + level.getRandom().nextInt(5) - 2);
-            if (pos != null) spawn(level, pick(level, tier), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        // about every four minutes (sooner when hard or noisy) a whole horde comes from one side
+        boolean horde = heat >= 200;
+        if (horde) {
+            pressure.put(player.getUUID(), 0);
+            player.displayClientMessage(Component.literal("§4§lالهورده جايه عليكم!"), true);
+            sound(level, player, "roar", 3f, 0.8f);
         }
+        int count = horde ? 20 + tier : 5 + level.getRandom().nextInt(4) + tier / 2 + (night ? 3 : 0);
+        count = Math.min(count, maxZombies - alive);
+        double side = level.getRandom().nextDouble() * Math.PI * 2;
+        for (int i = 0; i < count; i++) {
+            double angle = horde ? side + level.getRandom().nextGaussian() * 0.25 : level.getRandom().nextDouble() * Math.PI * 2;
+            double distance = 20 + level.getRandom().nextInt(18);
+            int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
+            int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
+            BlockPos pos = stand(level, player, x, z);
+            if (pos == null) continue;
+            Zombie zombie = spawn(level, pick(level, tier), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+            if (zombie != null && !player.isCreative() && (horde || level.getRandom().nextBoolean())) zombie.setTarget(player);
+        }
+    }
+
+    public static void heat(ServerPlayer player, int amount) {
+        pressure.merge(player.getUUID(), amount, Integer::sum);
     }
 
     private static BlockPos stand(ServerLevel level, ServerPlayer player, int x, int z) {

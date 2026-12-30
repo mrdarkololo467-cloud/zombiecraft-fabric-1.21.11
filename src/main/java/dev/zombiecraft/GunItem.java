@@ -5,8 +5,8 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -140,6 +140,7 @@ public class GunItem extends Item {
         level.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 3, 0.02, 0.05, 0.02, 0.01);
         String sound = Caves.inCave(level, player.blockPosition()) ? spec.sound() + "_echo" : spec.sound();
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.get(sound), SoundSource.PLAYERS, 3f, 1f);
+        if (player instanceof ServerPlayer shooter) Director.heat(shooter, 1);
         Director.noise(level, player.getX(), player.getY(), player.getZ(), spec.noise());
 
         if (spec.ammo().equals("ammo_rpg")) {
@@ -193,6 +194,6 @@ public class GunItem extends Item {
         target.invulnerableTime = 0;
         target.hurtServer(level, level.damageSources().playerAttack(player), damage);
         level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, point.x, point.y, point.z, head ? 10 : 3, 0.1, 0.1, 0.1, 0.1);
-        if (head) player.displayClientMessage(Component.literal("§cHEADSHOT"), true);
+        if (head && player instanceof ServerPlayer shooter) level.playSound(null, shooter.getX(), shooter.getY(), shooter.getZ(), SoundEvents.ARROW_HIT_PLAYER, SoundSource.PLAYERS, 0.5f, 1.6f);
     }
 }
