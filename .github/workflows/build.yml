@@ -50,7 +50,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
           timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest > client.log 2>&1 || echo "exit $?" >> client.log
-          msg=$( (grep -E -A4 "ERROR|Exception|Caused by|error:|What went wrong|exit [0-9]|Missing|Unable to" client.log | head -120; echo ----; tail -15 client.log) | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          msg=$(grep -vE 'ALSA|flite|[Nn]arrator|OpenAL|com.sun.jna|LWJGL' client.log | grep -E -A6 "Mixin|mixin|zombiecraft|Crash|Exception:|Error:|Caused by|AssertionError|exit [0-9]|FAILED|BUILD|wrong" | grep -v "Reloading ResourceManager" | head -60 | cut -c1-220 | head -c 3900 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice::$msg"
       - name: publish screenshots to their own branch
         shell: bash
