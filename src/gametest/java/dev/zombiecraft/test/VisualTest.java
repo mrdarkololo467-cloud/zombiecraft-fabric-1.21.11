@@ -135,9 +135,16 @@ public class VisualTest implements FabricClientGameTest {
             context.waitTicks(100);
             world.getClientWorld().waitForChunksRender();
             context.takeScreenshot("world_2");
-            server.runCommand("execute as @a at @s run place template zombiecraftj:police_911 ~-9 ~-12 ~6");
-            server.runCommand("execute as @a at @s run tp @s ~ ~-8 ~-2 0 12");
-            context.waitTicks(40);
+            // at eye level on the ground
+            server.runCommand("execute as @a at @s positioned over motion_blocking_no_leaves run tp @s ~ ~3 ~ 0 8");
+            context.waitTicks(80);
+            world.getClientWorld().waitForChunksRender();
+            context.takeScreenshot("ground_1");
+            server.runCommand("execute as @a at @s run fill ~-12 ~-4 ~4 ~12 ~-4 ~22 minecraft:coarse_dirt");
+            server.runCommand("execute as @a at @s run fill ~-12 ~-3 ~4 ~12 ~6 ~22 minecraft:air");
+            server.runCommand("execute as @a at @s run place template zombiecraftj:police_911 ~-9 ~-4 ~9");
+            server.runCommand("execute as @a at @s run tp @s ~ ~1 ~-2 0 10");
+            context.waitTicks(60);
             context.takeScreenshot("world_911");
         }
     }
