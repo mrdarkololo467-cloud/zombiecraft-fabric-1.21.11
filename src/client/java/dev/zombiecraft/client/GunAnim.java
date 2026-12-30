@@ -136,7 +136,7 @@ public final class GunAnim {
 
         if (since >= 0 && since < 1.8f && !gun.equals("silenced_pistol")) {
             float s = view.scale() / 16f;
-            float size = gun.equals("shotgun") || gun.equals("rpg") || gun.equals("sniper") ? 0.75f : 0.52f;
+            float size = gun.equals("minigun") ? 1.4f : gun.equals("shotgun") || gun.equals("rpg") || gun.equals("sniper") ? 1.15f : 0.85f;
             pose.pushPose();
             pose.translate(0f, (view.muzzleY() - 8f) * s, (view.muzzleZ() - 9f) * s);
             pose.mulPose(Axis.ZP.rotationDegrees((shotAt * 137) % 360));
