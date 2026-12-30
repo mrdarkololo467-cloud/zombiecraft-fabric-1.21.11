@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NN ",
+  " NN",
+  "NN "
+ ],
+ "key": {
+  "N": "minecraft:iron_nugget"
+ },
+ "result": {
+  "id": "zombiecraftj:spring",
+  "count": 2
+ }
+}

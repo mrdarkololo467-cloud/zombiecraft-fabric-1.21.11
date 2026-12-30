@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "minecraft:kelp"
+ ],
+ "result": {
+  "id": "zombiecraftj:water_bottle",
+  "count": 1
+ }
+}

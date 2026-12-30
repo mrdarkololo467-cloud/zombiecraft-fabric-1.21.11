@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:honey_bottle",
+  "minecraft:sugar"
+ ],
+ "result": {
+  "id": "zombiecraftj:honey_jar",
+  "count": 1
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:iron_nugget",
+  "minecraft:cooked_beef",
+  "minecraft:cooked_porkchop"
+ ],
+ "result": {
+  "id": "zombiecraftj:canned_meat",
+  "count": 3
+ }
+}

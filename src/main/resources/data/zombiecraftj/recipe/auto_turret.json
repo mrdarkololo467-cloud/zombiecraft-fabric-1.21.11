@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BCB",
+  "MRM",
+  "PNP"
+ ],
+ "key": {
+  "B": "zombiecraftj:barrel_long",
+  "C": "zombiecraftj:circuit",
+  "M": "zombiecraftj:motor",
+  "R": "zombiecraftj:receiver",
+  "P": "zombiecraftj:steel_plate",
+  "N": "minecraft:netherite_ingot"
+ },
+ "result": {
+  "id": "zombiecraftj:auto_turret",
+  "count": 1
+ }
+}

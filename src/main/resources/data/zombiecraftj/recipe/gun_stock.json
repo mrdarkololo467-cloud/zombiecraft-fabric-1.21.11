@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "WW ",
+  "WWW",
+  "  S"
+ ],
+ "key": {
+  "W": "#minecraft:planks",
+  "S": "zombiecraftj:screws"
+ },
+ "result": {
+  "id": "zombiecraftj:gun_stock",
+  "count": 1
+ }
+}

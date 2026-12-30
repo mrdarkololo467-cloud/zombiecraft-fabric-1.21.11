@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BPB"
+ ],
+ "key": {
+  "B": "zombiecraftj:barrel_short",
+  "P": "zombiecraftj:steel_plate"
+ },
+ "result": {
+  "id": "zombiecraftj:barrel_long",
+  "count": 1
+ }
+}

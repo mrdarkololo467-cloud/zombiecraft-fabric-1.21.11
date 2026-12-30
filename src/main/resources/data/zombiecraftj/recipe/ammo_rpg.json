@@ -1,18 +1,19 @@
 {
  "type": "minecraft:crafting_shaped",
- "category": "misc",
+ "category": "equipment",
  "pattern": [
   " I ",
-  "ITI",
-  " G "
+  "PGP",
+  " C "
  ],
  "key": {
   "I": "minecraft:iron_ingot",
-  "T": "minecraft:tnt",
-  "G": "minecraft:gunpowder"
+  "P": "zombiecraftj:steel_plate",
+  "G": "minecraft:tnt",
+  "C": "zombiecraftj:casing"
  },
  "result": {
   "id": "zombiecraftj:ammo_rpg",
-  "count": 3
+  "count": 1
  }
 }

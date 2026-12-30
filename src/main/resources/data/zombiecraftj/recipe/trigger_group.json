@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "IRI",
+  " S ",
+  " N "
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "R": "zombiecraftj:spring",
+  "S": "zombiecraftj:screws",
+  "N": "minecraft:iron_nugget"
+ },
+ "result": {
+  "id": "zombiecraftj:trigger_group",
+  "count": 1
+ }
+}

@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "RII",
-  "RsI",
-  " s "
+  "BP ",
+  "PH ",
+  " H "
  ],
  "key": {
-  "R": "minecraft:redstone",
-  "I": "minecraft:iron_ingot",
-  "s": "minecraft:stick"
+  "B": "zombiecraftj:blade_blank",
+  "P": "zombiecraftj:steel_plate",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:fire_axe",

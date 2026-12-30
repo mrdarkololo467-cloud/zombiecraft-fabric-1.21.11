@@ -1,16 +1,19 @@
 {
  "type": "minecraft:crafting_shaped",
- "category": "misc",
+ "category": "equipment",
  "pattern": [
-  "BBB",
-  "GRB",
-  " PP"
+  "BR ",
+  "PTS",
+  "MG "
  ],
  "key": {
-  "B": "minecraft:iron_block",
-  "G": "minecraft:gold_ingot",
-  "R": "minecraft:redstone_block",
-  "P": "#minecraft:logs"
+  "B": "zombiecraftj:barrel_long",
+  "R": "zombiecraftj:receiver",
+  "P": "#minecraft:planks",
+  "T": "zombiecraftj:trigger_group",
+  "S": "zombiecraftj:gun_stock",
+  "M": "zombiecraftj:magazine",
+  "G": "zombiecraftj:grip"
  },
  "result": {
   "id": "zombiecraftj:ak",

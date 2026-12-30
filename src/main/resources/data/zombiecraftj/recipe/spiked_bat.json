@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  " IL",
-  " LI",
-  "s  "
+  " SW",
+  " WS",
+  "H  "
  ],
  "key": {
-  "I": "minecraft:iron_nugget",
-  "L": "#minecraft:logs",
-  "s": "minecraft:stick"
+  "S": "zombiecraftj:screws",
+  "W": "#minecraft:planks",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:spiked_bat",

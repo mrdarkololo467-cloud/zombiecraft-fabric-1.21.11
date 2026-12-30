@@ -1,17 +1,13 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "pattern": [
-  "RRR",
-  "CGC"
+ "ingredients": [
+  "zombiecraftj:casing",
+  "minecraft:gunpowder",
+  "minecraft:paper"
  ],
- "key": {
-  "R": "minecraft:red_dye",
-  "C": "minecraft:copper_ingot",
-  "G": "minecraft:gunpowder"
- },
  "result": {
   "id": "zombiecraftj:ammo_shotgun",
-  "count": 30
+  "count": 8
  }
 }

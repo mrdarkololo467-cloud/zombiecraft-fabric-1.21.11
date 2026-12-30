@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bread",
+  "minecraft:milk_bucket",
+  "minecraft:beetroot"
+ ],
+ "result": {
+  "id": "zombiecraftj:pizza_slice",
+  "count": 3
+ }
+}

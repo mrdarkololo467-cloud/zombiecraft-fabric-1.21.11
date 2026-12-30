@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bread",
+  "minecraft:bread"
+ ],
+ "result": {
+  "id": "zombiecraftj:bread_ration",
+  "count": 1
+ }
+}

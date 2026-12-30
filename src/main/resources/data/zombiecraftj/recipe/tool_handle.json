@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "L",
+  "S",
+  "S"
+ ],
+ "key": {
+  "L": "minecraft:leather",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "zombiecraftj:tool_handle",
+  "count": 1
+ }
+}

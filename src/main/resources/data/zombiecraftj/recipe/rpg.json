@@ -1,17 +1,17 @@
 {
  "type": "minecraft:crafting_shaped",
- "category": "misc",
+ "category": "equipment",
  "pattern": [
-  "BBB",
-  "DTN",
-  "  P"
+  "PPP",
+  "BBL",
+  " TG"
  ],
  "key": {
-  "B": "minecraft:iron_block",
-  "D": "minecraft:diamond_block",
-  "T": "minecraft:tnt",
-  "N": "minecraft:netherite_ingot",
-  "P": "#minecraft:logs"
+  "P": "zombiecraftj:steel_plate",
+  "B": "zombiecraftj:barrel_long",
+  "L": "zombiecraftj:scope_lens",
+  "T": "zombiecraftj:trigger_group",
+  "G": "zombiecraftj:grip"
  },
  "result": {
   "id": "zombiecraftj:rpg",

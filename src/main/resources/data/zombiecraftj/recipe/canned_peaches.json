@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:iron_nugget",
+  "minecraft:sugar",
+  "minecraft:apple",
+  "minecraft:apple"
+ ],
+ "result": {
+  "id": "zombiecraftj:canned_peaches",
+  "count": 2
+ }
+}

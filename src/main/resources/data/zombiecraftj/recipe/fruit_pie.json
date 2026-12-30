@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:wheat",
+  "minecraft:egg",
+  "minecraft:sugar",
+  "minecraft:sweet_berries",
+  "minecraft:apple"
+ ],
+ "result": {
+  "id": "zombiecraftj:fruit_pie",
+  "count": 2
+ }
+}

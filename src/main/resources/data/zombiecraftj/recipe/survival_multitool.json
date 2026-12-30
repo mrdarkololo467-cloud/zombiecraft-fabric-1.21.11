@@ -2,15 +2,15 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "III",
-  "FsS",
-  " s "
+  "BSP",
+  " H ",
+  " H "
  ],
  "key": {
-  "I": "minecraft:iron_ingot",
-  "F": "minecraft:flint",
-  "S": "minecraft:iron_shovel",
-  "s": "minecraft:stick"
+  "B": "zombiecraftj:blade_blank",
+  "S": "zombiecraftj:screws",
+  "P": "zombiecraftj:steel_plate",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:survival_multitool",

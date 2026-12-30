@@ -1,16 +1,12 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "pattern": [
-  "WPW",
-  "PAP",
-  "WPW"
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:white_wool",
+  "minecraft:glistering_melon_slice",
+  "minecraft:red_dye"
  ],
- "key": {
-  "W": "minecraft:white_wool",
-  "P": "minecraft:paper",
-  "A": "minecraft:apple"
- },
  "result": {
   "id": "zombiecraftj:medkit",
   "count": 1

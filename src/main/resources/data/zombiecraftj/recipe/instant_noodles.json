@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:wheat",
+  "minecraft:wheat",
+  "minecraft:bowl",
+  "minecraft:dried_kelp"
+ ],
+ "result": {
+  "id": "zombiecraftj:instant_noodles",
+  "count": 2
+ }
+}

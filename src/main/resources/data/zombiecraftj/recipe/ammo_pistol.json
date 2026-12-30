@@ -1,17 +1,12 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "pattern": [
-  "C",
-  "G",
-  "C"
+ "ingredients": [
+  "zombiecraftj:casing",
+  "minecraft:gunpowder"
  ],
- "key": {
-  "C": "minecraft:copper_ingot",
-  "G": "minecraft:gunpowder"
- },
  "result": {
   "id": "zombiecraftj:ammo_pistol",
-  "count": 30
+  "count": 16
  }
 }

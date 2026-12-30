@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "zombiecraftj:casing",
+  "minecraft:gunpowder",
+  "minecraft:iron_ingot",
+  "minecraft:gold_nugget"
+ ],
+ "result": {
+  "id": "zombiecraftj:ammo_turret",
+  "count": 32
+ }
+}

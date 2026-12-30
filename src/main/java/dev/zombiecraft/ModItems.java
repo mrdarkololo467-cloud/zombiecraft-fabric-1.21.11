@@ -5,7 +5,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -55,6 +62,25 @@ public final class ModItems {
         add(name, Item::new, props().food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
     }
 
+    private static MobEffectInstance effect(Holder<MobEffect> effect, int seconds, int level) {
+        return new MobEffectInstance(effect, seconds * 20, level);
+    }
+
+    // a food or drink that also gives effects, and can be taken while full
+    private static void consumable(String name, int nutrition, float saturation, Consumable.Builder how, MobEffectInstance... effects) {
+        FoodProperties food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build();
+        how.onConsume(new ApplyStatusEffectsConsumeEffect(List.of(effects)));
+        add(name, Item::new, props().food(food, how.build()));
+    }
+
+    private static void meal(String name, int nutrition, float saturation, MobEffectInstance... effects) {
+        consumable(name, nutrition, saturation, Consumables.defaultFood(), effects);
+    }
+
+    private static void drink(String name, int nutrition, float saturation, MobEffectInstance... effects) {
+        consumable(name, nutrition, saturation, Consumables.defaultDrink(), effects);
+    }
+
     public static void init() {
         //  name       mag dmg delay pellets spread range recoil sound noise
         gun("pistol", 12, 8, 6, 1, 0.005f, 60, 2.0f, "pistol", 32);
@@ -100,9 +126,29 @@ public final class ModItems {
         add("antidote", p -> new UseItem(false, p), props().stacksTo(16));
         food("survivor_stew", 10, 0.8f);
         food("jerky", 6, 0.8f);
-        food("energy_bar", 4, 0.6f);
+        meal("energy_bar", 4, 0.6f, effect(MobEffects.REGENERATION, 10, 0), effect(MobEffects.SPEED, 30, 0));
         food("burger", 12, 0.8f);
-        food("golden_soup", 8, 1.2f);
+        meal("golden_soup", 8, 1.2f, effect(MobEffects.REGENERATION, 15, 1), effect(MobEffects.ABSORPTION, 120, 1));
+        food("canned_beans", 6, 0.7f);
+        food("canned_meat", 8, 0.8f);
+        meal("canned_peaches", 5, 0.6f, effect(MobEffects.REGENERATION, 6, 0));
+        food("bread_ration", 7, 0.6f);
+        meal("chocolate_bar", 4, 0.4f, effect(MobEffects.SPEED, 25, 0));
+        drink("water_bottle", 1, 0.2f, effect(MobEffects.REGENERATION, 6, 0));
+        drink("energy_drink", 2, 0.2f, effect(MobEffects.SPEED, 60, 1), effect(MobEffects.HASTE, 60, 0), effect(MobEffects.REGENERATION, 8, 0));
+        drink("coffee", 2, 0.3f, effect(MobEffects.SPEED, 45, 0), effect(MobEffects.HASTE, 45, 1), effect(MobEffects.NIGHT_VISION, 45, 0));
+        meal("instant_noodles", 7, 0.6f, effect(MobEffects.RESISTANCE, 20, 0));
+        food("pizza_slice", 8, 0.7f);
+        food("hot_dog", 7, 0.7f);
+        food("dried_fish", 6, 0.7f);
+        meal("honey_jar", 6, 0.8f, effect(MobEffects.REGENERATION, 12, 0));
+        meal("army_ration", 14, 1.0f, effect(MobEffects.RESISTANCE, 60, 0), effect(MobEffects.STRENGTH, 60, 0));
+        food("fruit_pie", 9, 0.8f);
+
+        for (String part : new String[]{"barrel_short", "barrel_long", "receiver", "trigger_group", "gun_stock", "grip", "magazine",
+                "spring", "scope_lens", "steel_plate", "screws", "casing", "blade_blank", "tool_handle", "circuit", "motor"}) {
+            add(part, Item::new, props());
+        }
 
         for (Kind k : Kind.values()) {
             add(k.id() + "_spawn_egg", SpawnEggItem::new, props().spawnEgg(ModEntities.TYPES.get(k)));

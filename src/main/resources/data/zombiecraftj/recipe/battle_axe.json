@@ -2,13 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "DDD",
-  "DsD",
-  " s "
+  "BDB",
+  "BHB",
+  " H "
  ],
  "key": {
+  "B": "zombiecraftj:blade_blank",
   "D": "minecraft:diamond",
-  "s": "minecraft:stick"
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:battle_axe",

@@ -2,14 +2,13 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "  I",
-  " I ",
-  "sF "
+  "  B",
+  " B ",
+  "H  "
  ],
  "key": {
-  "I": "minecraft:iron_ingot",
-  "F": "minecraft:flint",
-  "s": "minecraft:stick"
+  "B": "zombiecraftj:blade_blank",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:katana",

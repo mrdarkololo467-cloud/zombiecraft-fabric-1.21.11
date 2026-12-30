@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "LP",
+  "LP",
+  " P"
+ ],
+ "key": {
+  "L": "minecraft:leather",
+  "P": "#minecraft:planks"
+ },
+ "result": {
+  "id": "zombiecraftj:grip",
+  "count": 1
+ }
+}

@@ -1,18 +1,19 @@
 {
  "type": "minecraft:crafting_shaped",
- "category": "misc",
+ "category": "equipment",
  "pattern": [
-  "SBB",
-  "DRI",
-  "  P"
+  "LLP",
+  "BRS",
+  " TG"
  ],
  "key": {
-  "S": "minecraft:spyglass",
-  "B": "minecraft:iron_block",
-  "D": "minecraft:diamond",
-  "R": "minecraft:redstone_block",
-  "I": "minecraft:iron_ingot",
-  "P": "#minecraft:logs"
+  "L": "zombiecraftj:scope_lens",
+  "P": "zombiecraftj:steel_plate",
+  "B": "zombiecraftj:barrel_long",
+  "R": "zombiecraftj:receiver",
+  "S": "zombiecraftj:gun_stock",
+  "T": "zombiecraftj:trigger_group",
+  "G": "zombiecraftj:grip"
  },
  "result": {
   "id": "zombiecraftj:sniper",

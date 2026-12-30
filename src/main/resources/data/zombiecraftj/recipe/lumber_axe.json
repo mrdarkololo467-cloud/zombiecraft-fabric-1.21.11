@@ -2,14 +2,13 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "II ",
-  "IL ",
-  " s "
+  "PP ",
+  "PH ",
+  " H "
  ],
  "key": {
-  "I": "minecraft:iron_ingot",
-  "L": "#minecraft:logs",
-  "s": "minecraft:stick"
+  "P": "zombiecraftj:steel_plate",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:lumber_axe",

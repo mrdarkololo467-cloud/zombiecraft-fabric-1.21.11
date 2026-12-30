@@ -1,17 +1,15 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "pattern": [
-  " T ",
-  "TIT",
-  " T "
+ "ingredients": [
+  "zombiecraftj:casing",
+  "zombiecraftj:steel_plate",
+  "minecraft:gunpowder",
+  "minecraft:gunpowder",
+  "zombiecraftj:spring"
  ],
- "key": {
-  "T": "minecraft:tnt",
-  "I": "minecraft:iron_block"
- },
  "result": {
   "id": "zombiecraftj:grenade",
-  "count": 1
+  "count": 2
  }
 }

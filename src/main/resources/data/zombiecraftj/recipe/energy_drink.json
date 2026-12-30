@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "minecraft:sugar",
+  "minecraft:glowstone_dust",
+  "minecraft:iron_nugget"
+ ],
+ "result": {
+  "id": "zombiecraftj:energy_drink",
+  "count": 2
+ }
+}

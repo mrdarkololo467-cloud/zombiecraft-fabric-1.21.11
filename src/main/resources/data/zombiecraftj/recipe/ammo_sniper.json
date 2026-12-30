@@ -1,18 +1,13 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "pattern": [
-  "D",
-  "G",
-  "B"
+ "ingredients": [
+  "zombiecraftj:casing",
+  "minecraft:gunpowder",
+  "minecraft:gold_ingot"
  ],
- "key": {
-  "D": "minecraft:diamond",
-  "G": "minecraft:gunpowder",
-  "B": "minecraft:copper_block"
- },
  "result": {
   "id": "zombiecraftj:ammo_sniper",
-  "count": 30
+  "count": 6
  }
 }

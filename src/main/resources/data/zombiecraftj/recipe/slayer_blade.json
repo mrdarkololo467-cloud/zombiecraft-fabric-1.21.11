@@ -2,14 +2,14 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  " D ",
-  "GDG",
-  " s "
+  "DBD",
+  " B ",
+  " H "
  ],
  "key": {
   "D": "minecraft:diamond",
-  "G": "minecraft:gold_ingot",
-  "s": "minecraft:stick"
+  "B": "zombiecraftj:blade_blank",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:slayer_blade",

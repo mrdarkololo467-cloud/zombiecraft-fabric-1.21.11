@@ -1,15 +1,17 @@
 {
  "type": "minecraft:crafting_shaped",
- "category": "misc",
+ "category": "equipment",
  "pattern": [
-  "II ",
-  " RI",
-  "  P"
+  "RB ",
+  "TS ",
+  "G  "
  ],
  "key": {
-  "I": "minecraft:iron_ingot",
-  "R": "minecraft:redstone",
-  "P": "minecraft:oak_planks"
+  "R": "zombiecraftj:receiver",
+  "B": "zombiecraftj:barrel_short",
+  "T": "zombiecraftj:trigger_group",
+  "S": "zombiecraftj:spring",
+  "G": "zombiecraftj:grip"
  },
  "result": {
   "id": "zombiecraftj:pistol",

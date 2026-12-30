@@ -2,12 +2,13 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  " II",
+  "II ",
   " I ",
-  "I  "
+  " IH"
  ],
  "key": {
-  "I": "minecraft:iron_ingot"
+  "I": "minecraft:iron_ingot",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:crowbar",

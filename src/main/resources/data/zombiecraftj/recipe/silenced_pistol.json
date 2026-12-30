@@ -2,15 +2,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "WI ",
-  " RI",
-  "  P"
+  "PWN"
  ],
  "key": {
+  "P": "zombiecraftj:pistol",
   "W": "minecraft:black_wool",
-  "I": "minecraft:iron_ingot",
-  "R": "minecraft:redstone",
-  "P": "minecraft:oak_planks"
+  "N": "zombiecraftj:barrel_short"
  },
  "result": {
   "id": "zombiecraftj:silenced_pistol",

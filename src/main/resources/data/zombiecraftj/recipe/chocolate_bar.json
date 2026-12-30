@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:cocoa_beans",
+  "minecraft:cocoa_beans",
+  "minecraft:sugar"
+ ],
+ "result": {
+  "id": "zombiecraftj:chocolate_bar",
+  "count": 2
+ }
+}

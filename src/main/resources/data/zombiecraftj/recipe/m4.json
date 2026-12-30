@@ -2,16 +2,19 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "BBI",
-  "GRI",
-  " BP"
+  "LR ",
+  "BTS",
+  "MGP"
  ],
  "key": {
-  "B": "minecraft:iron_block",
-  "I": "minecraft:iron_ingot",
-  "G": "minecraft:gold_ingot",
-  "R": "minecraft:redstone_block",
-  "P": "minecraft:oak_planks"
+  "L": "zombiecraftj:scope_lens",
+  "R": "zombiecraftj:receiver",
+  "B": "zombiecraftj:barrel_long",
+  "T": "zombiecraftj:trigger_group",
+  "S": "zombiecraftj:gun_stock",
+  "M": "zombiecraftj:magazine",
+  "G": "zombiecraftj:grip",
+  "P": "zombiecraftj:steel_plate"
  },
  "result": {
   "id": "zombiecraftj:m4",

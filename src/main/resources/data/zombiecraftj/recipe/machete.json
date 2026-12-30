@@ -2,13 +2,13 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "pattern": [
-  "  I",
-  " I ",
-  "L  "
+  " B",
+  " B",
+  " H"
  ],
  "key": {
-  "I": "minecraft:iron_ingot",
-  "L": "minecraft:leather"
+  "B": "zombiecraftj:blade_blank",
+  "H": "zombiecraftj:tool_handle"
  },
  "result": {
   "id": "zombiecraftj:machete",
