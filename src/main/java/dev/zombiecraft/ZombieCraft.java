@@ -19,6 +19,7 @@ public class ZombieCraft implements ModInitializer {
         ModItems.init();
         Director.init();
         PayloadTypeRegistry.playC2S().register(FirePayload.TYPE, FirePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(ReloadPayload.TYPE, ReloadPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(FirePayload.TYPE, (payload, context) -> GunItem.trigger(context.player()));
     }
 }

@@ -154,5 +154,55 @@
   "sounds": [
    "zombiecraftj:rpg_echo"
   ]
+ },
+ "reload_pistol": {
+  "sounds": [
+   "zombiecraftj:reload_pistol"
+  ]
+ },
+ "reload_silenced_pistol": {
+  "sounds": [
+   "zombiecraftj:reload_silenced_pistol"
+  ]
+ },
+ "reload_revolver": {
+  "sounds": [
+   "zombiecraftj:reload_revolver"
+  ]
+ },
+ "reload_smg": {
+  "sounds": [
+   "zombiecraftj:reload_smg"
+  ]
+ },
+ "reload_shotgun": {
+  "sounds": [
+   "zombiecraftj:reload_shotgun"
+  ]
+ },
+ "reload_ak": {
+  "sounds": [
+   "zombiecraftj:reload_ak"
+  ]
+ },
+ "reload_m4": {
+  "sounds": [
+   "zombiecraftj:reload_m4"
+  ]
+ },
+ "reload_sniper": {
+  "sounds": [
+   "zombiecraftj:reload_sniper"
+  ]
+ },
+ "reload_minigun": {
+  "sounds": [
+   "zombiecraftj:reload_minigun"
+  ]
+ },
+ "reload_rpg": {
+  "sounds": [
+   "zombiecraftj:reload_rpg"
+  ]
  }
 }

@@ -27,7 +27,28 @@ public class VisualTest implements FabricClientGameTest {
                 context.waitTicks(15);
                 context.takeScreenshot("gun_" + gun + "_aim");
                 context.getInput().releaseKey(options -> options.keyUse);
-                context.waitTicks(5);
+                context.waitTicks(20);
+                context.getInput().holdKey(options -> options.keyAttack);
+                context.waitTicks(1);
+                context.takeScreenshot("gun_" + gun + "_fire");
+                context.getInput().releaseKey(options -> options.keyAttack);
+                context.waitTicks(50);
+                server.runCommand("tp @a 0 100 0 0 5");
+            }
+            String[] names = {"ak", "pistol", "shotgun", "rpg", "revolver"};
+            int[] sizes = {30, 12, 8, 1, 6};
+            int[] lengths = {46, 30, 56, 50, 50};
+            for (int i = 0; i < names.length; i++) {
+                server.runCommand("item replace entity @a weapon.mainhand with zombiecraftj:" + names[i] + "[damage=" + sizes[i] + "]");
+                context.waitTicks(20);
+                context.getInput().holdKey(options -> options.keyAttack);
+                context.waitTicks(2);
+                context.getInput().releaseKey(options -> options.keyAttack);
+                context.waitTicks(lengths[i] * 32 / 100);
+                context.takeScreenshot("reload_" + names[i] + "_1");
+                context.waitTicks(lengths[i] * 32 / 100);
+                context.takeScreenshot("reload_" + names[i] + "_2");
+                context.waitTicks(lengths[i]);
             }
             server.runCommand("item replace entity @a hotbar.1 with zombiecraftj:backpack");
             server.runCommand("item replace entity @a hotbar.2 with zombiecraftj:katana");

@@ -1,6 +1,8 @@
 package dev.zombiecraft;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
@@ -24,7 +26,6 @@ public class GunItem extends Item {
     public record Spec(float damage, int delay, int pellets, float spread, int range, float recoil, String sound, String ammo, int noise) {
     }
 
-    private static final int RELOAD_TICKS = 35;
     private final Spec spec;
 
     public GunItem(Spec spec, Properties properties) {
@@ -106,8 +107,11 @@ public class GunItem extends Item {
             return;
         }
         gun.setDamageValue(need - got);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.get("reload"), SoundSource.PLAYERS, 1.5f, 1f);
-        player.getCooldowns().addCooldown(gun, RELOAD_TICKS);
+        String name = BuiltInRegistries.ITEM.getKey(this).getPath();
+        GunViews.View view = GunViews.ALL.get(name);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.get("reload_" + name), SoundSource.PLAYERS, 1.5f, 1f);
+        player.getCooldowns().addCooldown(gun, view.reload());
+        if (player instanceof ServerPlayer server) ServerPlayNetworking.send(server, new ReloadPayload(view.reload()));
     }
 
     @Override

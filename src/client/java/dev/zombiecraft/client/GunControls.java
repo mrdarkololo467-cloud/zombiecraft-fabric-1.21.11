@@ -17,7 +17,8 @@ public final class GunControls {
     private static boolean clicked;
     private static boolean wasDown;
     private static int wait;
-    private static int normalFov = -1;
+    private static float climb;
+    private static float settle;
     private static double walked;
     private static int echoIn = -1;
 
@@ -33,10 +34,7 @@ public final class GunControls {
 
     private static void tick(Minecraft client) {
         LocalPlayer player = client.player;
-        if (player == null || client.level == null) {
-            restore(client);
-            return;
-        }
+        if (player == null || client.level == null) return;
         boolean down = client.screen == null && (client.options.keyAttack.isDown() || clicked);
         clicked = false;
         ItemStack held = player.getMainHandItem();
@@ -44,26 +42,32 @@ public final class GunControls {
         if (down && held.getItem() instanceof GunItem gun && (gun.automatic() || !wasDown)) {
             ClientPlayNetworking.send(FirePayload.INSTANCE);
             if (wait == 0 && !player.getCooldowns().isOnCooldown(held) && !GunItem.isEmpty(held)) {
-                player.setXRot(player.getXRot() - gun.spec().recoil());
+                float force = gun.spec().recoil() * (GunAnim.aiming() ? 1.1f : 1.45f);
+                climb += force;
+                player.setYRot(player.getYRot() + (player.getRandom().nextFloat() - 0.5f) * force * 0.7f);
+                GunAnim.shot(gun.spec().recoil());
                 wait = gun.spec().delay();
             }
         }
         wasDown = down;
 
-        ItemStack using = player.getUseItem();
-        if (client.screen == null && player.isUsingItem() && using.getItem() instanceof GunItem gun) {
-            if (normalFov < 0) normalFov = client.options.fov().get();
-            client.options.fov().set(Math.max(30, (int) (normalFov * gun.zoom())));
-        } else {
-            restore(client);
-        }
+        kick(player);
+        GunAnim.tick(player);
         echo(client, player);
     }
 
-    private static void restore(Minecraft client) {
-        if (normalFov >= 0) {
-            client.options.fov().set(normalFov);
-            normalFov = -1;
+    /** The view jumps up with a shot, then partly settles back. */
+    private static void kick(LocalPlayer player) {
+        if (climb > 0.01f) {
+            float step = climb * 0.65f;
+            climb -= step;
+            settle += step * 0.4f;
+            player.setXRot(Math.max(-90f, player.getXRot() - step));
+        }
+        if (settle > 0.01f) {
+            float step = settle * 0.18f;
+            settle -= step;
+            player.setXRot(Math.min(90f, player.getXRot() + step));
         }
     }
 

@@ -12,6 +12,9 @@
    "dev.zombiecraft.client.ZombieCraftClient"
   ]
  },
+ "mixins": [
+  {"config": "zombiecraftj.client.mixins.json", "environment": "client"}
+ ],
  "depends": {
   "fabricloader": ">=0.18.0",
   "minecraft": "1.21.11",
