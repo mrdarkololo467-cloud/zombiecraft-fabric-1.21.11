@@ -179,8 +179,8 @@ public class BossModel extends ZombieModel<ZombieRenderState> {
         }
         // the hammer
         b(ra, ACCENT, -2, 9, -18, 2, 2, 20);
-        b(ra, METAL, -6, 4, -26, 10, 12, 8);
-        b(ra, DARK, -6.5f, 7, -26.5f, 11, 2, 9);
+        b(ra, METAL, -5, 5, -25, 8, 10, 7);
+        b(ra, DARK, -5.5f, 8, -25.5f, 9, 2, 8);
         for (PartDefinition leg : new PartDefinition[]{rl, ll}) b(leg, METAL, -2.5f, 6, -3, 5, 6, 5);
     }
 
@@ -401,12 +401,14 @@ public class BossModel extends ZombieModel<ZombieRenderState> {
         switch (kind) {
             case DRAGON -> fly(state, age, walk, speed, pose);
             case GENERAL -> {
-                rightArm.xRot = -1.45f;
+                // the gun hangs at the hip until he opens fire
+                boolean firing = pose == Pose.SPIN_ATTACK;
+                rightArm.xRot = firing ? -1.45f : -0.6f;
                 rightArm.yRot = 0f;
-                rightArm.zRot = 0f;
-                leftArm.xRot = -1.25f;
+                rightArm.zRot = firing ? 0f : 0.2f;
+                leftArm.xRot = firing ? -1.25f : -0.55f;
                 leftArm.yRot = 0.6f;
-                spin.yRot = pose == Pose.SPIN_ATTACK ? age * 1.4f : 0f;
+                spin.yRot = firing ? age * 1.4f : 0f;
             }
             case ARACHNE -> {
                 body.xRot += 0.25f;
@@ -419,15 +421,34 @@ public class BossModel extends ZombieModel<ZombieRenderState> {
             }
             case HAMMER -> {
                 if (state.attackTime <= 0) {
-                    rightArm.xRot = -0.35f + Mth.sin(walk) * 0.2f * speed;
-                    rightArm.zRot = 0.15f;
+                    // held upright beside the head
+                    rightArm.xRot = -1.35f + Mth.sin(walk) * 0.12f * speed;
+                    rightArm.yRot = 0f;
+                    rightArm.zRot = 0.55f;
+                    leftArm.xRot = -0.3f;
+                }
+            }
+            case SLAUGHTERER, ICELORD, INFERNO -> {
+                // arms down and out, so the face and the weapons both show
+                if (state.attackTime <= 0) {
+                    rightArm.xRot = -0.3f + Mth.sin(walk) * 0.35f * speed;
+                    leftArm.xRot = -0.3f - Mth.sin(walk) * 0.35f * speed;
+                    rightArm.yRot = 0f;
+                    leftArm.yRot = 0f;
+                    rightArm.zRot = 0.25f;
+                    leftArm.zRot = -0.25f;
                 }
             }
             case KING -> {
-                rightArm.xRot = -0.25f;
-                rightArm.zRot = 0.2f;
+                rightArm.xRot = -0.2f;
+                rightArm.yRot = 0f;
+                rightArm.zRot = 0.4f;
             }
             case MOTHER, DOCTOR -> {
+                if (kind == Kind.DOCTOR && state.attackTime <= 0) {
+                    rightArm.xRot = -0.45f;
+                    rightArm.zRot = 0.3f;
+                }
                 leftArm.zRot = -0.3f - Mth.sin(age * 0.08f) * 0.15f;
             }
             default -> {
