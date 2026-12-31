@@ -14,12 +14,14 @@ import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.AABB;
 
 public class HorrorRenderer extends HumanoidMobRenderer<ModZombie, ZombieRenderState, ZombieModel<ZombieRenderState>> {
     private final Identifier texture;
 
     public HorrorRenderer(EntityRendererProvider.Context context, Kind kind) {
-        super(context, new HorrorModel(context.bakeLayer(HorrorModel.layer(kind)), kind), 0.5f);
+        super(context, kind.boss ? new BossModel(context.bakeLayer(HorrorModel.layer(kind)), kind)
+                : new HorrorModel(context.bakeLayer(HorrorModel.layer(kind)), kind), kind == Kind.DRAGON ? 1.2f : 0.5f);
         this.texture = ZombieCraft.id("textures/entity/" + kind.id() + ".png");
         addLayer(new HumanoidArmorLayer<>(this,
                 ArmorModelSet.bake(ModelLayers.ZOMBIE_ARMOR, context.getModelSet(), ZombieModel<ZombieRenderState>::new),
@@ -31,6 +33,13 @@ public class HorrorRenderer extends HumanoidMobRenderer<ModZombie, ZombieRenderS
                 return eyes;
             }
         });
+    }
+
+    // wings and weapons reach far past the hitbox: do not hide them too early
+    @Override
+    protected AABB getBoundingBoxForCulling(ModZombie zombie) {
+        AABB box = super.getBoundingBoxForCulling(zombie);
+        return zombie.kind().boss ? box.inflate(zombie.kind().scale * 1.5) : box;
     }
 
     @Override

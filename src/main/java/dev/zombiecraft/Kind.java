@@ -48,11 +48,16 @@ public enum Kind {
     ICEMAN(0.23, 28, 4, 6, 1.05, 7, 3, false),
     JUGGERNAUT(0.19, 90, 10, 14, 1.6, 3, 10, false),
     PLAGUE(0.24, 30, 4, 2, 1.1, 6, 7, false),
-    GENERAL(0.23, 300, 8, 14, 1.35, 0, 0, true),
-    SLAUGHTERER(0.25, 350, 12, 10, 1.7, 0, 0, true),
-    DOCTOR(0.27, 260, 7, 8, 1.2, 0, 0, true),
-    MOTHER(0.20, 320, 9, 8, 1.8, 0, 0, true),
-    KING(0.26, 500, 14, 16, 1.8, 0, 0, true);
+    GENERAL(0.22, 440, 8, 14, 1.7, 0, 0, true),
+    SLAUGHTERER(0.25, 300, 12, 10, 1.9, 0, 0, true),
+    DOCTOR(0.27, 360, 7, 8, 1.6, 0, 0, true),
+    MOTHER(0.21, 340, 9, 8, 1.9, 0, 0, true),
+    KING(0.26, 600, 14, 16, 2.0, 0, 0, true),
+    HAMMER(0.23, 420, 13, 16, 1.8, 0, 0, true),
+    ARACHNE(0.3, 460, 10, 8, 1.7, 0, 0, true),
+    ICELORD(0.24, 500, 11, 14, 1.8, 0, 0, true),
+    INFERNO(0.25, 540, 13, 12, 1.9, 0, 0, true),
+    DRAGON(0.28, 800, 15, 14, 2.6, 0, 0, true);
 
     public final double speed, health, damage, armor, scale;
     public final int weight, minTier;

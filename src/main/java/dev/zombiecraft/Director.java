@@ -48,6 +48,7 @@ public final class Director {
     private static final Map<UUID, BlockPos> lights = new HashMap<>();
     private static long lastMoon = -1;
     private static long lastDrop = -1;
+    private static long lastWarning = -1;
     private static int lastTier = -1;
 
     public static int tier(Level level) {
@@ -221,6 +222,16 @@ public final class Director {
         }
         lastTier = tier;
 
+        // a warning at dusk, then the boss rises with the blood moon
+        if (day >= 10 && day % 10 == 0 && clock >= 12000 && clock < 13000 && lastWarning != day) {
+            lastWarning = day;
+            broadcast(server, Component.literal("§4§l☠ شي كبير جاي الليله... تجهزوا! ☠"));
+        }
+        if (day >= 10 && clock >= 13000 && clock < 23000 && level.getDifficulty() != Difficulty.PEACEFUL
+                && BossDays.claim(level, (int) (day / 10))) {
+            var players = level.players();
+            BossAI.arrive(level, players.get(level.getRandom().nextInt(players.size())), (int) (day / 10));
+        }
         if (bloodMoon(level) && lastMoon != day) {
             lastMoon = day;
             broadcast(server, Component.translatable("zombiecraftj.bloodmoon"));

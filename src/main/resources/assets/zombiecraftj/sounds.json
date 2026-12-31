@@ -204,5 +204,55 @@
   "sounds": [
    "zombiecraftj:reload_rpg"
   ]
+ },
+ "boss_slaughterer": {
+  "sounds": [
+   "zombiecraftj:boss_slaughterer"
+  ]
+ },
+ "boss_mother": {
+  "sounds": [
+   "zombiecraftj:boss_mother"
+  ]
+ },
+ "boss_doctor": {
+  "sounds": [
+   "zombiecraftj:boss_doctor"
+  ]
+ },
+ "boss_hammer": {
+  "sounds": [
+   "zombiecraftj:boss_hammer"
+  ]
+ },
+ "boss_general": {
+  "sounds": [
+   "zombiecraftj:boss_general"
+  ]
+ },
+ "boss_arachne": {
+  "sounds": [
+   "zombiecraftj:boss_arachne"
+  ]
+ },
+ "boss_icelord": {
+  "sounds": [
+   "zombiecraftj:boss_icelord"
+  ]
+ },
+ "boss_inferno": {
+  "sounds": [
+   "zombiecraftj:boss_inferno"
+  ]
+ },
+ "boss_king": {
+  "sounds": [
+   "zombiecraftj:boss_king"
+  ]
+ },
+ "boss_dragon": {
+  "sounds": [
+   "zombiecraftj:boss_dragon"
+  ]
  }
 }

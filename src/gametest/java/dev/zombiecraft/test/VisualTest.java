@@ -116,6 +116,21 @@ public class VisualTest implements FabricClientGameTest {
             context.waitTicks(30);
             context.takeScreenshot("turret");
             server.runCommand("kill @e[type=!player]");
+            // each boss on its own, seen from the front and a little to the side
+            String[] bosses = {"slaughterer", "mother", "doctor", "hammer", "general", "arachne", "icelord", "inferno", "king", "dragon"};
+            for (String boss : bosses) {
+                server.runCommand("kill @e[type=!player]");
+                context.waitTicks(30);
+                server.runCommand("tp @a 0 101 0 0 0");
+                boolean big = boss.equals("dragon");
+                server.runCommand("summon zombiecraftj:" + boss + " 0 100 " + (big ? 12 : 6.5)
+                        + " {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[" + (big ? 130 : 155) + "f,0f]}");
+                context.waitTicks(30);
+                context.takeScreenshot("boss_" + boss);
+            }
+            server.runCommand("kill @e[type=!player]");
+            context.waitTicks(30);
+            server.runCommand("tp @a 0 100 0 0 8");
             // armour and tools on zombies
             server.runCommand("tp @a 0 100 0 0 8");
             String[] gear = {"leather", "chainmail", "iron", "diamond", "netherite"};

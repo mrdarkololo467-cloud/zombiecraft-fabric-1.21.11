@@ -16,7 +16,8 @@ public class ZombieCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         for (Kind kind : Kind.values()) {
-            EntityModelLayerRegistry.registerModelLayer(HorrorModel.layer(kind), () -> HorrorModel.create(kind));
+            EntityModelLayerRegistry.registerModelLayer(HorrorModel.layer(kind),
+                    () -> kind.boss ? BossModel.create(kind) : HorrorModel.create(kind));
             EntityRenderers.register(ModEntities.TYPES.get(kind), context -> new HorrorRenderer(context, kind));
         }
         EntityRenderers.register(ModEntities.GRENADE, ThrownItemRenderer::new);

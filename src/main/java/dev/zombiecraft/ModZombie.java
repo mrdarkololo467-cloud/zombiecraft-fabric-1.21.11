@@ -25,12 +25,12 @@ import net.minecraft.world.phys.Vec3;
 public class ModZombie extends Zombie {
     private int cooldown = 60;
     private int fuse = -1;
-    private int act = 0;
-    private int rest = 100;
+    private final BossAI ai;
     private final ServerBossEvent bossBar;
 
     public ModZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
+        this.ai = kind().boss ? new BossAI(this) : null;
         this.bossBar = kind().boss ? new ServerBossEvent(type.getDescription(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS) : null;
     }
 
@@ -41,7 +41,7 @@ public class ModZombie extends Zombie {
     public static AttributeSupplier.Builder attributes(Kind k) {
         return Zombie.createAttributes()
                 .add(Attributes.MOVEMENT_SPEED, k.speed)
-                .add(Attributes.MAX_HEALTH, k.health * (k.boss ? 1.5 : 1.7))
+                .add(Attributes.MAX_HEALTH, Math.min(1024, k.health * (k.boss ? 1.5 : 1.7)))
                 .add(Attributes.ATTACK_DAMAGE, k.damage)
                 .add(Attributes.ARMOR, k.armor)
                 .add(Attributes.SCALE, k.scale)
@@ -88,7 +88,10 @@ public class ModZombie extends Zombie {
         if (cooldown > 0) cooldown--;
 
         LivingEntity target = getTarget();
-        if (k.boss && bossMove(level, target)) return;
+        if (ai != null) {
+            ai.tick(level, target);
+            return;
+        }
         if (fuse >= 0) {
             tickFuse(level);
             return;
@@ -149,47 +152,10 @@ public class ModZombie extends Zombie {
                     cooldown = 260;
                 }
             }
-            case NURSE, DOCTOR -> {
-                for (Zombie z : level.getEntitiesOfClass(Zombie.class, getBoundingBox().inflate(10))) {
-                    z.heal(k.boss ? 8f : 5f);
-                    if (k == Kind.DOCTOR) z.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0));
-                }
+            case NURSE -> {
+                for (Zombie z : level.getEntitiesOfClass(Zombie.class, getBoundingBox().inflate(10))) z.heal(5f);
                 level.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 25, 3, 1, 3, 0);
-                if (k == Kind.DOCTOR) {
-                    summon(level, random.nextBoolean() ? Kind.BOMBER : Kind.SPITTER, 1);
-                    if (sees) target.addEffect(new MobEffectInstance(ModEffects.INFECTION, 1200, 0));
-                }
                 cooldown = 140;
-            }
-            case GENERAL -> {
-                if (sees && d < 30) {
-                    for (int i = 0; i < 8; i++) {
-                        if (random.nextFloat() < 0.35f) target.hurtServer(level, level.damageSources().mobAttack(this), 2f);
-                    }
-                    trail(level, target, false);
-                    sound(level, "heavy", 3f, 1f);
-                    cooldown = tickCount % 200 < 80 ? 3 : 60;
-                }
-            }
-            case SLAUGHTERER -> {
-                if (sees && d > 5 && d < 18) {
-                    Vec3 v = position().subtract(target.position()).normalize();
-                    target.setDeltaMovement(v.x * 1.4, 0.4, v.z * 1.4);
-                    target.hurtMarked = true;
-                    sound(level, "roar", 3f, 1.2f);
-                    cooldown = 100;
-                }
-            }
-            case MOTHER -> {
-                summon(level, Kind.CRAWLER, 3);
-                sound(level, "roar", 3f, 1.4f);
-                cooldown = 180;
-            }
-            case KING -> {
-                if (getHealth() < getMaxHealth() / 2) addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1));
-                summon(level, getHealth() < getMaxHealth() / 2 ? Kind.BRUTE : Kind.RUNNER, 2);
-                sound(level, "roar", 3f, 0.7f);
-                cooldown = 200;
             }
             default -> {
                 int wait = Abilities.use(level, this, target, d, sees);
@@ -198,43 +164,25 @@ public class ModZombie extends Zombie {
         }
     }
 
-    /** Bosses stop to roar, or raise both arms and smash the ground. */
-    private boolean bossMove(ServerLevel level, LivingEntity target) {
-        if (act > 0) {
-            act--;
-            getNavigation().stop();
-            if (act == 12 && getPose() == Pose.SHOOTING) {
-                for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(5))) {
-                    player.hurtServer(level, level.damageSources().mobAttack(this), 6f);
-                    player.setDeltaMovement(player.getDeltaMovement().add(0, 0.6, 0));
-                    player.hurtMarked = true;
-                }
-                level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.3, getZ(), 14, 2.5, 0.2, 2.5, 0);
-                sound(level, "bigboom", 2f, 0.8f);
-            }
-            if (act == 0) setPose(Pose.STANDING);
-            return true;
-        }
-        if (rest > 0) rest--;
-        if (target == null || rest > 0) return false;
-        if (distanceTo(target) < 4.5) {
-            setPose(Pose.SHOOTING);
-            act = 30;
-            rest = 160;
-        } else {
-            setPose(Pose.ROARING);
-            sound(level, "roar", 3f, 0.9f);
-            act = 30;
-            rest = 300;
-        }
-        return true;
-    }
-
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         // the shielder soaks up most of every hit unless it burns
         if (kind() == Kind.SHIELDER && !source.is(DamageTypeTags.IS_FIRE)) amount *= 0.45f;
+        if (kind().boss && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) amount *= bossSoak();
         return super.hurtServer(level, source, amount);
+    }
+
+    private float bossSoak() {
+        var health = getAttribute(Attributes.MAX_HEALTH);
+        var tier = health.getModifier(ZombieCraft.id("tier"));
+        double wanted = kind().health * 7.5 * (1 + (tier == null ? 0 : tier.amount()));
+        for (int i = 1; i <= 5; i++) if (getTags().contains("zc_cycle_" + i)) wanted *= 1 + 0.5 * i;
+        return (float) Math.min(1.0, getMaxHealth() / wanted);
+    }
+
+    @Override
+    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+        return !kind().boss && super.causeFallDamage(distance, multiplier, source);
     }
 
     private void trail(ServerLevel level, LivingEntity target, boolean slime) {
