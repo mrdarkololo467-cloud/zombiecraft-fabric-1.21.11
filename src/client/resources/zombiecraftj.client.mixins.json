@@ -5,7 +5,9 @@
   "client": [
     "AimZoomMixin",
     "GunHoldMixin",
-    "ItemInHandRendererMixin"
+    "ItemInHandRendererMixin",
+    "ZombieModelMixin",
+    "ZombieRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

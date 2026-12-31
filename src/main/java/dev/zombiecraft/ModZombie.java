@@ -15,6 +15,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -24,6 +25,8 @@ import net.minecraft.world.phys.Vec3;
 public class ModZombie extends Zombie {
     private int cooldown = 60;
     private int fuse = -1;
+    private int act = 0;
+    private int rest = 100;
     private final ServerBossEvent bossBar;
 
     public ModZombie(EntityType<? extends Zombie> type, Level level) {
@@ -85,6 +88,7 @@ public class ModZombie extends Zombie {
         if (cooldown > 0) cooldown--;
 
         LivingEntity target = getTarget();
+        if (k.boss && bossMove(level, target)) return;
         if (fuse >= 0) {
             tickFuse(level);
             return;
@@ -192,6 +196,38 @@ public class ModZombie extends Zombie {
                 if (wait > 0) cooldown = wait;
             }
         }
+    }
+
+    /** Bosses stop to roar, or raise both arms and smash the ground. */
+    private boolean bossMove(ServerLevel level, LivingEntity target) {
+        if (act > 0) {
+            act--;
+            getNavigation().stop();
+            if (act == 12 && getPose() == Pose.SHOOTING) {
+                for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(5))) {
+                    player.hurtServer(level, level.damageSources().mobAttack(this), 6f);
+                    player.setDeltaMovement(player.getDeltaMovement().add(0, 0.6, 0));
+                    player.hurtMarked = true;
+                }
+                level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.3, getZ(), 14, 2.5, 0.2, 2.5, 0);
+                sound(level, "bigboom", 2f, 0.8f);
+            }
+            if (act == 0) setPose(Pose.STANDING);
+            return true;
+        }
+        if (rest > 0) rest--;
+        if (target == null || rest > 0) return false;
+        if (distanceTo(target) < 4.5) {
+            setPose(Pose.SHOOTING);
+            act = 30;
+            rest = 160;
+        } else {
+            setPose(Pose.ROARING);
+            sound(level, "roar", 3f, 0.9f);
+            act = 30;
+            rest = 300;
+        }
+        return true;
     }
 
     @Override

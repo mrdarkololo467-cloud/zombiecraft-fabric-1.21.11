@@ -13,6 +13,7 @@ import net.minecraft.commands.Commands;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -21,13 +22,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -36,7 +35,6 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -45,7 +43,6 @@ import net.minecraft.world.phys.Vec3;
 
 /** Difficulty, horde size, smarter zombies, blood moon, supply drops and ambience. */
 public final class Director {
-    private static final TagKey<Block> BREAKABLE = TagKey.create(Registries.BLOCK, ZombieCraft.id("breakable"));
     private static final List<Zombie> fresh = new ArrayList<>();
     private static final List<Entity> banned = new ArrayList<>();
     private static final Map<UUID, BlockPos> lights = new HashMap<>();
@@ -58,12 +55,11 @@ public final class Director {
     }
 
     public static void noise(ServerLevel level, double x, double y, double z, int radius) {
-        for (Zombie zombie : level.getEntitiesOfClass(Zombie.class, new net.minecraft.world.phys.AABB(x, y, z, x, y, z).inflate(radius))) {
-            if (zombie.getTarget() == null) zombie.getNavigation().moveTo(x, y, z, 1.15);
-        }
+        Siege.noise(level, x, y, z, radius);
     }
 
     public static void init() {
+        Siege.init();
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof Zombie zombie) {
                 fresh.add(zombie);
@@ -103,36 +99,32 @@ public final class Director {
         return true;
     }
 
-    private static void strengthen(Zombie z, int tier) {
-        double bonus = tier * (tier + 19) / 400.0;
-        modify(z, Attributes.MOVEMENT_SPEED, Math.min(0.3, 0.015 * tier));
-        modify(z, Attributes.ATTACK_DAMAGE, bonus);
+    /** Health grows 4% every five days: 180% on day 100. */
+    private static double healthBonus(int tier) {
+        return tier * 0.04;
+    }
+
+    private static void strengthen(ServerLevel level, Zombie z, int tier) {
+        // 80% of the normal speed on the first day, 120% on day 100
+        modify(z, Attributes.MOVEMENT_SPEED, -0.2 + 0.02 * tier);
+        modify(z, Attributes.ATTACK_DAMAGE, 0.03 * tier);
         z.setHealth(z.getMaxHealth());
-        ItemStack[][] sets = {
-                {new ItemStack(Items.LEATHER_HELMET), new ItemStack(Items.LEATHER_CHESTPLATE)},
-                {new ItemStack(Items.CHAINMAIL_HELMET), new ItemStack(Items.CHAINMAIL_CHESTPLATE)},
-                {new ItemStack(Items.IRON_HELMET), new ItemStack(Items.IRON_CHESTPLATE)},
-                {new ItemStack(Items.DIAMOND_HELMET), new ItemStack(Items.DIAMOND_CHESTPLATE)},
-                {new ItemStack(Items.NETHERITE_HELMET), new ItemStack(Items.NETHERITE_CHESTPLATE)}};
-        ItemStack[] set = sets[Math.min(4, tier / 4)];
-        float chance = 0.08f + tier * 0.04f;
-        if (tier > 0 && z.getRandom().nextFloat() < chance) z.setItemSlot(EquipmentSlot.HEAD, set[0]);
-        if (tier > 0 && z.getRandom().nextFloat() < chance * 0.7f) z.setItemSlot(EquipmentSlot.CHEST, set[1]);
+        if (!(z instanceof ModZombie m && m.kind().boss)) Gear.equip(level, z, tier);
     }
 
     private static void process(ServerLevel level, Zombie z) {
         if (z.isRemoved() || z.getAttribute(Attributes.MAX_HEALTH) == null) return;
         int tier = tier(level);
-        double bonus = tier * (tier + 19) / 400.0;
+        double bonus = healthBonus(tier);
         // the health modifier also marks a zombie as already handled
         if (!modify(z, Attributes.MAX_HEALTH, bonus + (z.getType() == EntityType.ZOMBIE ? 0.7 : 0))) return;
         boolean boss = z instanceof ModZombie m && m.kind().boss;
         if (boss) {
             z.setPersistenceRequired();
-            z.setHealth(z.getMaxHealth());
+            strengthen(level, z, tier);
             return;
         }
-        strengthen(z, tier);
+        strengthen(level, z, tier);
         if (z.getType() != EntityType.ZOMBIE || level.dimension() != Level.OVERWORLD) return;
         if (level.getEntitiesOfClass(Zombie.class, z.getBoundingBox().inflate(48)).size() > maxZombies) return;
 
@@ -162,9 +154,10 @@ public final class Director {
         if (extra == null) return null;
         extra.setPos(x, y, z);
         // marked before it loads, so extra zombies never multiply again
-        modify(extra, Attributes.MAX_HEALTH, tier(level) * (tier(level) + 19) / 400.0 + (type == EntityType.ZOMBIE ? 0.7 : 0));
-        strengthen(extra, tier(level));
+        modify(extra, Attributes.MAX_HEALTH, healthBonus(tier(level)) + (type == EntityType.ZOMBIE ? 0.7 : 0));
+        strengthen(level, extra, tier(level));
         level.addFreshEntity(extra);
+        Siege.emerge(level, extra);
         return extra;
     }
 
@@ -179,22 +172,7 @@ public final class Director {
                 if (other.getTarget() == null) other.setTarget(target);
             }
         }
-        // break weak cover
-        if (z.horizontalCollision && level.getRandom().nextFloat() < 0.12f + tier * 0.02f) {
-            BlockPos front = z.blockPosition().relative(z.getDirection());
-            for (BlockPos pos : new BlockPos[]{front.above(), front}) {
-                if (level.getBlockState(pos).is(BREAKABLE)) {
-                    level.destroyBlock(pos, true, z);
-                    break;
-                }
-            }
-        }
-        // climb over each other
-        if (z.horizontalCollision && target.getY() > z.getY() + 1
-                && level.getEntitiesOfClass(Zombie.class, z.getBoundingBox().inflate(0.6)).size() > 1) {
-            Vec3 v = z.getDeltaMovement();
-            z.setDeltaMovement(v.x, 0.32, v.z);
-        }
+        Siege.consider(level, z, target, tier);
     }
 
     private static void tick(MinecraftServer server) {
@@ -212,6 +190,12 @@ public final class Director {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             flashlight(player);
             if (player.isSpectator() || player.level() != level) continue;
+            if (time % 40 == 20) Siege.hunt(level, player);
+            boolean moon = bloodMoon(level);
+            if (moon && time % 120 == 60) wave(level, player);
+            if (moon && time % 10 == 0) {
+                level.sendParticles(new DustParticleOptions(0xB00000, 1.6f), player.getX(), player.getY() + 3, player.getZ(), 30, 14, 4, 14, 0);
+            }
             if (time % 10 == 0) {
                 for (Zombie z : level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(32))) think(level, z);
             }
@@ -231,7 +215,7 @@ public final class Director {
         }
         lastTier = tier;
 
-        if (day >= 10 && day % 10 == 0 && clock > 13000 && clock < 22000 && lastMoon != day) {
+        if (bloodMoon(level) && lastMoon != day) {
             lastMoon = day;
             broadcast(server, Component.translatable("zombiecraftj.bloodmoon"));
             for (ServerPlayer player : level.players()) {
@@ -240,7 +224,8 @@ public final class Director {
                     int x = player.getBlockX() + level.getRandom().nextInt(41) - 20;
                     int z = player.getBlockZ() + level.getRandom().nextInt(41) - 20;
                     int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-                    spawn(level, pick(level, tier), x + 0.5, y, z + 0.5);
+                    Zombie zombie = spawn(level, pick(level, tier), x + 0.5, y, z + 0.5);
+                    if (zombie != null && !player.isCreative()) zombie.setTarget(player);
                 }
             }
         }
@@ -248,6 +233,13 @@ public final class Director {
             lastDrop = day;
             supplyDrop(level, level.players().get(level.getRandom().nextInt(level.players().size())));
         }
+    }
+
+    /** Every tenth night. */
+    public static boolean bloodMoon(Level level) {
+        long day = level.getDayTime() / 24000;
+        long clock = level.getDayTime() % 24000;
+        return day >= 10 && day % 10 == 0 && clock > 13000 && clock < 23000;
     }
 
     /** Most zombies allowed around one player; /zombiecraft max changes it. */

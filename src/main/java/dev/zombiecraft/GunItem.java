@@ -191,6 +191,7 @@ public class GunItem extends Item {
         }
         boolean head = point.y > target.getEyeY() - 0.25 * target.getScale();
         float damage = spec.damage() * (head ? 2f : 1f);
+        if (head && target instanceof net.minecraft.world.entity.monster.zombie.Zombie zombie) Siege.knockHelmet(level, zombie, dir);
         target.invulnerableTime = 0;
         target.hurtServer(level, level.damageSources().playerAttack(player), damage);
         level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, point.x, point.y, point.z, head ? 10 : 3, 0.1, 0.1, 0.1, 0.1);

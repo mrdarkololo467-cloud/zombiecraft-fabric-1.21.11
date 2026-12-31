@@ -84,7 +84,32 @@
  "spawners": {
   "ambient": [],
   "axolotls": [],
-  "creature": [],
+  "creature": [
+   {
+    "type": "minecraft:cow",
+    "minCount": 2,
+    "maxCount": 3,
+    "weight": 8
+   },
+   {
+    "type": "minecraft:pig",
+    "minCount": 2,
+    "maxCount": 3,
+    "weight": 8
+   },
+   {
+    "type": "minecraft:chicken",
+    "minCount": 2,
+    "maxCount": 3,
+    "weight": 10
+   },
+   {
+    "type": "minecraft:sheep",
+    "minCount": 2,
+    "maxCount": 3,
+    "weight": 8
+   }
+  ],
   "misc": [],
   "monster": [
    {
@@ -97,5 +122,6 @@
   "underground_water_creature": [],
   "water_ambient": [],
   "water_creature": []
- }
+ },
+ "creature_spawn_probability": 0.04
 }

@@ -14,6 +14,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.model.monster.zombie.ZombieModel;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Pose;
 
 /** Extra bones, horns and growths, plus a different walk for every kind. */
 public class HorrorModel extends ZombieModel<ZombieRenderState> {
@@ -149,5 +150,8 @@ public class HorrorModel extends ZombieModel<ZombieRenderState> {
                 leftArm.xRot = -0.3f + Mth.sin(walk * 0.66f) * 0.3f * speed;
             }
         }
+        // dying, rising and the boss moves win over the kind's own stance
+        ZombieAnim.Data data = state.getData(ZombieAnim.KEY);
+        if (data != null && (state.deathTime > 0 || data.pose() != Pose.STANDING)) ZombieAnim.apply(this, state);
     }
 }

@@ -116,6 +116,54 @@ public class VisualTest implements FabricClientGameTest {
             context.waitTicks(30);
             context.takeScreenshot("turret");
             server.runCommand("kill @e[type=!player]");
+            // armour and tools on zombies
+            server.runCommand("tp @a 0 100 0 0 8");
+            String[] gear = {"leather", "chainmail", "iron", "diamond", "netherite"};
+            String[] tools = {"wooden_sword", "stone_axe", "iron_pickaxe", "diamond_sword", "netherite_axe"};
+            for (int i = 0; i < 5; i++) {
+                server.runCommand("summon minecraft:zombie " + (4 - i * 2) + " 100 6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],equipment:{head:{id:'minecraft:"
+                        + gear[i] + "_helmet'},chest:{id:'minecraft:" + gear[i] + "_chestplate'},mainhand:{id:'minecraft:" + tools[i] + "'}}}");
+            }
+            context.waitTicks(50);
+            context.takeScreenshot("gear");
+            server.runCommand("kill @e[type=!player]");
+            context.waitTicks(7);
+            context.takeScreenshot("anim_death");
+            context.waitTicks(30);
+            server.runCommand("summon minecraft:zombie 1.5 100 5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[150f,0f]}");
+            server.runCommand("summon zombiecraftj:king -2 100 8 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+            context.waitTicks(5);
+            server.runOnServer(s -> {
+                for (var e : s.overworld().getAllEntities()) {
+                    if (e.getType() == net.minecraft.world.entity.EntityType.ZOMBIE) e.setPose(net.minecraft.world.entity.Pose.EMERGING);
+                    else if (e instanceof dev.zombiecraft.ModZombie) e.setPose(net.minecraft.world.entity.Pose.ROARING);
+                }
+            });
+            context.waitTicks(12);
+            context.takeScreenshot("anim_moves");
+            server.runCommand("kill @e[type=!player]");
+            context.waitTicks(30);
+            // vein mining: sneak and use on a vein of five
+            server.runCommand("fill -1 100 2 1 101 2 minecraft:iron_ore");
+            server.runCommand("gamemode survival @a");
+            server.runCommand("item replace entity @a weapon.mainhand with minecraft:iron_pickaxe");
+            server.runCommand("tp @a 0 100 0 0 15");
+            context.waitTicks(30);
+            context.takeScreenshot("vein_before");
+            context.getInput().holdKey(options -> options.keyShift);
+            context.waitTicks(5);
+            context.getInput().pressKey(options -> options.keyUse);
+            context.waitTicks(20);
+            context.getInput().releaseKey(options -> options.keyShift);
+            context.takeScreenshot("vein_after");
+            server.runCommand("gamemode creative @a");
+            server.runCommand("kill @e[type=!player]");
+            server.runCommand("time set " + (24000 * 10 + 15000));
+            context.waitTicks(60);
+            context.takeScreenshot("bloodmoon");
+            server.runCommand("time set 6000");
+            server.runCommand("kill @e[type=!player]");
+            context.waitTicks(30);
             String[] items = {"canned_beans", "energy_drink", "pizza_slice", "burger", "medkit", "receiver", "motor", "auto_turret", "warlord_spawn_egg"};
             for (int i = 0; i < 9; i++) server.runCommand("item replace entity @a hotbar." + i + " with zombiecraftj:" + items[i]);
             context.waitTicks(20);
