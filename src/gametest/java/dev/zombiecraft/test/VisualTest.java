@@ -164,6 +164,25 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("time set 6000");
             server.runCommand("kill @e[type=!player]");
             context.waitTicks(30);
+            // the upgrade station: open it, buy a few levels for a gun
+            server.runCommand("setblock 0 100 2 zombiecraftj:upgrade_station");
+            server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");
+            server.runCommand("tp @a 0.5 100 0 0 30");
+            context.waitTicks(20);
+            context.takeScreenshot("station_block");
+            context.getInput().pressKey(options -> options.keyUse);
+            context.waitTicks(20);
+            server.runOnServer(s -> {
+                var player = s.getPlayerList().getPlayers().get(0);
+                var menu = player.containerMenu;
+                menu.getSlot(0).set(new net.minecraft.world.item.ItemStack(dev.zombiecraft.ModItems.get("ak")));
+                for (int id : new int[]{2, 2, 2, 3, 5}) menu.clickMenuButton(player, id);
+            });
+            context.waitTicks(20);
+            context.takeScreenshot("station_menu");
+            context.runOnClient(client -> client.player.closeContainer());
+            server.runCommand("setblock 0 100 2 minecraft:air");
+            context.waitTicks(10);
             String[] items = {"canned_beans", "energy_drink", "pizza_slice", "burger", "medkit", "receiver", "motor", "auto_turret", "warlord_spawn_egg"};
             for (int i = 0; i < 9; i++) server.runCommand("item replace entity @a hotbar." + i + " with zombiecraftj:" + items[i]);
             context.waitTicks(20);

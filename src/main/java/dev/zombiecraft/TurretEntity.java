@@ -31,6 +31,11 @@ public class TurretEntity extends Mob {
     private static final int RANGE = 32;
     private final SimpleContainer ammo = new SimpleContainer(TurretMenu.SLOTS);
     private Zombie target;
+    private int upgrade;
+
+    public void setUpgrade(int level) {
+        upgrade = level;
+    }
 
     public TurretEntity(EntityType<? extends Mob> type, Level level) {
         super(type, level);
@@ -79,7 +84,9 @@ public class TurretEntity extends Mob {
             for (int i = 0; i < ammo.getContainerSize(); i++) {
                 if (!ammo.getItem(i).isEmpty()) spawnAtLocation(level, ammo.removeItemNoUpdate(i));
             }
-            spawnAtLocation(level, new ItemStack(ModItems.get("auto_turret")));
+            ItemStack item = new ItemStack(ModItems.get("auto_turret"));
+            for (int i = 0; i < upgrade; i++) Upgrade.TURRET.apply(level, item);
+            spawnAtLocation(level, item);
             discard();
         } else {
             player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new TurretMenu(id, inventory, ammo, this),
@@ -97,8 +104,9 @@ public class TurretEntity extends Mob {
 
     private Zombie findTarget(ServerLevel level) {
         Zombie best = null;
-        double near = RANGE * RANGE;
-        for (Zombie zombie : level.getEntitiesOfClass(Zombie.class, getBoundingBox().inflate(RANGE), Zombie::isAlive)) {
+        int range = RANGE + 4 * upgrade;
+        double near = range * range;
+        for (Zombie zombie : level.getEntitiesOfClass(Zombie.class, getBoundingBox().inflate(range), Zombie::isAlive)) {
             double d = distanceToSqr(zombie);
             if (d < near && hasLineOfSight(zombie)) {
                 near = d;
@@ -119,7 +127,7 @@ public class TurretEntity extends Mob {
         float yaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
         setYHeadRot(yaw);
         setXRot((float) -Math.toDegrees(Math.atan2(aim.y, Math.sqrt(aim.x * aim.x + aim.z * aim.z))));
-        if (tickCount % 3 != 0) return;
+        if (tickCount % (upgrade >= 3 ? 2 : 3) != 0) return;
         if (!hasLineOfSight(target)) {
             target = null;
             return;
@@ -138,18 +146,20 @@ public class TurretEntity extends Mob {
         level.playSound(null, getX(), getY() + 1.5, getZ(), ModSounds.get("heavy"), SoundSource.BLOCKS, 1.4f, 1.15f);
         // generic damage, so the horde does not turn on the turret itself
         target.invulnerableTime = 0;
-        target.hurtServer(level, level.damageSources().generic(), 10f);
+        target.hurtServer(level, level.damageSources().generic(), 10f + 2f * upgrade);
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
+        output.putInt("zc_upgrade", upgrade);
         ContainerHelper.saveAllItems(output, ammo.getItems());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
+        upgrade = input.getIntOr("zc_upgrade", 0);
         NonNullList<ItemStack> items = NonNullList.withSize(TurretMenu.SLOTS, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, items);
         for (int i = 0; i < items.size(); i++) ammo.setItem(i, items.get(i));

@@ -4,6 +4,7 @@ import dev.zombiecraft.Caves;
 import dev.zombiecraft.FirePayload;
 import dev.zombiecraft.GunItem;
 import dev.zombiecraft.ModSounds;
+import dev.zombiecraft.Upgrade;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
@@ -42,10 +43,11 @@ public final class GunControls {
         if (down && held.getItem() instanceof GunItem gun && (gun.automatic() || !wasDown)) {
             ClientPlayNetworking.send(FirePayload.INSTANCE);
             if (wait == 0 && !player.getCooldowns().isOnCooldown(held) && !GunItem.isEmpty(held)) {
-                float force = gun.spec().recoil() * (GunAnim.aiming() ? 1.1f : 1.45f);
+                float steady = 1f - 0.15f * Upgrade.STABILITY.level(held);
+                float force = gun.spec().recoil() * steady * (GunAnim.aiming() ? 1.1f : 1.45f);
                 climb += force;
                 player.setYRot(player.getYRot() + (player.getRandom().nextFloat() - 0.5f) * force * 0.7f);
-                GunAnim.shot(gun.spec().recoil());
+                GunAnim.shot(gun.spec().recoil() * steady);
                 wait = gun.spec().delay();
             }
         }

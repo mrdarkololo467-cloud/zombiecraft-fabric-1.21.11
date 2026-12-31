@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "zombiecraftj:block/upgrade_station"
+  }
+ }
+}

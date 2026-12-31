@@ -96,6 +96,7 @@ public final class ModItems {
         gun("m4", 30, 10, 2, 1, 0.012f, 110, 1.1f, "rifle", 48);
         add("auto_turret", TurretItem::new, props().stacksTo(4));
         add("ammo_turret", Item::new, props());
+        add("upgrade_station", p -> new net.minecraft.world.item.BlockItem(ModBlocks.UPGRADE_STATION, p), props().useBlockDescriptionPrefix());
         add("backpack", BackpackItem::new, props().stacksTo(1));
 
         add("grenade", ThrowItem::new, props().stacksTo(8));

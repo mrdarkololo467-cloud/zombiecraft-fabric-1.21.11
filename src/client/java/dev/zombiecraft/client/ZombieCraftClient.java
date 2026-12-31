@@ -4,6 +4,7 @@ import dev.zombiecraft.Kind;
 import dev.zombiecraft.ModEntities;
 import dev.zombiecraft.ReloadPayload;
 import dev.zombiecraft.TurretMenu;
+import dev.zombiecraft.UpgradeMenu;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.api.ClientModInitializer;
@@ -22,6 +23,7 @@ public class ZombieCraftClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(TurretModel.LAYER, TurretModel::create);
         EntityRenderers.register(ModEntities.TURRET, TurretRenderer::new);
         MenuScreens.register(TurretMenu.TYPE, TurretScreen::new);
+        MenuScreens.register(UpgradeMenu.TYPE, UpgradeScreen::new);
         GunControls.init();
         ScopeOverlay.init();
         BloodMoon.init();

@@ -13,7 +13,8 @@ public final class Welcome {
             "§aالسلاح: يسار = رمي، يمين = تصويب، والتلقيم تلقائي.",
             "§aدوّر بالسيارات والبنايات على الأكل والمعدات.",
             "§aاصنع القطع أول، ومنها السلاح والرشاش الأوتوماتيكي.",
-            "§a/zombiecraft max 40  ← إذا اللعبه تعلك قلل العدد."};
+            "§aاصنع آلة التطوير وطوّر أسلحتك من I لحد V.",
+            "§a/zombiecraft max 40  ← إذا اللعبه تعلك قلل العدد، و /zombiecraft auto يرجعه."};
 
     public static void send(ServerPlayer player) {
         for (String line : LINES) player.sendSystemMessage(Component.literal(line));

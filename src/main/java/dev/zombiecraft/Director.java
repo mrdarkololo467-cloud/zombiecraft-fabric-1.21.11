@@ -84,7 +84,11 @@ public final class Director {
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Welcome.send(handler.getPlayer()));
         CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) -> dispatcher.register(
-                Commands.literal("zombiecraft").then(Commands.literal("max").then(
+                Commands.literal("zombiecraft").then(Commands.literal("auto").executes(context -> {
+                    maxZombies = -1;
+                    context.getSource().sendSuccess(() -> Component.literal("§aحد الزومبي: تلقائي حسب الأيام"), true);
+                    return 1;
+                })).then(Commands.literal("max").then(
                         Commands.argument("count", IntegerArgumentType.integer(0, 200)).executes(context -> {
                             maxZombies = IntegerArgumentType.getInteger(context, "count");
                             context.getSource().sendSuccess(() -> Component.literal("§aحد الزومبي: " + maxZombies), true);
@@ -128,7 +132,7 @@ public final class Director {
         }
         strengthen(level, z, tier);
         if (z.getType() != EntityType.ZOMBIE || level.dimension() != Level.OVERWORLD) return;
-        if (level.getEntitiesOfClass(Zombie.class, z.getBoundingBox().inflate(48)).size() > maxZombies) return;
+        if (level.getEntitiesOfClass(Zombie.class, z.getBoundingBox().inflate(48)).size() > limit(level)) return;
 
         float extra = 0.66f + 0.08f * tier;
         if (z.getRandom().nextBoolean()) return;
@@ -244,8 +248,18 @@ public final class Director {
         return day >= 10 && day % 10 == 0 && clock > 13000 && clock < 23000;
     }
 
-    /** Most zombies allowed around one player; /zombiecraft max changes it. */
-    public static int maxZombies = 60;
+    /** -1 grows with the days; /zombiecraft max sets a fixed number instead. */
+    public static int maxZombies = -1;
+
+    /** How many zombies should be around one player: 15 on day one, 6 more every five days. */
+    public static int limit(ServerLevel level) {
+        if (maxZombies >= 0) return maxZombies;
+        int count = 15 + 6 * tier(level);
+        if (bloodMoon(level)) count = count * 13 / 10;
+        // a struggling server gets a few less until it recovers; spawning never stops
+        if (level.getServer().getAverageTickTimeNanos() > 45_000_000L) count = count * 2 / 3;
+        return count;
+    }
     private static final Map<UUID, Integer> pressure = new HashMap<>();
 
     /** A simple director: steady waves day and night, and a big horde when the pressure builds up. */
@@ -256,7 +270,8 @@ public final class Director {
         int tier = tier(level);
         int alive = level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(64)).size();
         int heat = pressure.merge(player.getUUID(), 4 + tier / 3 + (night ? 2 : 0), Integer::sum);
-        if (alive >= maxZombies) return;
+        int limit = limit(level);
+        if (alive >= limit) return;
 
         // about every four minutes (sooner when hard or noisy) a whole horde comes from one side
         boolean horde = heat >= 200;
@@ -265,8 +280,8 @@ public final class Director {
             player.displayClientMessage(Component.literal("§4§lالهورده جايه عليكم!"), true);
             sound(level, player, "roar", 3f, 0.8f);
         }
-        int count = horde ? 20 + tier : 5 + level.getRandom().nextInt(4) + tier / 2 + (night ? 3 : 0);
-        count = Math.min(count, maxZombies - alive);
+        int count = horde ? 8 + limit / 4 : 3 + level.getRandom().nextInt(3) + limit / 8 + (night ? 2 : 0);
+        count = Math.min(count, limit - alive);
         double side = level.getRandom().nextDouble() * Math.PI * 2;
         for (int i = 0; i < count; i++) {
             double angle = horde ? side + level.getRandom().nextGaussian() * 0.25 : level.getRandom().nextDouble() * Math.PI * 2;

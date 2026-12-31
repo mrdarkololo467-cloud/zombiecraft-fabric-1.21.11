@@ -193,5 +193,6 @@
  "entity.zombiecraftj.juggernaut": "Juggernaut",
  "item.zombiecraftj.juggernaut_spawn_egg": "Juggernaut Spawn Egg",
  "entity.zombiecraftj.plague": "Plague Bearer",
- "item.zombiecraftj.plague_spawn_egg": "Plague Bearer Spawn Egg"
+ "item.zombiecraftj.plague_spawn_egg": "Plague Bearer Spawn Egg",
+ "block.zombiecraftj.upgrade_station": "Upgrade Station"
 }

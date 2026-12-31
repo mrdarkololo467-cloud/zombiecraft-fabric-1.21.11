@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SCS",
+  "PTP",
+  "III"
+ ],
+ "key": {
+  "S": "zombiecraftj:screws",
+  "C": "zombiecraftj:circuit",
+  "P": "zombiecraftj:steel_plate",
+  "T": "minecraft:crafting_table",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "zombiecraftj:upgrade_station",
+  "count": 1
+ }
+}

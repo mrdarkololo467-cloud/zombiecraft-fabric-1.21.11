@@ -24,6 +24,7 @@ public class TurretItem extends Item {
         turret.setYRot(yaw);
         turret.setYBodyRot(yaw);
         turret.setYHeadRot(yaw);
+        turret.setUpgrade(Upgrade.TURRET.level(context.getItemInHand()));
         level.addFreshEntity(turret);
         context.getItemInHand().shrink(1);
         return InteractionResult.SUCCESS;

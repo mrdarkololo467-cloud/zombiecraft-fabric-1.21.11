@@ -193,5 +193,6 @@
  "entity.zombiecraftj.juggernaut": "المدمر",
  "item.zombiecraftj.juggernaut_spawn_egg": "بيضة المدمر",
  "entity.zombiecraftj.plague": "حامل الطاعون",
- "item.zombiecraftj.plague_spawn_egg": "بيضة حامل الطاعون"
+ "item.zombiecraftj.plague_spawn_egg": "بيضة حامل الطاعون",
+ "block.zombiecraftj.upgrade_station": "آلة التطوير"
 }
