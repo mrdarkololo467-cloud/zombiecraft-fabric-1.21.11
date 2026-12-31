@@ -1,8 +1,10 @@
 package dev.zombiecraft;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
@@ -64,8 +66,11 @@ public class Grenade extends ThrowableItemProjectile {
             return;
         }
         int blasts = rocket ? 2 : 4;
+        // the rocket is 30% stronger than it used to be; both blast with the RPG recording instead of the vanilla boom
         for (int i = 0; i < blasts; i++) {
-            level.explode(getOwner(), x + (i % 2) * 1.5 - 0.75, y + 0.2, z + (i / 2) * 1.5 - 0.75, rocket ? 4.0f : 4.5f, Level.ExplosionInteraction.TNT);
+            level.explode(getOwner(), null, null, x + (i % 2) * 1.5 - 0.75, y + 0.2, z + (i / 2) * 1.5 - 0.75,
+                    rocket ? 5.2f : 4.5f, false, Level.ExplosionInteraction.TNT, ParticleTypes.EXPLOSION,
+                    ParticleTypes.EXPLOSION_EMITTER, WeightedList.of(), Holder.direct(ModSounds.get("bigboom")));
         }
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, x, y + 1, z, 4, 1.5, 1, 1.5, 0);
         level.playSound(null, x, y, z, ModSounds.get("bigboom"), SoundSource.PLAYERS, 6f, 1f);

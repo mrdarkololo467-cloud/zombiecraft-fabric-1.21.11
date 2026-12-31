@@ -204,5 +204,10 @@
  "entity.zombiecraftj.inferno": "Inferno",
  "item.zombiecraftj.inferno_spawn_egg": "Inferno Spawn Egg",
  "entity.zombiecraftj.dragon": "Zombie Dragon",
- "item.zombiecraftj.dragon_spawn_egg": "Zombie Dragon Spawn Egg"
+ "item.zombiecraftj.dragon_spawn_egg": "Zombie Dragon Spawn Egg",
+ "zombiecraftj.hud.day": "Day %s  |  %s",
+ "zombiecraftj.hud.level": "Level %s  |  Blood moon in %s",
+ "zombiecraftj.hud.blood": "Level %s  |  Blood moon tonight!",
+ "zombiecraftj.warning": "§4§l⚠ DIFFICULTY UP! ⚠",
+ "zombiecraftj.warning.sub": "§cLevel %s - the dead grow stronger"
 }

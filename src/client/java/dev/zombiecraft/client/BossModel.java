@@ -344,7 +344,24 @@ public class BossModel extends ZombieModel<ZombieRenderState> {
             b(head, BONE, s * 2.5f - 0.5f, -5, -22, 1, 2, 1);
             b(head, DARK, s * 2 - 0.5f, -9.5f, -27.3f, 1, 1, 1);
         }
+        // a crown of swept back horns, a frill of blades and two rows of fangs
+        for (int s = -1; s <= 1; s += 2) {
+            r(head, BONE, s * 4.5f, -10, -11, 1.25f, s * 0.55f, 0, -1, -13, -1, 2, 13, 2);
+            r(head, DARK, s * 5, -7, -10, 1.45f, s * 0.95f, 0, -0.5f, -11, -0.5f, 1, 11, 1);
+            r(head, BONE, s * 3.5f, -13.5f, -5, 0.45f, s * 0.35f, 0, -0.5f, -7, -0.5f, 1, 7, 1);
+            r(head, BONE, s * 5, -5, -13, 0, s * 0.7f, s * 0.2f, -0.5f, -0.5f, 0, 1, 1, 8);
+            r(head, ACCENT, s * 5, -6, -11, 0, s * 0.8f, 0, -0.25f, -3, 0, 0.5f, 7, 6);
+            r(head, DARK, s * 4.5f, -10.5f, -18, 0, 0, s * 0.35f, -1.5f, -1.5f, -1, 3, 2, 4);
+            for (int i = 0; i < 6; i++) b(head, BONE, s * 3 - 0.5f, -5, -26.5f + i * 1.7f, 1, i % 2 == 0 ? 3 : 1.6f, 0.8f);
+            b(head, GLOW, s * 4.6f - 0.5f, -8, -16, 1, 1, 5);
+        }
+        r(head, BONE, 0, -9, -26, 0.5f, 0, 0, -0.5f, -4, -0.5f, 1, 4, 1);
         PartDefinition jaw = group(head, "jaw", 0, -4, -17);
+        for (int s = -1; s <= 1; s += 2) {
+            for (int i = 0; i < 5; i++) b(jaw, BONE, s * 2.6f - 0.5f, i % 2 == 0 ? -2.6f : -1.3f, -8.6f + i * 1.8f, 1, i % 2 == 0 ? 2.6f : 1.3f, 0.8f);
+            r(jaw, BONE, s * 3, 1, -1, 0.3f, s * 0.6f, 0, -0.5f, -0.5f, 0, 1, 1, 7);
+        }
+        b(jaw, FLESH, -1, -0.6f, -11, 2, 0.6f, 8);
         b(jaw, DARK, -3, 0, -9, 6, 2, 10);
         b(jaw, GLOW, -1.5f, -0.3f, -5, 3, 1, 5);
         b(jaw, BONE, -3, -2, -9, 1, 2, 1);
@@ -359,6 +376,16 @@ public class BossModel extends ZombieModel<ZombieRenderState> {
             for (int s = -1; s <= 1; s += 2) b(body, BONE, s * 7 - 0.5f, -3, -8 + i * 4, 1, 8, 1.5f);
         }
         for (int i = 0; i < 6; i++) r(body, BONE, 0, -4, -10 + i * 4, -0.5f, 0, 0, -0.5f, -5, -1, 1, 6, 2);
+        // a molten heart showing between the ribs, shoulder blades and more spines
+        b(body, GLOW, -3, 6.6f, -9, 6, 1, 7);
+        b(body, GLOW, -7.2f, 0, -7, 0.4f, 1, 9);
+        b(body, GLOW, 6.8f, 0, -7, 0.4f, 1, 9);
+        for (int s = -1; s <= 1; s += 2) {
+            r(body, BONE, s * 6, -4, -7, -0.6f, 0, s * 0.7f, -1, -10, -1, 2, 10, 2);
+            r(body, BONE, s * 6, -3, -2, -0.9f, 0, s * 0.9f, -0.5f, -7, -0.5f, 1, 7, 1);
+            for (int i = 0; i < 5; i++) r(body, BONE, s * 4, -4, -8 + i * 4.5f, -0.6f, 0, s * 0.4f, -0.5f, -3.5f, -0.5f, 1, 4, 1);
+        }
+        for (int i = 0; i < 5; i++) r(body, DARK, 0, -5, -8 + i * 4, -0.75f, 0, 0, -0.5f, -9 + i, -0.5f, 1, 9 - i, 1.5f);
         PartDefinition tail1 = group(body, "tail1", 0, 0, 11);
         b(tail1, SKIN, -4, -3, 0, 8, 7, 12);
         b(tail1, BONE, -0.5f, -7, 4, 1, 4, 3);
@@ -368,6 +395,19 @@ public class BossModel extends ZombieModel<ZombieRenderState> {
         PartDefinition tail3 = group(tail2, "tail3", 0, 0, 11);
         b(tail3, DARK, -1.5f, -1, 0, 3, 3, 12);
         b(tail3, BONE, -4, 0, 10, 8, 1, 4);
+        // a spiked club on the end of the tail
+        b(tail3, DARK, -3, -2.5f, 10, 6, 6, 6);
+        b(tail3, GLOW, -1, -3, 12, 2, 0.5f, 2);
+        for (int s = -1; s <= 1; s += 2) {
+            r(tail3, BONE, s * 3, 0.5f, 13, 0, s * 0.3f, 0, s < 0 ? -6 : 0, -0.7f, -0.7f, 6, 1.4f, 1.4f);
+            r(tail3, BONE, s * 3, 0.5f, 11, 0, -s * 0.5f, 0, s < 0 ? -4 : 0, -0.5f, -0.5f, 4, 1, 1);
+        }
+        r(tail3, BONE, 0, -2.5f, 13, 0.4f, 0, 0, -0.7f, -6, -0.7f, 1.4f, 6, 1.4f);
+        b(tail3, BONE, -0.7f, -0.2f, 16, 1.4f, 1.4f, 6);
+        for (int i = 0; i < 3; i++) {
+            r(tail1, BONE, 0, -3, 2 + i * 4, -0.7f, 0, 0, -0.5f, -5 + i, -0.5f, 1, 5 - i, 1.2f);
+            r(tail2, BONE, 0, -2, 2 + i * 4, -0.7f, 0, 0, -0.4f, -3, -0.4f, 0.8f, 3, 0.8f);
+        }
 
         // wings: a bone arm, finger bones and torn skin
         for (int s = -1; s <= 1; s += 2) {
@@ -381,6 +421,15 @@ public class BossModel extends ZombieModel<ZombieRenderState> {
             b(wing, ACCENT, far, -0.5f, 0, 4, 0.5f, 9);
             for (int f = 0; f < 3; f++) b(wing, BONE, s * (8 + f * 9) - 0.5f, -1.5f, 0, 1, 1, 17 - f * 3);
             b(wing, BONE, s * 15 - 0.5f, -6, -2, 1, 5, 1);
+            // hooked claws, veins of fire and ragged points along the back of the wing
+            r(wing, BONE, s * 15, -1, -2, -0.5f, s * -0.3f, 0, -0.7f, -0.7f, -8, 1.4f, 1.4f, 8);
+            r(wing, BONE, s * 30, -1, -1, -0.3f, s * -0.8f, 0, -0.5f, -0.5f, -7, 1, 1, 7);
+            for (int f = 0; f < 3; f++) {
+                float fx = s * (8 + f * 9);
+                b(wing, GLOW, fx - 0.2f, 0.1f, 3, 0.4f, 0.6f, 9 - f * 2);
+                b(wing, ACCENT, fx - 1.5f, -0.4f, 14 - f * 3, 3, 0.4f, 5);
+                b(wing, BONE, fx - 0.4f, -1.3f, 17 - f * 3, 0.8f, 0.8f, 4);
+            }
 
             PartDefinition leg = root.addOrReplaceChild(s < 0 ? "right_leg" : "left_leg", CubeListBuilder.create(), PartPose.offset(s * 7, 10, 5));
             b(leg, SKIN, -3, -3, -4, 6, 9, 8);

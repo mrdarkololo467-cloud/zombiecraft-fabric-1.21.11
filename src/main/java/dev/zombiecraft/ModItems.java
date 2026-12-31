@@ -87,13 +87,13 @@ public final class ModItems {
         gun("revolver", 6, 16, 12, 1, 0.004f, 70, 4.0f, "revolver", 40);
         gun("smg", 30, 6, 2, 1, 0.03f, 50, 0.8f, "smg", 32);
         gun("shotgun", 8, 5, 18, 8, 0.08f, 24, 6.0f, "shotgun", 48);
-        gun("ak", 30, 11, 3, 1, 0.015f, 100, 1.4f, "rifle", 48);
+        gun("ak", 30, 11, 3, 1, 0.015f, 100, 1.4f, "ak", 48);
         gun("sniper", 5, 55, 30, 1, 0f, 160, 8.0f, "sniper", 64);
         gun("minigun", 120, 9, 1, 1, 0.045f, 80, 0.35f, "heavy", 64);
         gun("rpg", 1, 0, 40, 0, 0f, 0, 7.0f, "rpg", 64);
         add("silenced_pistol", p -> new GunItem(new GunItem.Spec(8, 6, 1, 0.005f, 50, 1.5f, "silenced", "ammo_pistol", 4), p), props().durability(13));
 
-        gun("m4", 30, 10, 2, 1, 0.012f, 110, 1.1f, "rifle", 48);
+        gun("m4", 30, 10, 2, 1, 0.012f, 110, 1.1f, "m4", 48);
         add("auto_turret", TurretItem::new, props().stacksTo(4));
         add("ammo_turret", Item::new, props());
         add("upgrade_station", p -> new net.minecraft.world.item.BlockItem(ModBlocks.UPGRADE_STATION, p), props().useBlockDescriptionPrefix());

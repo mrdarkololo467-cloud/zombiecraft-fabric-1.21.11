@@ -34,8 +34,7 @@
  },
  "rifle": {
   "sounds": [
-   "zombiecraftj:rifle0",
-   "zombiecraftj:rifle1"
+   "zombiecraftj:ak"
   ]
  },
  "heavy": {
@@ -253,6 +252,26 @@
  "boss_dragon": {
   "sounds": [
    "zombiecraftj:boss_dragon"
+  ]
+ },
+ "ak": {
+  "sounds": [
+   "zombiecraftj:ak"
+  ]
+ },
+ "m4": {
+  "sounds": [
+   "zombiecraftj:m4"
+  ]
+ },
+ "ak_echo": {
+  "sounds": [
+   "zombiecraftj:rifle_echo"
+  ]
+ },
+ "m4_echo": {
+  "sounds": [
+   "zombiecraftj:m4_echo"
   ]
  }
 }

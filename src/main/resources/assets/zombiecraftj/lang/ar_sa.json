@@ -204,5 +204,10 @@
  "entity.zombiecraftj.inferno": "الجحيم",
  "item.zombiecraftj.inferno_spawn_egg": "بيضة الجحيم",
  "entity.zombiecraftj.dragon": "التنين الزومبي",
- "item.zombiecraftj.dragon_spawn_egg": "بيضة التنين الزومبي"
+ "item.zombiecraftj.dragon_spawn_egg": "بيضة التنين الزومبي",
+ "zombiecraftj.hud.day": "اليوم %s  |  %s",
+ "zombiecraftj.hud.level": "الصعوبة %s  |  ليلة الدم بعد %s",
+ "zombiecraftj.hud.blood": "الصعوبة %s  |  الليلة ليلة الدم!",
+ "zombiecraftj.warning": "§4§l⚠ الصعوبة زادت! ⚠",
+ "zombiecraftj.warning.sub": "§cالمستوى %s - الزومبي صار أقوى وأكثر"
 }

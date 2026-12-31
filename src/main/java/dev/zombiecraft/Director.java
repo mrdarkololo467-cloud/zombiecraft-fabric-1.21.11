@@ -17,6 +17,9 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -51,8 +54,13 @@ public final class Director {
     private static long lastWarning = -1;
     private static int lastTier = -1;
 
+    /** The first day is day 1. */
+    public static long day(Level level) {
+        return level.getDayTime() / 24000 + 1;
+    }
+
     public static int tier(Level level) {
-        return (int) Math.min(20, level.getDayTime() / 24000 / 5);
+        return (int) Math.min(20, day(level) / 5);
     }
 
     public static void noise(ServerLevel level, double x, double y, double z, int radius) {
@@ -214,11 +222,12 @@ public final class Director {
         }
         if (time % 100 != 0 || level.players().isEmpty()) return;
 
-        long day = level.getDayTime() / 24000;
+        long day = day(level);
         long clock = level.getDayTime() % 24000;
         int tier = tier(level);
         if (lastTier >= 0 && tier > lastTier) {
             broadcast(server, Component.translatable("zombiecraftj.tier", tier));
+            warn(level, tier);
         }
         lastTier = tier;
 
@@ -254,7 +263,7 @@ public final class Director {
 
     /** Every tenth night. */
     public static boolean bloodMoon(Level level) {
-        long day = level.getDayTime() / 24000;
+        long day = day(level);
         long clock = level.getDayTime() % 24000;
         return day >= 10 && day % 10 == 0 && clock > 13000 && clock < 23000;
     }
@@ -341,6 +350,17 @@ public final class Director {
         }
         broadcast(level.getServer(), Component.translatable("zombiecraftj.supply", x, pos.getY(), z));
         noise(level, x, pos.getY(), z, 48);
+    }
+
+    /** A big red warning across every screen when the difficulty goes up. */
+    private static void warn(ServerLevel level, int tier) {
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 80, 20));
+            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("zombiecraftj.warning.sub", tier)));
+            player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("zombiecraftj.warning")));
+            sound(level, player, "roar", 3f, 0.55f);
+            sound(level, player, "scream", 2f, 0.7f);
+        }
     }
 
     private static void broadcast(MinecraftServer server, Component message) {

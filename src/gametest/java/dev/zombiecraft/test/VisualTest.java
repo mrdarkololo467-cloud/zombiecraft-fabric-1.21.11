@@ -158,7 +158,7 @@ public class VisualTest implements FabricClientGameTest {
             context.takeScreenshot("anim_moves");
             server.runCommand("kill @e[type=!player]");
             context.waitTicks(30);
-            // vein mining: sneak and use on a vein of five
+            // vein mining: sneak and dig into a vein of five
             server.runCommand("fill -1 100 2 1 101 2 minecraft:iron_ore");
             server.runCommand("gamemode survival @a");
             server.runCommand("item replace entity @a weapon.mainhand with minecraft:iron_pickaxe");
@@ -167,13 +167,14 @@ public class VisualTest implements FabricClientGameTest {
             context.takeScreenshot("vein_before");
             context.getInput().holdKey(options -> options.keyShift);
             context.waitTicks(5);
-            context.getInput().pressKey(options -> options.keyUse);
-            context.waitTicks(20);
+            context.getInput().holdKey(options -> options.keyAttack);
+            context.waitTicks(50);
+            context.getInput().releaseKey(options -> options.keyAttack);
             context.getInput().releaseKey(options -> options.keyShift);
             context.takeScreenshot("vein_after");
             server.runCommand("gamemode creative @a");
             server.runCommand("kill @e[type=!player]");
-            server.runCommand("time set " + (24000 * 10 + 15000));
+            server.runCommand("time set " + (24000 * 9 + 15000));
             context.waitTicks(60);
             context.takeScreenshot("bloodmoon");
             server.runCommand("time set 6000");

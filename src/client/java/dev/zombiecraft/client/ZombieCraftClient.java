@@ -28,6 +28,7 @@ public class ZombieCraftClient implements ClientModInitializer {
         GunControls.init();
         ScopeOverlay.init();
         BloodMoon.init();
+        DayHud.init();
         ClientPlayNetworking.registerGlobalReceiver(ReloadPayload.TYPE,
                 (payload, context) -> GunAnim.reload(context.player().getMainHandItem(), payload.ticks()));
     }

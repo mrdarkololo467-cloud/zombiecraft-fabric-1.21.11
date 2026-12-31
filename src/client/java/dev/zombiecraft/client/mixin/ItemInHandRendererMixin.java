@@ -37,7 +37,7 @@ public abstract class ItemInHandRendererMixin {
                                   @Local(argsOnly = true, ordinal = 3) float equip) {
         if (hand != InteractionHand.MAIN_HAND || !(stack.getItem() instanceof GunItem) || !(player instanceof LocalPlayer local)) return;
         GunAnim.render(stack, local, partial, equip, pose, light, (model, modelLight) ->
-                renderItem(local, model, ItemDisplayContext.NONE, pose, collector, modelLight));
+                renderItem(local, model, ItemDisplayContext.NONE, pose, collector, modelLight), collector);
         ci.cancel();
     }
 }

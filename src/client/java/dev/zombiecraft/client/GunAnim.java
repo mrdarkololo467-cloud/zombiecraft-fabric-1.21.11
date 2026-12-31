@@ -6,12 +6,19 @@ import dev.zombiecraft.GunItem;
 import dev.zombiecraft.GunViews;
 import dev.zombiecraft.ZombieCraft;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
+import org.joml.Quaternionf;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,6 +34,19 @@ public final class GunAnim {
     private static String reloadGun = "";
     private static float aim;
     private static float aimBefore;
+
+    /** Where the trigger hand and the support hand hold each gun, in model pixels. */
+    private static final Map<String, float[]> GRIPS = Map.ofEntries(
+            Map.entry("pistol", new float[]{8.00f, 2.90f, 12.00f, 8.00f, 2.60f, 8.30f}),
+            Map.entry("silenced_pistol", new float[]{8.00f, 2.90f, 12.00f, 8.00f, 2.60f, 8.30f}),
+            Map.entry("revolver", new float[]{8.00f, 2.90f, 13.00f, 8.00f, 2.60f, 9.30f}),
+            Map.entry("smg", new float[]{8.00f, 2.90f, 11.50f, 8.00f, 5.60f, 1.30f}),
+            Map.entry("shotgun", new float[]{8.00f, 2.90f, 12.50f, 8.00f, 4.80f, -3.20f}),
+            Map.entry("ak", new float[]{8.00f, 2.90f, 12.00f, 8.00f, 4.80f, -2.20f}),
+            Map.entry("m4", new float[]{8.00f, 2.90f, 12.50f, 8.00f, 5.00f, -3.20f}),
+            Map.entry("sniper", new float[]{8.00f, 2.90f, 12.50f, 8.00f, 4.60f, -2.70f}),
+            Map.entry("minigun", new float[]{8.00f, 2.90f, 15.00f, 8.00f, 8.60f, 6.30f}),
+            Map.entry("rpg", new float[]{8.00f, 2.90f, 13.00f, 8.00f, 3.60f, 4.80f}));
 
     /** Draws one model of this mod; implemented by the hand renderer mixin. */
     public interface Painter {
@@ -94,7 +114,8 @@ public final class GunAnim {
         return d >= 1f ? 0f : smooth(1f - d);
     }
 
-    public static void render(ItemStack held, LocalPlayer player, float partial, float equip, PoseStack pose, int light, Painter painter) {
+    public static void render(ItemStack held, LocalPlayer player, float partial, float equip, PoseStack pose, int light, Painter painter,
+                              SubmitNodeCollector collector) {
         String gun = name(held);
         GunViews.View view = GunViews.ALL.get(gun);
         if (view == null || scoped()) return;
@@ -133,6 +154,7 @@ public final class GunAnim {
         pose.popPose();
 
         magazine(gun, view, p, pose, light, painter);
+        arms(gun, view, p, player, side, pose, light, collector);
 
         if (since >= 0 && since < 1.8f && !gun.equals("silenced_pistol")) {
             float s = view.scale() / 16f;
@@ -148,14 +170,23 @@ public final class GunAnim {
         pose.popPose();
     }
 
-    /** The magazine and the support hand move together. */
+    /** The magazine slides out of the gun and a new one goes in. */
     private static void magazine(String gun, GunViews.View view, float p, PoseStack pose, int light, Painter painter) {
+        float[] move = magazineMove(gun, view, p);
+        if (move[2] == 0f) return;
+        pose.pushPose();
+        pose.translate(0f, -move[0] * 0.55f, -move[1] * 0.35f);
+        pose.scale(view.scale(), view.scale(), view.scale());
+        painter.paint(part("fp_" + gun + "_mag"), light);
+        pose.popPose();
+    }
+
+    /** How far down and forward the magazine is, and whether it is drawn at all. */
+    private static float[] magazineMove(String gun, GunViews.View view, float p) {
         float down = 0f;
         float forward = 0f;
         boolean showMag = view.style() == 0 || view.style() == 2;
-        boolean showLeft = view.twoHands();
         if (p >= 0) {
-            showLeft = view.twoHands() || (p > 0.08f && p < 0.92f);
             if (view.style() == 0) {
                 down = smooth((p - 0.15f) / 0.2f) - smooth((p - 0.52f) / 0.22f) - bump(p, 0.77f, 0.04f) * 0.06f;
             } else if (view.style() == 1) {
@@ -173,11 +204,53 @@ public final class GunAnim {
                 if (p <= 0.25f) down = 1f;
             }
         }
+        return new float[]{down, forward, showMag ? 1f : 0f};
+    }
+
+    /** The player's own arms, with their skin, holding the gun. */
+    private static void arms(String gun, GunViews.View view, float p, LocalPlayer player, float side, PoseStack pose,
+                             int light, SubmitNodeCollector collector) {
+        float[] grip = GRIPS.get(gun);
+        if (grip == null || player.isInvisible()) return;
+        boolean rightHanded = side > 0;
+        arm(player, rightHanded, pose, light, collector, view.scale(),
+                side * (grip[0] + 0.3f - 8f), grip[1] - 0.6f - 8f, grip[2] + 0.4f - 8f,
+                side * 0.30f, -0.36f, 0.88f);
+
+        // the support hand leaves the gun to fetch the new magazine
+        boolean show = view.twoHands() || (p > 0.08f && p < 0.92f);
+        if (!show) return;
+        float[] move = p >= 0 ? magazineMove(gun, view, p) : new float[]{0f, 0f, 0f};
+        float follow = p < 0 ? 0f : smooth(move[0]);
         pose.pushPose();
-        pose.translate(0f, -down * 0.55f, -forward * 0.35f);
-        pose.scale(view.scale(), view.scale(), view.scale());
-        if (showMag) painter.paint(part("fp_" + gun + "_mag"), light);
-        if (showLeft) painter.paint(part("fp_" + gun + "_left"), light);
+        pose.translate(0f, -follow * 0.50f, -move[1] * 0.30f);
+        arm(player, !rightHanded, pose, light, collector, view.scale(),
+                side * (grip[3] - 0.6f - 8f), grip[4] - 1.2f - 8f, grip[5] + 0.6f - 8f,
+                side * -0.46f, -0.46f, 0.76f);
+        pose.popPose();
+    }
+
+    /**
+     * Puts one arm so that its hand is at (hx, hy, hz) model pixels and the rest of it runs towards (dx, dy, dz).
+     */
+    private static void arm(LocalPlayer player, boolean right, PoseStack pose, int light, SubmitNodeCollector collector,
+                            float scale, float hx, float hy, float hz, float dx, float dy, float dz) {
+        AvatarRenderer<AbstractClientPlayer> renderer = Minecraft.getInstance().getEntityRenderDispatcher().getPlayerRenderer(player);
+        Identifier skin = player.getSkin().body().texturePath();
+        float s = scale / 16f;
+        float length = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+        pose.pushPose();
+        pose.translate(hx * s, hy * s, hz * s);
+        // the arm model runs from the shoulder towards +y, so +y points from the elbow to the hand
+        pose.mulPose(new Quaternionf().rotationTo(0f, 1f, 0f, -dx / length, -dy / length, -dz / length));
+        pose.scale(0.72f, 1.25f, 0.72f);
+        // the middle of the hand inside the vanilla arm model
+        pose.translate((right ? 6.8f : -6.8f) / 16f * 1f, -10.2f / 16f, 0f);
+        if (right) {
+            renderer.renderRightHand(pose, collector, light, skin, player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE));
+        } else {
+            renderer.renderLeftHand(pose, collector, light, skin, player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE));
+        }
         pose.popPose();
     }
 }
