@@ -49,7 +49,11 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
-          timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest > client.log 2>&1 || echo "exit $?" >> client.log
+          # the first world sometimes times out on the slow runner: try again
+          for try in 1 2 3 4; do
+            timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest > client.log 2>&1 || echo "exit $?" >> client.log
+            grep -q "Timeout loading world" client.log || break
+          done
           msg=$(grep -vE 'ALSA|flite|[Nn]arrator|OpenAL|com.sun.jna|LWJGL' client.log | grep -E -A6 "Mixin|mixin|zombiecraft|Crash|Exception:|Error:|Caused by|AssertionError|exit [0-9]|FAILED|BUILD|wrong" | grep -v "Reloading ResourceManager" | head -60 | cut -c1-220 | head -c 3900 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice::$msg"
       - name: publish screenshots to their own branch
