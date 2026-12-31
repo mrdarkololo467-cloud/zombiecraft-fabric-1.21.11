@@ -106,7 +106,9 @@ public final class Director {
 
     private static void strengthen(ServerLevel level, Zombie z, int tier) {
         // 80% of the normal speed on the first day, 120% on day 100
-        modify(z, Attributes.MOVEMENT_SPEED, -0.2 + 0.02 * tier);
+        // never fast enough to catch a sprinting player
+        double base = z.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
+        modify(z, Attributes.MOVEMENT_SPEED, Math.min(-0.2 + 0.02 * tier, 0.34 / base - 1));
         modify(z, Attributes.ATTACK_DAMAGE, 0.03 * tier);
         z.setHealth(z.getMaxHealth());
         if (!(z instanceof ModZombie m && m.kind().boss)) Gear.equip(level, z, tier);
