@@ -45,7 +45,7 @@ public final class GunAnim {
             Map.entry("ak", new float[]{8.00f, 2.90f, 12.00f, 8.00f, 4.80f, -2.20f}),
             Map.entry("m4", new float[]{8.00f, 2.90f, 12.50f, 8.00f, 5.00f, -3.20f}),
             Map.entry("sniper", new float[]{8.00f, 2.90f, 12.50f, 8.00f, 4.60f, -2.70f}),
-            Map.entry("minigun", new float[]{8.00f, 2.90f, 15.00f, 8.00f, 8.60f, 6.30f}),
+            Map.entry("minigun", new float[]{8.00f, 2.90f, 15.00f, 4.50f, 3.50f, 5.00f}),
             Map.entry("rpg", new float[]{8.00f, 2.90f, 13.00f, 8.00f, 3.60f, 4.80f}));
 
     /** Draws one model of this mod; implemented by the hand renderer mixin. */
@@ -132,7 +132,7 @@ public final class GunAnim {
         float jerk = p < 0 ? 0f : bump(p, 0.76f, 0.05f) * 0.6f + bump(p, 0.90f, 0.06f);
 
         float x = lerp(a, 0.56f - 0.5f / 16f, 0.56f - 8.96f / 16f);
-        float y = lerp(a, -0.52f + view.hipY() / 16f, -0.52f + view.aimY() / 16f) - equip * 0.6f;
+        float y = lerp(a, -0.52f + (view.hipY() + 3f) / 16f, -0.52f + view.aimY() / 16f) - equip * 0.6f;
         float z = lerp(a, -0.72f - 1f / 16f, -0.72f + view.aimZ() / 16f);
         y += (float) Math.sin(time * 0.09f) * 0.005f * (1f - a) + kick * 0.018f * (1f - a) + tilt * 0.13f;
         x += (float) Math.sin(since * 3.1f) * kick * 0.012f - tilt * 0.17f;
@@ -215,7 +215,7 @@ public final class GunAnim {
         boolean rightHanded = side > 0;
         arm(player, rightHanded, pose, light, collector, view.scale(),
                 side * (grip[0] + 0.3f - 8f), grip[1] - 0.6f - 8f, grip[2] + 0.4f - 8f,
-                side * 0.30f, -0.36f, 0.88f);
+                side * 0.60f, -0.16f, 0.78f);
 
         // the support hand leaves the gun to fetch the new magazine
         boolean show = view.twoHands() || (p > 0.08f && p < 0.92f);
@@ -226,7 +226,7 @@ public final class GunAnim {
         pose.translate(0f, -follow * 0.50f, -move[1] * 0.30f);
         arm(player, !rightHanded, pose, light, collector, view.scale(),
                 side * (grip[3] - 0.6f - 8f), grip[4] - 1.2f - 8f, grip[5] + 0.6f - 8f,
-                side * -0.46f, -0.46f, 0.76f);
+                side * -0.62f, -0.38f, 0.68f);
         pose.popPose();
     }
 
@@ -243,7 +243,7 @@ public final class GunAnim {
         pose.translate(hx * s, hy * s, hz * s);
         // the arm model runs from the shoulder towards +y, so +y points from the elbow to the hand
         pose.mulPose(new Quaternionf().rotationTo(0f, 1f, 0f, -dx / length, -dy / length, -dz / length));
-        pose.scale(0.72f, 1.25f, 0.72f);
+        pose.scale(0.85f, 1.3f, 0.85f);
         // the middle of the hand inside the vanilla arm model
         pose.translate((right ? 6.8f : -6.8f) / 16f * 1f, -10.2f / 16f, 0f);
         if (right) {
