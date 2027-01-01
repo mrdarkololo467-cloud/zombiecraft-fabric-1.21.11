@@ -65,6 +65,7 @@ jobs:
           shots=$(find build -path '*screenshots*' -name '*.png')
           [ -z "$shots" ] && exit 0
           mkdir /tmp/shots && cp $shots /tmp/shots/
+          cp client.log /tmp/shots/ || true
           cd /tmp/shots && git init -q && git checkout -q -b ci-screenshots
           git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm screenshots
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-screenshots

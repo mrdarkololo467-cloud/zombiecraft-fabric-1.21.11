@@ -161,6 +161,8 @@ public class VisualTest implements FabricClientGameTest {
             // vein mining: sneak and dig into a vein of five
             server.runCommand("fill -1 100 2 1 101 2 minecraft:iron_ore");
             server.runCommand("gamemode survival @a");
+            // blasts leave holes in the test floor: a fall must not end the run
+            server.runCommand("effect give @a minecraft:resistance infinite 4 true");
             server.runCommand("item replace entity @a weapon.mainhand with minecraft:iron_pickaxe");
             server.runCommand("tp @a 0 100 0 0 15");
             context.waitTicks(30);
@@ -180,6 +182,12 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("time set 6000");
             server.runCommand("kill @e[type=!player]");
             context.waitTicks(30);
+            context.runOnClient(client -> {
+                if (client.player.isDeadOrDying()) client.player.respawn();
+            });
+            context.setScreen(() -> null);
+            server.runCommand("gamemode creative @a");
+            context.waitTicks(20);
             // both tanks from outside, then from the driver's and the gunner's seat
             server.runCommand("fill -12 99 -2 12 99 24 minecraft:stone");
             server.runCommand("fill -12 100 -2 12 106 24 minecraft:air");
@@ -231,6 +239,8 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("tp @a 0 103 -2 0 25");
             server.runCommand("summon zombiecraftj:demolisher 0 100 10");
             server.runCommand("gamemode survival @a");
+            // blasts leave holes in the test floor: a fall must not end the run
+            server.runCommand("effect give @a minecraft:resistance infinite 4 true");
             server.runCommand("effect give @a minecraft:resistance 60 4 true");
             server.runCommand("tp @a 0 100 7.5 0 25");
             context.waitTicks(90);
