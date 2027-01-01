@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "PCP",
+  "MDM",
+  "RSR"
+ ],
+ "key": {
+  "P": "minecraft:piston",
+  "C": "zombiecraftj:circuit",
+  "M": "zombiecraftj:motor",
+  "D": "minecraft:diamond_block",
+  "R": "minecraft:redstone_block",
+  "S": "zombiecraftj:screws"
+ },
+ "result": {
+  "id": "zombiecraftj:tank_engine",
+  "count": 1
+ }
+}

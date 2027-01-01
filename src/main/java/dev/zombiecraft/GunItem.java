@@ -83,6 +83,8 @@ public class GunItem extends Item {
         ItemStack gun = player.getMainHandItem();
         if (!(gun.getItem() instanceof GunItem item) || player.isSpectator() || player.getCooldowns().isOnCooldown(gun)) return;
         if (!(player.level() instanceof ServerLevel level)) return;
+        // the driver and the gunner of a tank use its weapons, not their own
+        if (player.getVehicle() instanceof TankEntity tank && tank.seatOf(player) < 2) return;
         if (isEmpty(gun)) {
             item.reload(level, player, gun);
             return;
@@ -179,7 +181,8 @@ public class GunItem extends Item {
         }
         List<Hit> hits = new ArrayList<>();
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(1.0),
-                e -> e != player && e.isAlive())) {
+                e -> e != player && e.isAlive()
+                && !(player.getVehicle() != null && (e == player.getVehicle() || e.getVehicle() == player.getVehicle())))) {
             entity.getBoundingBox().inflate(0.15).clip(from, end).ifPresent(p -> hits.add(new Hit(entity, p)));
         }
         hits.sort(Comparator.comparingDouble(h -> from.distanceToSqr(h.point())));

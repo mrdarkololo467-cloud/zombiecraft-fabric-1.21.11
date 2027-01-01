@@ -96,6 +96,12 @@ public final class ModItems {
         gun("m4", 30, 10, 2, 1, 0.012f, 110, 1.1f, "m4", 48);
         add("auto_turret", TurretItem::new, props().stacksTo(4));
         add("ammo_turret", Item::new, props());
+        add("tank", p -> new TankItem(false, p), props().stacksTo(1).fireResistant());
+        add("amphibious_tank", p -> new TankItem(true, p), props().stacksTo(1).fireResistant());
+        add("ammo_shell", Item::new, props().stacksTo(16));
+        for (String part : new String[]{"tank_armor", "tank_engine", "tank_cannon", "tank_tracks"}) {
+            add(part, Item::new, props().stacksTo(16));
+        }
         add("upgrade_station", p -> new net.minecraft.world.item.BlockItem(ModBlocks.UPGRADE_STATION, p), props().useBlockDescriptionPrefix());
         add("backpack", BackpackItem::new, props().stacksTo(1));
 

@@ -180,6 +180,34 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("time set 6000");
             server.runCommand("kill @e[type=!player]");
             context.waitTicks(30);
+            // both tanks from outside, then from the driver's and the gunner's seat
+            server.runCommand("fill -12 99 -2 12 99 24 minecraft:stone");
+            server.runCommand("fill -12 100 -2 12 106 24 minecraft:air");
+            server.runCommand("tp @a 0 100 0 0 10");
+            server.runCommand("summon zombiecraftj:tank -2.5 100 7 {Rotation:[140f,0f],NoAI:1b}");
+            server.runCommand("summon zombiecraftj:amphibious_tank 3 100 9 {Rotation:[225f,0f],NoAI:1b}");
+            context.waitTicks(40);
+            context.takeScreenshot("tank_both");
+            server.runCommand("kill @e[type=zombiecraftj:amphibious_tank]");
+            server.runCommand("ride @p mount @e[type=zombiecraftj:tank,limit=1]");
+            context.waitTicks(30);
+            context.takeScreenshot("tank_driver");
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            context.waitTicks(15);
+            context.takeScreenshot("tank_third");
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            context.getInput().pressKey(options -> options.keyJump);
+            context.waitTicks(30);
+            context.takeScreenshot("tank_gunner");
+            context.getInput().pressKey(options -> options.keyInventory);
+            context.waitTicks(20);
+            context.takeScreenshot("tank_storage");
+            context.getInput().pressKey(options -> options.keyEscape);
+            context.waitTicks(10);
+            server.runCommand("ride @p dismount");
+            server.runCommand("kill @e[type=!player]");
+            context.waitTicks(30);
             // the upgrade station: open it, buy a few levels for a gun
             server.runCommand("setblock 0 100 2 zombiecraftj:upgrade_station");
             server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");

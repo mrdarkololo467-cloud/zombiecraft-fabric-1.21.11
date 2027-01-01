@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BBB",
+  "IDI",
+  "IRI"
+ ],
+ "key": {
+  "B": "zombiecraftj:barrel_long",
+  "I": "minecraft:iron_block",
+  "D": "minecraft:diamond",
+  "R": "zombiecraftj:receiver"
+ },
+ "result": {
+  "id": "zombiecraftj:tank_cannon",
+  "count": 1
+ }
+}

@@ -25,6 +25,11 @@ public class ZombieCraftClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.TURRET, TurretRenderer::new);
         MenuScreens.register(TurretMenu.TYPE, TurretScreen::new);
         MenuScreens.register(UpgradeMenu.TYPE, UpgradeScreen::new);
+        EntityModelLayerRegistry.registerModelLayer(TankModel.LAYER, TankModel::create);
+        EntityRenderers.register(ModEntities.TANK, TankRenderer::new);
+        EntityRenderers.register(ModEntities.AMPHIBIOUS_TANK, TankRenderer::new);
+        MenuScreens.register(dev.zombiecraft.TankMenu.TYPE, TankScreen::new);
+        TankControls.init();
         GunControls.init();
         ScopeOverlay.init();
         BloodMoon.init();

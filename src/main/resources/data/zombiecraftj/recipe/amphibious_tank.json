@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BEB",
+  "CTC",
+  "BHB"
+ ],
+ "key": {
+  "B": "#minecraft:boats",
+  "E": "zombiecraftj:tank_engine",
+  "C": "minecraft:copper_block",
+  "T": "zombiecraftj:tank",
+  "H": "zombiecraftj:tank_armor"
+ },
+ "result": {
+  "id": "zombiecraftj:amphibious_tank",
+  "count": 1
+ }
+}

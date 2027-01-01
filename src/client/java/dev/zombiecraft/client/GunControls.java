@@ -40,7 +40,7 @@ public final class GunControls {
         clicked = false;
         ItemStack held = player.getMainHandItem();
         if (wait > 0) wait--;
-        if (down && held.getItem() instanceof GunItem gun && (gun.automatic() || !wasDown)) {
+        if (down && !TankControls.armed(player) && held.getItem() instanceof GunItem gun && (gun.automatic() || !wasDown)) {
             ClientPlayNetworking.send(FirePayload.INSTANCE);
             if (wait == 0 && !player.getCooldowns().isOnCooldown(held) && !GunItem.isEmpty(held)) {
                 float steady = 1f - 0.15f * Upgrade.STABILITY.level(held);

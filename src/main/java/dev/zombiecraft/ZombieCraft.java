@@ -19,6 +19,7 @@ public class ZombieCraft implements ModInitializer {
         ModBlocks.init();
         ModItems.init();
         TurretMenu.init();
+        TankMenu.init();
         Abilities.init();
         Director.init();
         VeinMiner.init();
@@ -26,6 +27,22 @@ public class ZombieCraft implements ModInitializer {
         Rewards.init();
         PayloadTypeRegistry.playC2S().register(FirePayload.TYPE, FirePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(ReloadPayload.TYPE, ReloadPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(TankPayload.TYPE, TankPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(TankPayload.TYPE, (payload, context) -> {
+            var player = context.player();
+            if (!(player.getVehicle() instanceof TankEntity tank) || !(player.level() instanceof net.minecraft.server.level.ServerLevel level)) return;
+            if (payload.change()) tank.switchSeat(player);
+            else tank.fire(level, player);
+        });
+        // riders are inside armour: what zombies do to them hits the tank instead
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+            if (entity.getVehicle() instanceof TankEntity tank && source.getEntity() instanceof net.minecraft.world.entity.monster.zombie.Zombie
+                    && entity.level() instanceof net.minecraft.server.level.ServerLevel level) {
+                tank.hurtServer(level, source, amount);
+                return false;
+            }
+            return true;
+        });
         ServerPlayNetworking.registerGlobalReceiver(FirePayload.TYPE, (payload, context) -> GunItem.trigger(context.player()));
     }
 }

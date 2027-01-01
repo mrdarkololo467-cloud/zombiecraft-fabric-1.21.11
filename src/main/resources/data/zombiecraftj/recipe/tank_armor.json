@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BPB",
+  "PBP",
+  "BPB"
+ ],
+ "key": {
+  "B": "minecraft:iron_block",
+  "P": "zombiecraftj:steel_plate"
+ },
+ "result": {
+  "id": "zombiecraftj:tank_armor",
+  "count": 1
+ }
+}
