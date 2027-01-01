@@ -48,6 +48,8 @@ jobs:
       - name: run the game and take screenshots
         shell: bash
         run: |
+          # the log report below must not end the step by itself
+          set +e +o pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
           # the first world sometimes times out on the slow runner: try again
           for try in 1 2 3 4 5 6 7 8 9 10; do
@@ -57,6 +59,7 @@ jobs:
           msg=$(grep -vE 'ALSA|flite|[Nn]arrator|OpenAL|com.sun.jna|LWJGL' client.log | grep -E -A6 "Mixin|mixin|zombiecraft|Crash|Exception:|Error:|Caused by|AssertionError|exit [0-9]|FAILED|BUILD|wrong" | grep -v "Reloading ResourceManager" | head -60 | cut -c1-220 | head -c 3900 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice::$msg"
       - name: publish screenshots to their own branch
+        if: always()
         shell: bash
         run: |
           shots=$(find build -path '*screenshots*' -name '*.png')
