@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "style=0": {
+   "model": "zombiecraftj:block/training_post_0"
+  },
+  "style=1": {
+   "model": "zombiecraftj:block/training_post_1"
+  },
+  "style=2": {
+   "model": "zombiecraftj:block/training_post_2"
+  },
+  "style=3": {
+   "model": "zombiecraftj:block/training_post_3"
+  },
+  "style=4": {
+   "model": "zombiecraftj:block/training_post_4"
+  }
+ }
+}

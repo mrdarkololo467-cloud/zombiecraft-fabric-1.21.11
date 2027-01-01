@@ -270,6 +270,54 @@ public class VisualTest implements FabricClientGameTest {
             context.takeScreenshot("language");
             context.setScreen(() -> null);
             context.waitTicks(10);
+            // a training post: learn the whirl, then use it among zombies and watch from behind
+            server.runCommand("kill @e[type=!player]");
+            server.runCommand("fill -8 96 -4 8 99 16 minecraft:stone");
+            server.runCommand("fill -8 100 -4 8 106 16 minecraft:air");
+            server.runCommand("item replace entity @a weapon.mainhand with zombiecraftj:katana");
+            server.runCommand("setblock 0 100 2 zombiecraftj:training_post[style=0]");
+            server.runCommand("tp @a 0 100 0 0 35");
+            context.waitTicks(20);
+            context.getInput().holdKeyFor(options -> options.keyUse, 3);
+            context.waitTicks(40);
+            context.takeScreenshot("dojo_learn");
+            server.runCommand("setblock 0 100 2 minecraft:air");
+            server.runCommand("tp @a 0 100 4 0 10");
+            for (int i = 0; i < 4; i++) {
+                server.runCommand("summon zombiecraftj:runner " + (i - 1.5) * 1.5 + " 100 7 {NoAI:1b}");
+            }
+            context.waitTicks(20);
+            context.getInput().holdKey(options -> options.keyShift);
+            context.waitTicks(5);
+            context.getInput().holdKeyFor(options -> options.keyUse, 2);
+            context.waitTicks(3);
+            context.takeScreenshot("sword_whirl");
+            context.getInput().releaseKey(options -> options.keyShift);
+            context.waitTicks(70);
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            context.getInput().holdKey(options -> options.keyShift);
+            context.waitTicks(5);
+            context.getInput().holdKeyFor(options -> options.keyUse, 2);
+            context.waitTicks(4);
+            context.takeScreenshot("sword_whirl_third");
+            context.getInput().releaseKey(options -> options.keyShift);
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            // every new ruin, set out a few at a time and photographed from above
+            String[] ruins = {"cottage", "brick_house", "stone_house", "manor", "black_manor", "white_villa", "pharmacy", "gun_shop", "grocery", "hardware_store", "bookstore", "apartments", "office_tower", "broken_hotel", "dark_tower", "sand_pyramid", "black_pyramid", "ziggurat", "sand_ziggurat", "bio_dome", "quarantine_dome", "bunker_dome", "snow_igloo", "red_pagoda", "jade_pagoda", "lighthouse", "signal_tower", "windmill", "old_mill", "shipwreck", "ghost_ship", "crashed_airliner", "crashed_bomber", "dead_train", "army_train", "refugee_tents", "army_tents", "medic_tents", "stone_fort", "wood_fort", "black_fort", "giant_statue", "golden_idol", "old_mine", "deep_mine", "wheat_greenhouse", "mushroom_greenhouse", "empty_pool", "stone_circle", "black_circle", "colosseum", "fight_pit", "radio_mast", "phone_mast", "satellite_dish", "meteor_site", "amethyst_meteor", "flesh_nest", "bone_nest", "parking_lot", "army_motor_pool", "playground", "broken_aqueduct", "plaza_fountain", "motel", "old_cinema", "grain_silos", "fuel_tanks", "broken_bridge", "castle_keep", "black_keep", "obelisk", "white_monument", "tower_crane", "dojo_wind", "arena_wind", "dojo_lightning", "peak_lightning", "peak_sky", "dojo_sky", "arena_wave", "peak_wave", "peak_guard", "arena_guard"};
+            server.runCommand("gamemode spectator @a");
+            for (int page = 0; page * 6 < ruins.length; page++) {
+                int px = 400 + page * 160;
+                server.runCommand("tp @a " + px + " 150 0");
+                context.waitTicks(40);
+                for (int i = 0; i < 6 && page * 6 + i < ruins.length; i++) {
+                    server.runCommand("place template zombiecraftj:" + ruins[page * 6 + i] + " " + (px - 48 + i % 3 * 34) + " 100 " + (10 + i / 3 * 36));
+                }
+                server.runCommand("tp @a " + px + " 138 -14 0 47");
+                context.waitTicks(60);
+                context.takeScreenshot("ruins_" + page);
+            }
+            server.runCommand("gamemode creative @a");
             // the upgrade station: open it, buy a few levels for a gun
             server.runCommand("setblock 0 100 2 zombiecraftj:upgrade_station");
             server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");

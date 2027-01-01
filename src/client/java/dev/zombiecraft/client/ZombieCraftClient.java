@@ -32,6 +32,7 @@ public class ZombieCraftClient implements ClientModInitializer {
         TankControls.init();
         GunControls.init();
         RecipePanel.init();
+        SwordAnim.init();
         LanguageScreen.register();
         ScopeOverlay.init();
         BloodMoon.init();

@@ -284,5 +284,20 @@
  "item.zombiecraftj.cluster_grenade": "قنبلة عنقودية",
  "item.zombiecraftj.cryo_grenade": "قنبلة تجميد",
  "item.zombiecraftj.toxic_grenade": "قنبلة سامة",
- "item.zombiecraftj.bomblet": "قنبيلة"
+ "item.zombiecraftj.bomblet": "قنبيلة",
+ "block.zombiecraftj.training_post": "عمود تدريب السيافين",
+ "zombiecraftj.art.0": "دوامة السيف",
+ "zombiecraftj.art.1": "القطعة الخاطفة",
+ "zombiecraftj.art.2": "ضربة السماء",
+ "zombiecraftj.art.3": "موجة السيف",
+ "zombiecraftj.art.4": "رد الضربة",
+ "zombiecraftj.art.how.0": "§eشفت + يمين بالسيف: تدور وتقطع كل الي حولك",
+ "zombiecraftj.art.how.1": "§eاركض + يمين: تنطلق لقدام وتقطع الي بطريقك",
+ "zombiecraftj.art.how.2": "§eاقفز + يمين: تنزل بضربه تفجر الأرض حولك",
+ "zombiecraftj.art.how.3": "§eاوكف + يمين: ترسل موجه سيف لبعيد",
+ "zombiecraftj.art.how.4": "§eتلقائي وانت شايل سيف: أحياناً تصد الضربه وتردها",
+ "zombiecraftj.art.learned": "§6§lتعلمت: %s",
+ "zombiecraftj.art.already": "§7انت متعلم %s",
+ "zombiecraftj.art.need": "§cتحتاج %s مستويات خبره",
+ "zombiecraftj.art.post": "§bهنا تتعلم: %s §7(شيل سيف واضغط يمين، الكلفه %s مستويات)"
 }

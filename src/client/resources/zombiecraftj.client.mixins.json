@@ -5,6 +5,7 @@
   "client": [
     "AimZoomMixin",
     "ContainerScreenAccessor",
+    "PlayerModelMixin",
     "GunHoldMixin",
     "ItemInHandRendererMixin",
     "ZombieModelMixin",

@@ -1,0 +1,346 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 11,
+  "separation": 5,
+  "salt": 552021774
+ },
+ "structures": [
+  {
+   "structure": "zombiecraftj:cottage",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:brick_house",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:stone_house",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:manor",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:black_manor",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:white_villa",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:pharmacy",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:gun_shop",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:grocery",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:hardware_store",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:bookstore",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:apartments",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:office_tower",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:broken_hotel",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:dark_tower",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:sand_pyramid",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:black_pyramid",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:ziggurat",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:sand_ziggurat",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:bio_dome",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:quarantine_dome",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:bunker_dome",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:snow_igloo",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:red_pagoda",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:jade_pagoda",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:lighthouse",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:signal_tower",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:windmill",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:old_mill",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:shipwreck",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:ghost_ship",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:crashed_airliner",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:crashed_bomber",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:dead_train",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:army_train",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:refugee_tents",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:army_tents",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:medic_tents",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:stone_fort",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:wood_fort",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:black_fort",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:giant_statue",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:golden_idol",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:old_mine",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:deep_mine",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:wheat_greenhouse",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:mushroom_greenhouse",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:empty_pool",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:stone_circle",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:black_circle",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:colosseum",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:fight_pit",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:radio_mast",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:phone_mast",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:satellite_dish",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:meteor_site",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:amethyst_meteor",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:flesh_nest",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:bone_nest",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:parking_lot",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:army_motor_pool",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:playground",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:broken_aqueduct",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:plaza_fountain",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:motel",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:old_cinema",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:grain_silos",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:fuel_tanks",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:broken_bridge",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:castle_keep",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:black_keep",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:obelisk",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:white_monument",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:tower_crane",
+   "weight": 1
+  },
+  {
+   "structure": "zombiecraftj:dojo_wind",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:arena_wind",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:dojo_lightning",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:peak_lightning",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:peak_sky",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:dojo_sky",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:arena_wave",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:peak_wave",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:peak_guard",
+   "weight": 2
+  },
+  {
+   "structure": "zombiecraftj:arena_guard",
+   "weight": 2
+  }
+ ]
+}

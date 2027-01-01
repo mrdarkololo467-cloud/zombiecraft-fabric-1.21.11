@@ -20,6 +20,8 @@ public class ZombieCraft implements ModInitializer {
         ModItems.init();
         TurretMenu.init();
         TankMenu.init();
+        PayloadTypeRegistry.playS2C().register(SkillPayload.TYPE, SkillPayload.CODEC);
+        SwordArts.init();
         Abilities.init();
         Director.init();
         VeinMiner.init();

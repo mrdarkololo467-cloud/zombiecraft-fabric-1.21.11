@@ -284,5 +284,20 @@
  "item.zombiecraftj.cluster_grenade": "Cluster Grenade",
  "item.zombiecraftj.cryo_grenade": "Cryo Grenade",
  "item.zombiecraftj.toxic_grenade": "Toxic Grenade",
- "item.zombiecraftj.bomblet": "Bomblet"
+ "item.zombiecraftj.bomblet": "Bomblet",
+ "block.zombiecraftj.training_post": "Sword Master's Post",
+ "zombiecraftj.art.0": "Blade Whirl",
+ "zombiecraftj.art.1": "Flash Dash",
+ "zombiecraftj.art.2": "Sky Cleave",
+ "zombiecraftj.art.3": "Sword Wave",
+ "zombiecraftj.art.4": "Riposte",
+ "zombiecraftj.art.how.0": "§eSneak + use with a sword: spin and cut everything around you",
+ "zombiecraftj.art.how.1": "§eSprint + use: dash forward, cutting what is in the way",
+ "zombiecraftj.art.how.2": "§eJump + use: crash down and shake the ground",
+ "zombiecraftj.art.how.3": "§eStand + use: send a blade wave far ahead",
+ "zombiecraftj.art.how.4": "§ePassive with a sword: sometimes block a blow and return it",
+ "zombiecraftj.art.learned": "§6§lLearned: %s",
+ "zombiecraftj.art.already": "§7You already know %s",
+ "zombiecraftj.art.need": "§cYou need %s experience levels",
+ "zombiecraftj.art.post": "§bLearn here: %s §7(hold a sword and press use, costs %s levels)"
 }
