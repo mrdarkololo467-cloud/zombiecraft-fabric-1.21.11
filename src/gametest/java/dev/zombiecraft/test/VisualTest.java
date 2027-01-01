@@ -88,7 +88,7 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("summon zombiecraftj:king -6.0 100 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
             context.waitTicks(30);
             context.takeScreenshot("zombies_3");
-            String[] fresh = {"toxic","splitter","leaper","thrower","leech","stalker","webber","regenerator","spark","shadow","glutton","quaker","shielder","lurker","weakener","jammer","spiked","berserker","charger","dizzy","withered","magnet","swarmer","floater","igniter","reviver","warlord","iceman","juggernaut","plague"};
+            String[] added = {"toxic","splitter","leaper","thrower","leech","stalker","webber","regenerator","spark","shadow","glutton","quaker","shielder","lurker","weakener","jammer","spiked","berserker","charger","dizzy","withered","magnet","swarmer","floater","igniter","reviver","warlord","iceman","juggernaut","plague"};
             for (int page = 0; page < 3; page++) {
                 server.runCommand("kill @e[type=!player]");
                 context.waitTicks(30);
@@ -221,9 +221,9 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("fill -14 95 -4 14 98 26 minecraft:dirt");
             server.runCommand("fill -14 100 -4 14 108 26 minecraft:air");
             server.runCommand("tp @a 0 100 0 0 8");
-            String[] fresh = {"marine", "raider", "harpooner", "diver", "bombardier", "demolisher"};
-            for (int i = 0; i < fresh.length; i++) {
-                server.runCommand("summon zombiecraftj:" + fresh[i] + " " + (i - 2.5) * 1.6 + " 100 6 {NoAI:1b,Rotation:[180f,0f]}");
+            String[] added = {"marine", "raider", "harpooner", "diver", "bombardier", "demolisher"};
+            for (int i = 0; i < added.length; i++) {
+                server.runCommand("summon zombiecraftj:" + added[i] + " " + (i - 2.5) * 1.6 + " 100 6 {NoAI:1b,Rotation:[180f,0f]}");
             }
             context.waitTicks(40);
             context.takeScreenshot("zombies_swimmers");
