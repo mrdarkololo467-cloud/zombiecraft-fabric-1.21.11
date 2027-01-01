@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "zombiecraftj:grenade",
+  "zombiecraftj:grenade",
+  "zombiecraftj:grenade",
+  "zombiecraftj:spring",
+  "minecraft:string"
+ ],
+ "result": {
+  "id": "zombiecraftj:cluster_grenade",
+  "count": 1
+ }
+}

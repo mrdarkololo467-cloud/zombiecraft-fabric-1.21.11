@@ -32,6 +32,49 @@ public class ModZombie extends Zombie {
         super(type, level);
         this.ai = kind().boss ? new BossAI(this) : null;
         this.bossBar = kind().boss ? new ServerBossEvent(type.getDescription(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS) : null;
+        if (!level.isClientSide()) arm();
+    }
+
+    private void arm() {
+        net.minecraft.world.item.Item weapon = switch (kind()) {
+            case MARINE -> ModItems.get("ak");
+            case RAIDER -> ModItems.get("shotgun");
+            case HARPOONER -> net.minecraft.world.item.Items.TRIDENT;
+            case DIVER -> ModItems.get("machete");
+            case BOMBARDIER -> ModItems.get("grenade");
+            default -> null;
+        };
+        if (weapon == null) return;
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(weapon));
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0.03f);
+    }
+
+    // swimmers head straight for their prey through the water instead of sinking
+    private void swim() {
+        setSprinting(isUnderWater());
+        if (!isInWater()) return;
+        LivingEntity prey = getTarget();
+        Vec3 move = getDeltaMovement();
+        if (prey == null) {
+            setDeltaMovement(move.x, Math.min(0.08, move.y + 0.02), move.z);
+            return;
+        }
+        Vec3 way = prey.getEyePosition().subtract(getEyePosition()).normalize();
+        double power = kind() == Kind.DIVER ? 0.06 : 0.045;
+        double top = kind() == Kind.DIVER ? 0.34 : 0.24;
+        Vec3 next = move.add(way.scale(power));
+        if (next.length() > top) next = next.normalize().scale(top);
+        setDeltaMovement(next);
+        getLookControl().setLookAt(prey);
+    }
+
+    /** One bullet from a zombie: it can miss, more so from far away. */
+    private void bullet(ServerLevel level, LivingEntity target, float damage) {
+        trail(level, target, false);
+        if (random.nextFloat() > Math.min(0.5f, distanceTo(target) / 50f)) {
+            target.invulnerableTime = 0;
+            target.hurtServer(level, level.damageSources().mobAttack(this), damage);
+        }
     }
 
     public Kind kind() {
@@ -84,6 +127,7 @@ public class ModZombie extends Zombie {
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         Kind k = kind();
+        if (k.swimmer()) swim();
         if (bossBar != null) bossBar.setProgress(Math.max(0f, getHealth() / getMaxHealth()));
         if (cooldown > 0) cooldown--;
 
@@ -104,12 +148,52 @@ public class ModZombie extends Zombie {
             fuse = 80;
             sound(level, "fuse", 2f, 1f);
         }
+        if (k == Kind.DEMOLISHER && d < 4) {
+            fuse = 60;
+            sound(level, "fuse", 3f, 0.7f);
+        }
         if (k == Kind.BURNING && d < 2) target.igniteForSeconds(3);
         if (k == Kind.GHOST && tickCount % 20 == 0 && d > 5) addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0, false, false));
         if (cooldown > 0) return;
 
         boolean sees = hasLineOfSight(target);
         switch (k) {
+            case MARINE -> {
+                if (sees && d > 3 && d < 24) {
+                    for (int i = 0; i < 3; i++) bullet(level, target, 2.5f);
+                    sound(level, "ak", 2f, 1f);
+                    cooldown = 60;
+                }
+            }
+            case RAIDER -> {
+                if (sees && d < 9) {
+                    for (int i = 0; i < 4; i++) bullet(level, target, 2f);
+                    sound(level, "shotgun", 2f, 1f);
+                    cooldown = 70;
+                }
+            }
+            case HARPOONER -> {
+                if (sees && d > 4 && d < 20) {
+                    bullet(level, target, 5f);
+                    Vec3 pull = position().subtract(target.position()).normalize();
+                    target.setDeltaMovement(pull.x * 0.7, 0.2, pull.z * 0.7);
+                    target.hurtMarked = true;
+                    sound(level, "spit", 1.5f, 0.5f);
+                    cooldown = 100;
+                }
+            }
+            case BOMBARDIER -> {
+                if (sees && d > 6 && d < 20) {
+                    Grenade grenade = new Grenade(this, level, new net.minecraft.world.item.ItemStack(ModItems.get("grenade")));
+                    Vec3 way = target.position().subtract(getEyePosition());
+                    grenade.shoot(way.x, way.y + way.horizontalDistance() * 0.22, way.z, 1.0f, 4f);
+                    level.addFreshEntity(grenade);
+                    sound(level, "pin", 2f, 1f);
+                    cooldown = 160;
+                }
+            }
+            case DIVER, DEMOLISHER -> {
+            }
             case SPITTER -> {
                 if (sees && d > 3 && d < 12) {
                     trail(level, target, true);
@@ -198,12 +282,22 @@ public class ModZombie extends Zombie {
         fuse--;
         getNavigation().stop();
         if (fuse % 10 == 0) sound(level, "beep", 2f, 1f + (80 - fuse) / 80f);
+        if (kind() == Kind.DEMOLISHER && fuse % 4 == 0) level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 1.5, getZ(), 3, 0.2, 0.3, 0.2, 0);
         level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 2.1, getZ(), 4, 0.1, 0.1, 0.1, 0.01);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 1, getZ(), 3, 0.3, 0.5, 0.3, 0.01);
         if (fuse == 0) {
             double x = getX(), y = getY(), z = getZ();
+            Kind kind = kind();
             discard();
-            level.explode(this, x, y + 0.5, z, 4.0f, Level.ExplosionInteraction.MOB);
+            if (kind == Kind.DEMOLISHER) {
+                // the power of five blocks of TNT: it tears the ground open as well as hurting
+                for (int i = 0; i < 5; i++) {
+                    double angle = i * Math.PI * 2 / 5;
+                    level.explode(null, x + Math.cos(angle) * 1.2, y + 0.5, z + Math.sin(angle) * 1.2, 4.0f, Level.ExplosionInteraction.TNT);
+                }
+            } else {
+                level.explode(this, x, y + 0.5, z, 4.0f, Level.ExplosionInteraction.MOB);
+            }
             sound(level, "bigboom", 5f, 1f);
         }
     }

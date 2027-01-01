@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "zombiecraftj:grenade",
+  "zombiecraftj:screws",
+  "zombiecraftj:screws",
+  "minecraft:iron_ingot"
+ ],
+ "result": {
+  "id": "zombiecraftj:frag_grenade",
+  "count": 1
+ }
+}

@@ -95,12 +95,12 @@ public final class Director {
         CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) -> dispatcher.register(
                 Commands.literal("zombiecraft").then(Commands.literal("auto").executes(context -> {
                     maxZombies = -1;
-                    context.getSource().sendSuccess(() -> Component.literal("§aحد الزومبي: تلقائي حسب الأيام"), true);
+                    context.getSource().sendSuccess(() -> Component.translatable("zombiecraftj.limit.auto"), true);
                     return 1;
                 })).then(Commands.literal("max").then(
                         Commands.argument("count", IntegerArgumentType.integer(0, 200)).executes(context -> {
                             maxZombies = IntegerArgumentType.getInteger(context, "count");
-                            context.getSource().sendSuccess(() -> Component.literal("§aحد الزومبي: " + maxZombies), true);
+                            context.getSource().sendSuccess(() -> Component.translatable("zombiecraftj.limit.set", maxZombies), true);
                             return 1;
                         })))));
     }
@@ -234,7 +234,7 @@ public final class Director {
         // a warning at dusk, then the boss rises with the blood moon
         if (day >= 10 && day % 10 == 0 && clock >= 12000 && clock < 13000 && lastWarning != day) {
             lastWarning = day;
-            broadcast(server, Component.literal("§4§l☠ شي كبير جاي الليله... تجهزوا! ☠"));
+            broadcast(server, Component.translatable("zombiecraftj.bosswarning"));
         }
         if (day >= 10 && clock >= 13000 && clock < 23000 && level.getDifficulty() != Difficulty.PEACEFUL
                 && BossDays.claim(level, (int) (day / 10))) {
@@ -297,7 +297,7 @@ public final class Director {
         boolean horde = heat >= 200;
         if (horde) {
             pressure.put(player.getUUID(), 0);
-            player.displayClientMessage(Component.literal("§4§lالهورده جايه عليكم!"), true);
+            player.displayClientMessage(Component.translatable("zombiecraftj.horde"), true);
             sound(level, player, "roar", 3f, 0.8f);
         }
         int count = horde ? 8 + limit / 4 : 3 + level.getRandom().nextInt(3) + limit / 8 + (night ? 2 : 0);
@@ -309,8 +309,14 @@ public final class Director {
             int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
             int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
             BlockPos pos = stand(level, player, x, z);
-            if (pos == null) continue;
-            Zombie zombie = spawn(level, pick(level, tier), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+            EntityType<? extends Zombie> type = null;
+            if (pos == null) {
+                pos = water(level, x, z);
+                if (pos == null) continue;
+                Kind[] swimmers = {Kind.MARINE, Kind.RAIDER, Kind.HARPOONER, Kind.DIVER, Kind.BOMBARDIER};
+                type = ModEntities.TYPES.get(swimmers[level.getRandom().nextInt(swimmers.length)]);
+            }
+            Zombie zombie = spawn(level, type != null ? type : pick(level, tier), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
             if (zombie != null && !player.isCreative() && (horde || level.getRandom().nextBoolean())) zombie.setTarget(player);
         }
     }
@@ -329,6 +335,12 @@ public final class Director {
             if (pos != null) return pos;
         }
         return null;
+    }
+
+    private static BlockPos water(ServerLevel level, int x, int z) {
+        if (!level.hasChunkAt(new BlockPos(x, 64, z))) return null;
+        BlockPos pos = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 2, z);
+        return level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) ? pos : null;
     }
 
     private static BlockPos free(ServerLevel level, BlockPos pos) {

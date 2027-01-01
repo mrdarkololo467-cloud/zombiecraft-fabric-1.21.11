@@ -31,6 +31,8 @@ public class ZombieCraftClient implements ClientModInitializer {
         MenuScreens.register(dev.zombiecraft.TankMenu.TYPE, TankScreen::new);
         TankControls.init();
         GunControls.init();
+        RecipePanel.init();
+        LanguageScreen.register();
         ScopeOverlay.init();
         BloodMoon.init();
         DayHud.init();

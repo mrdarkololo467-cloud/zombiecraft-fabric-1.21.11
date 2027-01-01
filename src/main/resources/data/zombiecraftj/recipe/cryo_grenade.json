@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "zombiecraftj:casing",
+  "minecraft:snowball",
+  "minecraft:snowball",
+  "minecraft:lapis_lazuli",
+  "zombiecraftj:spring"
+ ],
+ "result": {
+  "id": "zombiecraftj:cryo_grenade",
+  "count": 2
+ }
+}

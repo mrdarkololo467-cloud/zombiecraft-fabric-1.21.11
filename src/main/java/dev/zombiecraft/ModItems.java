@@ -106,6 +106,10 @@ public final class ModItems {
         add("backpack", BackpackItem::new, props().stacksTo(1));
 
         add("grenade", ThrowItem::new, props().stacksTo(8));
+        for (String extra : new String[]{"heavy_grenade", "frag_grenade", "cluster_grenade", "cryo_grenade", "toxic_grenade"}) {
+            add(extra, ThrowItem::new, props().stacksTo(8));
+        }
+        add("bomblet", Item::new, props());
         add("molotov", ThrowItem::new, props().stacksTo(8));
         add("rocket", Item::new, props());
 
@@ -166,7 +170,7 @@ public final class ModItems {
                 .title(Component.translatable("itemGroup.zombiecraftj"))
                 .icon(() -> new ItemStack(get("ak")))
                 .displayItems((parameters, output) -> all.forEach(i -> {
-                    if (i != get("rocket")) output.accept(i);
+                    if (i != get("rocket") && i != get("bomblet")) output.accept(i);
                 }))
                 .build());
     }

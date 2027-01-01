@@ -54,14 +54,15 @@ public class UpgradeScreen extends AbstractContainerScreen<UpgradeMenu> {
             button.setY(topPos + 17 + row++ * 17);
             int have = u.level(weapon);
             if (have >= Upgrade.MAX) {
-                button.setMessage(Component.literal("§6" + u.title + " V ✔"));
+                button.setMessage(Component.translatable(u.key_()).append(" V ✔").withStyle(net.minecraft.ChatFormatting.GOLD));
                 button.active = false;
                 continue;
             }
             int next = have + 1;
             int circuits = Upgrade.circuitCost(next);
-            String cost = Upgrade.xpCost(next) + " XP, " + Upgrade.plateCost(next) + " صفيح" + (circuits > 0 ? " + " + circuits + " دائرة" : "");
-            button.setMessage(Component.literal(u.title + " " + Upgrade.roman(next) + "  §7(" + cost + ")"));
+            Component cost = Component.translatable(circuits > 0 ? "zombiecraftj.upgrade.cost2" : "zombiecraftj.upgrade.cost",
+                    Upgrade.xpCost(next), Upgrade.plateCost(next), circuits);
+            button.setMessage(Component.translatable(u.key_()).append(" " + Upgrade.roman(next) + "  §7(").append(cost).append("§7)"));
             button.active = minecraft.player.isCreative() || minecraft.player.experienceLevel >= Upgrade.xpCost(next)
                     && UpgradeMenu.count(inventory, ModItems.get("steel_plate")) >= Upgrade.plateCost(next)
                     && UpgradeMenu.count(inventory, ModItems.get("circuit")) >= circuits;
@@ -81,7 +82,7 @@ public class UpgradeScreen extends AbstractContainerScreen<UpgradeMenu> {
             g.fill(x + slot.x, y + slot.y, x + slot.x + 16, y + slot.y + 16, 0xFF7C7A6D);
         }
         if (menu.weapon().isEmpty()) {
-            g.drawCenteredString(font, "حط السلاح بالخانة", x + 130, y + 70, 0xFFE8D27A);
+            g.drawCenteredString(font, Component.translatable("zombiecraftj.upgrade.empty"), x + 130, y + 70, 0xFFE8D27A);
         }
     }
 

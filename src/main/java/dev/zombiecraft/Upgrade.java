@@ -14,23 +14,22 @@ import net.minecraft.world.level.Level;
 
 /** The ten upgrades of the upgrade station, each from I to V. */
 public enum Upgrade {
-    SHARPNESS("حدة"),
-    LIFESTEAL("مصاص دم"),
-    POWER("قوة الطلقة"),
-    MAGAZINE("مخزن موسع"),
-    RELOAD("تلقيم سريع"),
-    STABILITY("ثبات"),
-    PIERCE("اختراق"),
-    FIRE("حرق"),
-    SILENCER("كاتم صوت"),
-    TURRET("ترقية الرشاش الآلي");
+    SHARPNESS,
+    LIFESTEAL,
+    POWER,
+    MAGAZINE,
+    RELOAD,
+    STABILITY,
+    PIERCE,
+    FIRE,
+    SILENCER,
+    TURRET;
 
     public static final int MAX = 5;
     private static final String[] ROMAN = {"", "I", "II", "III", "IV", "V"};
-    public final String title;
-
-    Upgrade(String title) {
-        this.title = title;
+    /** The translation key of the name. */
+    public String key_() {
+        return "zombiecraftj.upgrade." + name().toLowerCase(java.util.Locale.ROOT);
     }
 
     public static String roman(int level) {
@@ -100,7 +99,7 @@ public enum Upgrade {
         for (Upgrade u : values()) {
             int have = u.level(stack);
             if (u != SHARPNESS && have > 0) {
-                lines.add(Component.literal(u.title + " " + roman(have)).withStyle(ChatFormatting.GOLD));
+                lines.add(Component.translatable(u.key_()).append(" " + roman(have)).withStyle(ChatFormatting.GOLD));
             }
         }
         stack.set(DataComponents.LORE, new ItemLore(lines));

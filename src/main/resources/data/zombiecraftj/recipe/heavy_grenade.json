@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "zombiecraftj:grenade",
+  "zombiecraftj:grenade",
+  "minecraft:tnt",
+  "zombiecraftj:steel_plate"
+ ],
+ "result": {
+  "id": "zombiecraftj:heavy_grenade",
+  "count": 1
+ }
+}

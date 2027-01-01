@@ -20,6 +20,12 @@
   "zombiecraftj:slaughterer",
   "zombiecraftj:doctor",
   "zombiecraftj:mother",
-  "zombiecraftj:king"
+  "zombiecraftj:king",
+  "zombiecraftj:marine",
+  "zombiecraftj:raider",
+  "zombiecraftj:harpooner",
+  "zombiecraftj:diver",
+  "zombiecraftj:bombardier",
+  "zombiecraftj:demolisher"
  ]
 }

@@ -45,26 +45,26 @@ public final class Rewards {
     /** A named, already upgraded weapon that only this boss carries. */
     private static void trophy(ServerLevel level, ModZombie boss) {
         switch (boss.kind()) {
-            case SLAUGHTERER -> give(level, boss, "butcher_cleaver", "ساطور الجزار", Upgrade.SHARPNESS, 4, Upgrade.LIFESTEAL, 2);
-            case MOTHER -> give(level, boss, "scythe", "منجل أم السرب", Upgrade.LIFESTEAL, 4, Upgrade.SHARPNESS, 3);
-            case DOCTOR -> give(level, boss, "silenced_pistol", "مسدس الدكتور", Upgrade.POWER, 4, Upgrade.MAGAZINE, 3);
-            case HAMMER -> give(level, boss, "war_hammer", "مطرقة العملاق", Upgrade.SHARPNESS, 5, Upgrade.LIFESTEAL, 1);
-            case GENERAL -> give(level, boss, "minigun", "ميني گن الوحش", Upgrade.POWER, 3, Upgrade.MAGAZINE, 3);
-            case ARACHNE -> give(level, boss, "dagger", "ناب العنكبوت", Upgrade.LIFESTEAL, 5, Upgrade.SHARPNESS, 4);
-            case ICELORD -> give(level, boss, "sniper", "قناص الجليد", Upgrade.PIERCE, 4, Upgrade.RELOAD, 3);
-            case INFERNO -> give(level, boss, "shotgun", "شوزن الجحيم", Upgrade.FIRE, 5, Upgrade.POWER, 3);
-            case KING -> give(level, boss, "king_sword", "سيف العرش", Upgrade.SHARPNESS, 5, Upgrade.FIRE, 3);
-            case DRAGON -> give(level, boss, "ak", "سلاح قاتل التنين", Upgrade.POWER, 5, Upgrade.PIERCE, 5);
+            case SLAUGHTERER -> give(level, boss, "butcher_cleaver", Upgrade.SHARPNESS, 4, Upgrade.LIFESTEAL, 2);
+            case MOTHER -> give(level, boss, "scythe", Upgrade.LIFESTEAL, 4, Upgrade.SHARPNESS, 3);
+            case DOCTOR -> give(level, boss, "silenced_pistol", Upgrade.POWER, 4, Upgrade.MAGAZINE, 3);
+            case HAMMER -> give(level, boss, "war_hammer", Upgrade.SHARPNESS, 5, Upgrade.LIFESTEAL, 1);
+            case GENERAL -> give(level, boss, "minigun", Upgrade.POWER, 3, Upgrade.MAGAZINE, 3);
+            case ARACHNE -> give(level, boss, "dagger", Upgrade.LIFESTEAL, 5, Upgrade.SHARPNESS, 4);
+            case ICELORD -> give(level, boss, "sniper", Upgrade.PIERCE, 4, Upgrade.RELOAD, 3);
+            case INFERNO -> give(level, boss, "shotgun", Upgrade.FIRE, 5, Upgrade.POWER, 3);
+            case KING -> give(level, boss, "king_sword", Upgrade.SHARPNESS, 5, Upgrade.FIRE, 3);
+            case DRAGON -> give(level, boss, "ak", Upgrade.POWER, 5, Upgrade.PIERCE, 5);
             default -> {
             }
         }
     }
 
-    private static void give(ServerLevel level, ModZombie boss, String item, String name, Upgrade first, int a, Upgrade second, int b) {
+    private static void give(ServerLevel level, ModZombie boss, String item, Upgrade first, int a, Upgrade second, int b) {
         ItemStack stack = new ItemStack(ModItems.get(item));
         for (int i = 0; i < a; i++) first.apply(level, stack);
         for (int i = 0; i < b; i++) second.apply(level, stack);
-        stack.set(DataComponents.CUSTOM_NAME, Component.literal("§6§l" + name));
+        stack.set(DataComponents.CUSTOM_NAME, Component.translatable("zombiecraftj.trophy." + boss.kind().id()).withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD));
         boss.spawnAtLocation(level, stack);
     }
 

@@ -1,6 +1,11 @@
 {
  "values": [
   "zombiecraftj:tank",
-  "zombiecraftj:amphibious_tank"
+  "zombiecraftj:amphibious_tank",
+  "zombiecraftj:marine",
+  "zombiecraftj:raider",
+  "zombiecraftj:harpooner",
+  "zombiecraftj:diver",
+  "zombiecraftj:bombardier"
  ]
 }

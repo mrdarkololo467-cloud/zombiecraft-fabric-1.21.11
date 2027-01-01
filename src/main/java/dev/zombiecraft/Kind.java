@@ -48,6 +48,12 @@ public enum Kind {
     ICEMAN(0.23, 28, 4, 6, 1.05, 7, 3, false),
     JUGGERNAUT(0.19, 90, 10, 14, 1.6, 3, 10, false),
     PLAGUE(0.24, 30, 4, 2, 1.1, 6, 7, false),
+    MARINE(0.24, 28, 4, 6, 1.0, 7, 2, false),
+    RAIDER(0.24, 30, 4, 4, 1.05, 6, 3, false),
+    HARPOONER(0.23, 26, 4, 2, 1.0, 6, 2, false),
+    DIVER(0.27, 28, 6, 4, 1.0, 7, 1, false),
+    BOMBARDIER(0.22, 30, 3, 6, 1.05, 5, 4, false),
+    DEMOLISHER(0.25, 30, 3, 4, 1.15, 5, 3, false),
     GENERAL(0.22, 440, 8, 14, 1.7, 0, 0, true),
     SLAUGHTERER(0.25, 300, 12, 10, 1.9, 0, 0, true),
     DOCTOR(0.27, 360, 7, 8, 1.6, 0, 0, true),
@@ -72,6 +78,11 @@ public enum Kind {
         this.weight = weight;
         this.minTier = minTier;
         this.boss = boss;
+    }
+
+    /** These swim after their prey and carry a weapon. */
+    public boolean swimmer() {
+        return this == MARINE || this == RAIDER || this == HARPOONER || this == DIVER || this == BOMBARDIER;
     }
 
     public String id() {

@@ -216,6 +216,50 @@ public class VisualTest implements FabricClientGameTest {
             server.runCommand("ride @p dismount");
             server.runCommand("kill @e[type=!player]");
             context.waitTicks(30);
+            // the new zombies, then what a demolisher leaves behind
+            server.runCommand("fill -14 99 -4 14 99 26 minecraft:dirt");
+            server.runCommand("fill -14 95 -4 14 98 26 minecraft:dirt");
+            server.runCommand("fill -14 100 -4 14 108 26 minecraft:air");
+            server.runCommand("tp @a 0 100 0 0 8");
+            String[] fresh = {"marine", "raider", "harpooner", "diver", "bombardier", "demolisher"};
+            for (int i = 0; i < fresh.length; i++) {
+                server.runCommand("summon zombiecraftj:" + fresh[i] + " " + (i - 2.5) * 1.6 + " 100 6 {NoAI:1b,Rotation:[180f,0f]}");
+            }
+            context.waitTicks(40);
+            context.takeScreenshot("zombies_swimmers");
+            server.runCommand("kill @e[type=!player]");
+            server.runCommand("tp @a 0 103 -2 0 25");
+            server.runCommand("summon zombiecraftj:demolisher 0 100 10");
+            server.runCommand("gamemode survival @a");
+            server.runCommand("effect give @a minecraft:resistance 60 4 true");
+            server.runCommand("tp @a 0 100 7.5 0 25");
+            context.waitTicks(90);
+            server.runCommand("gamemode creative @a");
+            server.runCommand("tp @a 0 106 2 0 45");
+            context.waitTicks(20);
+            context.takeScreenshot("demolisher_crater");
+            // the amphibious tank should sit on the water, not under it
+            server.runCommand("kill @e[type=!player]");
+            server.runCommand("fill -6 96 4 6 99 16 minecraft:water");
+            server.runCommand("tp @a 0 103 0 0 25");
+            server.runCommand("summon zombiecraftj:amphibious_tank 0 100 10 {Rotation:[120f,0f]}");
+            context.waitTicks(60);
+            context.takeScreenshot("tank_water");
+            server.runCommand("kill @e[type=!player]");
+            // the recipe list beside a crafting table
+            server.runCommand("fill -6 96 4 6 99 16 minecraft:dirt");
+            server.runCommand("tp @a 0 100 0 0 45");
+            server.runCommand("setblock 0 100 2 minecraft:crafting_table");
+            context.waitTicks(20);
+            context.getInput().holdKeyFor(options -> options.keyUse, 3);
+            context.waitTicks(20);
+            context.takeScreenshot("recipes");
+            context.setScreen(() -> null);
+            context.setScreen(() -> new dev.zombiecraft.client.LanguageScreen());
+            context.waitTicks(10);
+            context.takeScreenshot("language");
+            context.setScreen(() -> null);
+            context.waitTicks(10);
             // the upgrade station: open it, buy a few levels for a gun
             server.runCommand("setblock 0 100 2 zombiecraftj:upgrade_station");
             server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");
