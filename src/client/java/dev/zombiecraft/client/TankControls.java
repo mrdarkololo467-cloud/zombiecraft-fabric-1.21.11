@@ -33,7 +33,9 @@ public final class TankControls {
             boolean riding = player.getVehicle() instanceof TankEntity;
             if (riding && !aboard) player.displayClientMessage(Component.translatable("zombiecraftj.tank.help"), false);
             aboard = riding;
-            boolean jump = client.screen == null && client.options.keyJump.isDown();
+            boolean tapped = false;
+            while (client.options.keyJump.consumeClick()) tapped = true;
+            boolean jump = client.screen == null && (client.options.keyJump.isDown() || tapped);
             if (riding && jump && !jumped) ClientPlayNetworking.send(new TankPayload(true));
             jumped = jump;
             boolean down = client.screen == null && (client.options.keyAttack.isDown() || clicked);

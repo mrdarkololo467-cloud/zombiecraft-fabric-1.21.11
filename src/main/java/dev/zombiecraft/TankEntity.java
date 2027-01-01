@@ -43,10 +43,13 @@ import net.minecraft.world.phys.Vec3;
  */
 public class TankEntity extends Mob implements HasCustomInventoryScreen {
     public static final int SEATS = 4;
-    /** Height of the turret above the ground, in blocks. */
+    /**
+     * Where each rider sits (left, up, forward). The first two sit in hatches on the turret and turn with it,
+     * so neither of them ever has the turret in the way; the other two sit at the sides of the hull.
+     */
     private static final double[][] SEAT_AT = {
-            {0.62, 0.62, 1.30},
-            {0.0, 1.55, -0.20},
+            {0.42, 1.72, 0.05},
+            {-0.31, 1.78, -0.48},
             {1.28, 0.78, -0.95},
             {-1.28, 0.78, -0.95}};
 
@@ -154,8 +157,14 @@ public class TankEntity extends Mob implements HasCustomInventoryScreen {
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
         int seat = seatOf(passenger);
         if (seat < 0) seat = Math.max(0, getPassengers().indexOf(passenger));
-        double[] at = SEAT_AT[Math.min(seat, SEATS - 1)];
-        return new Vec3(at[0], at[1], at[2]).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        seat = Math.min(seat, SEATS - 1);
+        double[] at = SEAT_AT[seat];
+        Vec3 offset = new Vec3(at[0], at[1], at[2]);
+        if (seat >= 2) return offset.yRot(-getYRot() * Mth.DEG_TO_RAD);
+        Entity driver = rider(0);
+        float turret = driver == null ? getYRot() : driver.getYRot();
+        // the turret ring sits a quarter of a block behind the middle of the hull
+        return offset.yRot(-turret * Mth.DEG_TO_RAD).add(new Vec3(0, 0, -0.25).yRot(-getYRot() * Mth.DEG_TO_RAD));
     }
 
     @Override
