@@ -203,7 +203,7 @@ public class VisualTest implements FabricClientGameTest {
             context.getInput().pressKey(options -> options.keyInventory);
             context.waitTicks(20);
             context.takeScreenshot("tank_storage");
-            context.getInput().pressKey(options -> options.keyEscape);
+            context.setScreen(() -> null);
             context.waitTicks(10);
             server.runCommand("ride @p dismount");
             server.runCommand("kill @e[type=!player]");
